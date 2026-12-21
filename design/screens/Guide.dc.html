@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guide</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/a250055025faf41bcf34d6000b15c1bb">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app">
+  <dc-import name="Topbar" hint-size="100%,69px"></dc-import>
+  <div class="wrap">
+    <div style="flex: 1 1 220px; max-width: 260px"><dc-import name="Nav" active="guide" hint-size="100%,960px"></dc-import></div>
+    <main class="main" style="max-width: 900px">
+      <div>
+        <h1 class="h1">How Fundsment works</h1>
+        <p class="lead">Plain answers about units, profit, joining and leaving.</p>
+      </div>
+
+      <div style="position: relative">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6B63" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 16px; top: 16px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+        <input class="f" aria-label="Search the guide" placeholder="Search, e.g. “unit price” or “leave”" style="padding-left: 44px; height: 52px">
+      </div>
+
+      <section class="dark" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
+        <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 10px">
+          <p class="k">Watch · 1 minute</p>
+          <h2 class="disp" style="margin: 0; font-size: 24px; font-weight: 700">How your units and the unit price change</h2>
+          <p style="margin: 0; color: #B9DCCB; line-height: 1.5">See a payment turn into units, and profit lift the price for everyone.</p>
+        </div>
+        <div data-picture-slot style="flex: 1 1 300px; aspect-ratio: 16 / 9; border-radius: 16px; background: #1A5442; color: #B9DCCB; display: grid; place-items: center; font-size: 14px">Explainer animation</div>
+      </section>
+
+      <sc-for list="{{sections}}" as="sec" hint-placeholder-count="5">
+        <section style="display: flex; flex-direction: column; gap: 10px">
+          <h2 class="h2" style="font-size: 18px">{{sec.title}}</h2>
+          <div class="card" style="padding: 0">
+            <sc-for list="{{sec.qs}}" as="q" hint-placeholder-count="3">
+              <div style="border-top: 1px solid #EEF2EF; margin-top: -1px">
+                <button onClick="{{q.toggle}}" aria-expanded="{{q.exp}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 60px; padding: 14px 22px; border: 0; background: transparent; font: inherit; font-weight: 600; font-size: 16px; text-align: left; color: #10231C; cursor: pointer">
+                  <span>{{q.q}}</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none; {{q.rot}}"><path d="M6 9l6 6 6-6"></path></svg>
+                </button>
+                <sc-if value="{{q.open}}" hint-placeholder-val="{{ false }}">
+                  <p style="margin: 0; padding: 0 22px 20px; color: #3D4F47; line-height: 1.65">{{q.a}}</p>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </sc-for>
+
+      <section class="note" style="display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap">
+        <span>Still have a question? Ask an admin. If it helps everyone, we'll add it here.</span>
+        <a class="btn2" href="#" style="height: 44px">Ask an admin</a>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { open: 'unit' }; }
+  renderVals() {
+    const T = '[Answer from the current guide]';
+    const S = [
+      ['The basics', [
+        ['unit', 'What is a unit?', 'A unit is your piece of the fund. When a payment is approved, you get units at that day\'s price: the amount divided by the unit price. Today one unit costs ৳1.1284, so ৳4,000 buys 3,544.72 units.'],
+        ['nav', 'What is NAV?', 'NAV is the fund\'s total value: cash in the bank plus money in active investments. Today that\'s ৳160,462.09 + ৳4,700,000.00 = ৳4,860,462.09.'],
+        ['inv', 'How do investments work, and how is profit shared?', 'Money invested in a business isn\'t spent. The fund still owns it, so it stays in the NAV. When an investment pays out with profit, the unit price goes up, and every member\'s savings grow in proportion to their units.']
+      ]],
+      ['Timing and fairness', [
+        ['same', 'Two members paid the same total. Why is their profit different?', 'Profit is shared by units, and units are bought at the price on the day you pay. A member who paid earlier bought cheaper units and held them through more profit events.'],
+        ['check', 'How can I check my own numbers?', T]
+      ]],
+      ['Joining, leaving and membership', [
+        ['join', 'How does a new member join?', T], ['pay', 'What are the payment options for a new member?', T],
+        ['mature', 'When does a new member start earning?', T], ['leave', 'How do I leave the fund?', T],
+        ['susp', 'When is a member suspended?', T], ['nominee', 'Why do I need a nominee?', T]
+      ]],
+      ['Roles and the investment board', [
+        ['roles', 'What can each role do?', T], ['biz', 'How can a business get investment?', T]
+      ]],
+      ['Transparency', [
+        ['loss', 'How are losses and long investments valued?', T], ['ledger', 'Why is the ledger the source of truth?', T],
+        ['see', 'What can I see?', 'Every member sees the same fund numbers and the full ledger of payments, investments, Qard-e-Hasana and withdrawals.']
+      ]]
+    ];
+    const o = this.state.open;
+    return {
+      sections: S.map(([title, qs]) => ({
+        title,
+        qs: qs.map(([id, q, a]) => ({ q, a, open: o === id, exp: o === id ? 'true' : 'false', rot: o === id ? 'transform:rotate(180deg)' : '',
+          toggle: () => this.setState({ open: o === id ? '' : id }) }))
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+# Fundsment revamp
+
+Redesign of **Fundsment** (https://www.fundsment.com), a group savings app. Members pay monthly dues
+(and optional "boosted" extra amounts) into one shared fund. The fund buys **units** at the current
+**NAV per unit**, invests in local businesses, and shares profit by units held. Currency is BDT (৳).
+Payments come in via bKash, Nagad or bank transfer and an admin approves each one from the uploaded receipt.
+
+This repo starts as a **design-only** project. There is no app code yet.
+
+## What's here
+
+```
+design/
+  fs.css              Shared stylesheet for every screen (tokens, cards, buttons, chips, tables)
+  screens/
+    canvas.json       Layout of the design canvas (pages and artboard positions)
+    *.dc.html         One file per screen, in the Claude Design canvas format
+```
+
+The source of truth for the design is the Claude artifact "Fundsment redesign":
+https://claude.ai/artifact/XHQFRe8b1iM53yequ5Ax94. The files in `design/` are a downloaded copy.
+If the artifact is edited, download again rather than editing both by hand.
+
+### About the `.dc.html` files
+- They are **not** standalone web pages. They run inside the design-canvas runtime: `<x-dc>`,
+  `{{holes}}` filled by `renderVals()`, `sc-for` / `sc-if` loops, `dc-import` for shared parts, and a
+  `class Component extends DCLogic` script for state.
+- Each file links the stylesheet as `/_blob/a250055025faf41bcf34d6000b15c1bb`. That URL only works inside
+  the artifact; locally the same CSS is `design/fs.css`.
+- Treat them as the visual and behavioral spec when building the real app.
+
+### Screens
+
+| Canvas page | Screens (file) |
+|---|---|
+| Your money | Overview (`Main`), Record a payment (`Submit`), Dues, Payment history (`History`), Profit, Withdraw, Qard-e-Hasana (`Qard`), Request investment (`Invest`), Notifications, Member card (`Card`), phone overview (`Phone`, 390px) |
+| Community fund | Fund & ledger (`Fund`), NAV history & ledger (`NavHistory`), Association profit (`AssocProfit`), Investment board (`Board`) |
+| Shop | Shop, Shop referrals (`Referrals`), Become a merchant (`Merchant`) |
+| Public site | Home, Guide |
+| Shared parts | `Topbar`, `Nav` (side menu, prop `active` picks the highlighted item) |
+
+## Design system
+
+- **Colours:** ground `#F4F6F2`, ink `#10231C`, primary green `#0B6E4F`, dark green `#0E3B2E`,
+  muted text `#5B6B63`, amber accent `#E0A458`.
+- **Type:** Plus Jakarta Sans for headings and big numbers, Inter for body text.
+- **Status chips:** `.chip.ok` (Approved/Verified), `.wait` (Waiting for review), `.bad` (needs action),
+  `.info`, `.mute`. Filter pills are plain buttons, not `.chip` (chips draw a status dot).
+- **Plain-language rule:** say "Your savings", "You put in", "Profit so far", "Your share of the fund",
+  "Fund value" instead of MY SHARE / OWNERSHIP / NAV. Always show the unit price next to a unit count.
+- Menu is grouped: Your money, Borrow & grow, Community fund, Shop, You.
+
+## Product rules the design assumes
+
+- Record a payment is a 4-step flow: amount → how you paid (channel, **transaction ID**, date) → receipt
+  upload → review with "I really paid this" checkbox → confirmation with a reference number.
+- Amount: at least ৳1, at most ৳1,000,000, at most 2 decimal places. The field starts empty, never 0.
+- Investment requests unlock after 3 approved payments.
+- Qard-e-Hasana (interest-free loan): ৳10,000–70,000, 1–3 months. The equal monthly split is an assumption.
+- Investment proposals need 60% officer approval (5 officers).
+
+## Placeholders and assumptions (confirm before building)
+
+- `[date]`, `[amount]`, `FS-[reference]`, `bKash · [your number]` are placeholders.
+- 12 Guide answers read `[Answer from the current guide]`.
+- Merchant sign-up "Store" step fields are guessed.
+- Association-profit event labels are interpretations of shortened names on the live site.
+- Product photos and the guide video are empty picture slots.
+
+## Known issues on the live site (from the Dec 2026 audit)
+
+Security (fix in code/config, not the browser):
+1. Access and refresh tokens (`daf_access`, `daf_refresh`) are kept in `localStorage`. Move to
+   httpOnly, Secure, SameSite cookies set by the backend API.
+2. No CSP, HSTS, X-Frame-Options, X-Content-Type-Options or Referrer-Policy headers.
+3. `/dashboard` is served with `Cache-Control: s-maxage=31536000`. Logged-in pages need `private, no-store`.
+4. `X-Powered-By: Next.js` is exposed (`poweredByHeader: false`).
+
+Other:
+- Amount input accepts values like `1e12`; "Boosted amount" fills in 0.
+- Most form inputs have no linked `<label>`; the notice marquee is duplicated 4× in the DOM.
+- "Download statement (PDF)" is `type=submit`.
+- `/fund` and `/card` are prefetched ~4× per page load.
+- Investment board says ৳4,600,000 invested; fund page says ৳4,700,000.
+- The ledger shows every member's name and amount to all members (confirm this is intended).
+- localStorage theme key is misspelled `fundment-theme`.
+
+## Live stack (for when app code lands here)
+
+- Frontend: Next.js (App Router, turbopack), hosted on Railway.
+- Backend: an API called "daf" issuing JWTs (`aud daf-web`, ~15 min access tokens); likely .NET.
+
+## Working rules
+
+- Never commit secrets, tokens or real member personal data beyond what is already in the design.
+- Money values: never use floats for storage or maths; use integer paisa or a decimal type.
+- Commit messages: short imperative subject line.

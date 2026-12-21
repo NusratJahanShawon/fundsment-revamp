@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Payment history</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/a250055025faf41bcf34d6000b15c1bb">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app">
+  <dc-import name="Topbar" hint-size="100%,69px"></dc-import>
+  <div class="wrap">
+    <div style="flex: 1 1 220px; max-width: 260px"><dc-import name="Nav" active="history" hint-size="100%,960px"></dc-import></div>
+    <main class="main">
+      <div class="between" style="align-items: flex-end">
+        <div>
+          <h1 class="h1">Payment history</h1>
+          <p class="lead">Every payment you've recorded, and what happened to it.</p>
+        </div>
+        <button class="btn2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>Statement (PDF)</button>
+      </div>
+
+      <div class="grid">
+        <div class="card"><p class="k">Total approved</p><p class="v">৳98,353.39</p></div>
+        <div class="card"><p class="k">Waiting for review</p><p class="v">৳0.00</p></div>
+        <div class="card"><p class="k">Units you hold</p><p class="v">87,158.8796</p></div>
+      </div>
+
+      <section class="card" style="padding: 0">
+        <div class="between" style="padding: 18px 24px; align-items: center">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <button class="mute" style="display: inline-flex; align-items: center; border-radius: 99px; border: 0; height: 36px; padding: 0 14px; font: inherit; font-size: 14px; font-weight: 600; background: #0E3B2E; color: #FFFFFF; cursor: pointer">All</button>
+            <button class="mute" style="display: inline-flex; align-items: center; border-radius: 99px; border: 0; height: 36px; padding: 0 14px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Approved</button>
+            <button class="mute" style="display: inline-flex; align-items: center; border-radius: 99px; border: 0; height: 36px; padding: 0 14px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">In review</button>
+            <button class="mute" style="display: inline-flex; align-items: center; border-radius: 99px; border: 0; height: 36px; padding: 0 14px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Needs action</button>
+          </div>
+          <p class="k">1 payment</p>
+        </div>
+        <div class="scroll">
+          <table class="t" style="min-width: 760px">
+            <thead><tr><th scope="col" style="width: 15%">Recorded</th><th scope="col" style="width: 22%">For</th><th scope="col" style="width: 20%">Paid by</th><th scope="col" style="width: 16%; text-align: right">Amount</th><th scope="col" style="width: 15%; text-align: right">Units added</th><th scope="col" style="width: 12%">Status</th></tr></thead>
+            <tbody>
+              <tr><td>18 Dec 2026</td><th scope="row" style="font-weight: 600">All previous payments</th><td>Bank · City Bank<br><span class="k">Account ending 4001</span></td><td class="num" style="text-align: right; font-weight: 600">৳98,353.39</td><td class="num" style="text-align: right">87,158.8796</td><td><span class="chip ok">Approved</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="note" style="display: flex; gap: 12px; align-items: flex-start">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 11v5M12 8v.01"></path></svg>
+        <p style="margin: 0">Units are what you own in the fund. Each approved payment buys units at that day's price (৳1.1284 now). Profit raises the price, so your units are worth more without you doing anything.</p>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

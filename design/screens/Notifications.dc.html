@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notifications</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/a250055025faf41bcf34d6000b15c1bb">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app">
+  <dc-import name="Topbar" hint-size="100%,69px"></dc-import>
+  <div class="wrap">
+    <div style="flex: 1 1 220px; max-width: 260px"><dc-import name="Nav" active="notes" hint-size="100%,960px"></dc-import></div>
+    <main class="main" style="max-width: 860px">
+      <div class="between" style="align-items: flex-end">
+        <div><h1 class="h1">Notifications</h1><p class="lead">Updates about your payments, account and the fund.</p></div>
+        <button class="btn2" onClick="{{readAll}}">Mark all as read</button>
+      </div>
+
+      <section aria-label="Notice from the committee" class="card" style="display: flex; gap: 14px; border-color: #FBD9B5; background: #FFF7ED">
+        <span class="ic" style="background: #FDECDC; color: #9A3412"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4l11 5V5L4 10zM15 9h2a3 3 0 0 1 0 6h-2"></path></svg></span>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+          <div class="between"><p style="margin: 0; font-weight: 700; color: #7C2D12">Late fee for overdue contributions</p><span class="k">Notice from the President</span></div>
+          <p style="margin: 0; color: #7C4A2A; line-height: 1.6">Please clear outstanding contributions as soon as possible. Late money can't be included in investments on time, which affects everyone's growth. To keep things fair and help planning, a late fee for overdue contributions will be introduced soon. Thank you for paying on time.</p>
+        </div>
+      </section>
+
+      <section class="card" style="padding: 0">
+        <sc-for list="{{items}}" as="n" hint-placeholder-count="2">
+          <article style="display: flex; gap: 14px; padding: 20px 24px; border-bottom: 1px solid #EEF2EF; {{n.bg}}">
+            <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.d}}"></path></svg></span>
+            <div style="flex: 1; min-width: 0">
+              <div class="between"><p style="margin: 0; font-weight: 600">{{n.title}}</p><span class="k">{{n.when}}</span></div>
+              <p style="margin: 4px 0 0; color: #3D4F47; line-height: 1.5">{{n.body}}</p>
+              <a href="{{n.href}}" style="display: inline-block; margin-top: 8px; font-weight: 600; font-size: 14px">{{n.cta}}</a>
+            </div>
+            <sc-if value="{{n.unread}}" hint-placeholder-val="{{ true }}"><span aria-label="Unread" style="flex: none; width: 10px; height: 10px; margin-top: 6px; border-radius: 5px; background: #C2410C"></span></sc-if>
+          </article>
+        </sc-for>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { read: false }; }
+  renderVals() {
+    const u = !this.state.read;
+    const bg = u ? 'background:#F6FBF8' : 'background:#FFFFFF';
+    return {
+      readAll: () => this.setState({ read: true }),
+      items: [
+        { title: 'Payment approved', when: '20 Dec 2026, 12:38', body: 'Your payment of ৳98,353.39 was approved. 87,158.8796 units were added to your savings.', cta: 'See payment history', href: 'History.dc.html', d: 'M20 6L9 17l-5-5', unread: u, bg },
+        { title: 'Your details were approved', when: '17 Dec 2026, 16:30', body: 'Your member details and nominee were approved. Your member card is ready and you can record payments.', cta: 'Open member card', href: 'Card.dc.html', d: 'M3 6h18v13H3zM3 10h18M7 15h4', unread: u, bg }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Request investment</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/a250055025faf41bcf34d6000b15c1bb">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app">
+  <dc-import name="Topbar" hint-size="100%,69px"></dc-import>
+  <div class="wrap">
+    <div style="flex: 1 1 220px; max-width: 260px"><dc-import name="Nav" active="invest" hint-size="100%,960px"></dc-import></div>
+    <main class="main">
+      <div>
+        <h1 class="h1">Request investment for your business</h1>
+        <p class="lead">The fund can invest in a member's own business. You share profit with the fund. There is no interest.</p>
+      </div>
+
+      <section class="card" style="display: flex; flex-direction: column; gap: 18px">
+        <div class="between" style="align-items: center">
+          <h2 class="h2">Not available yet</h2>
+          <span class="chip wait">1 of 3 payments</span>
+        </div>
+        <p style="margin: 0; color: #3D4F47; line-height: 1.5">You need at least 3 approved payments before you can apply. Keep paying on time and this opens up.</p>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+          <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 10px; border-radius: 5px; background: #0B6E4F"></div><span class="k">Payment 1 · approved</span></div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 10px; border-radius: 5px; background: #E6EBE7"></div><span class="k">Payment 2</span></div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 10px; border-radius: 5px; background: #E6EBE7"></div><span class="k">Payment 3</span></div>
+        </div>
+        <p class="k" style="font-size: 14px">Think this is wrong? <a href="#">Contact an admin</a></p>
+      </section>
+
+      <section class="card" style="display: flex; flex-direction: column; gap: 18px">
+        <h2 class="h2">How approval works</h2>
+        <div class="grid">
+          <div style="display: flex; flex-direction: column; gap: 10px"><span class="ic" style="width: 36px; height: 36px; border-radius: 18px; font-weight: 700">1</span><p style="margin: 0; font-weight: 600">You apply</p><p class="k" style="font-size: 14px; line-height: 1.5">Tell us about the business, how much you need and for how long.</p></div>
+          <div style="display: flex; flex-direction: column; gap: 10px"><span class="ic" style="width: 36px; height: 36px; border-radius: 18px; font-weight: 700">2</span><p style="margin: 0; font-weight: 600">Committee votes</p><p class="k" style="font-size: 14px; line-height: 1.5">60% must approve, including sign-off from the officers. One rejection closes it.</p></div>
+          <div style="display: flex; flex-direction: column; gap: 10px"><span class="ic" style="width: 36px; height: 36px; border-radius: 18px; font-weight: 700">3</span><p style="margin: 0; font-weight: 600">Money is sent</p><p class="k" style="font-size: 14px; line-height: 1.5">The deal appears on the investment board for every member to follow.</p></div>
+          <div style="display: flex; flex-direction: column; gap: 10px"><span class="ic" style="width: 36px; height: 36px; border-radius: 18px; font-weight: 700">4</span><p style="margin: 0; font-weight: 600">You share profit</p><p class="k" style="font-size: 14px; line-height: 1.5">At the end, you return the money plus the agreed profit share.</p></div>
+        </div>
+      </section>
+
+      <section class="card" style="display: flex; flex-direction: column; gap: 18px; opacity: 0.6" aria-disabled="true">
+        <div class="between"><h2 class="h2">Application</h2><span class="chip mute">Opens after 3 payments</span></div>
+        <div class="grid">
+          <div><label class="lab" for="bn">Business name</label><input id="bn" class="f" disabled></div>
+          <div><label class="lab" for="ba">Amount needed</label><input id="ba" class="f" disabled placeholder="৳"></div>
+          <div><label class="lab" for="bt">For how long</label><select id="bt" class="f" disabled><option>6 months</option></select></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
