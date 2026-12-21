@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-screen="Withdraw">
+<head>
+<meta charset="utf-8">
+<title>Withdraw profit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="lite.js"></script>
+<style>x-dc{display:none}</style>
+<link rel="stylesheet" href="fs.css">
+</head>
+<body>
+<div id="screen"></div>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app">
+  <dc-import name="Topbar" hint-size="100%,69px"></dc-import>
+  <div class="wrap" style="height: 1011px; width: 1412px">
+    <div style="flex: 1 1 220px; max-width: 260px"><dc-import name="Nav" active="withdraw" hint-size="100%,960px"></dc-import></div>
+    <main class="main">
+      <div>
+        <h1 class="h1">Withdraw profit</h1>
+        <p class="lead">Take out the profit you've earned and stay a member. An admin approves each request.</p>
+      </div>
+
+      <div class="row">
+        <section class="card" style="flex: 999 1 440px; display: flex; flex-direction: column; gap: 22px">
+          <div>
+            <p class="k" style="font-size: 14px">Available to withdraw</p>
+            <p class="big" style="margin-top: 6px">৳0.00</p>
+            <p class="k" style="margin-top: 8px">You can withdraw up to your profit so far.</p>
+          </div>
+          <div>
+            <label class="lab" for="wamt">Amount</label>
+            <p class="help">Up to ৳0.00</p>
+            <input id="wamt" class="f num" inputmode="decimal" placeholder="0.00" disabled="" style="max-width: 320px; background: #F4F6F2">
+          </div>
+          <div>
+            <label class="lab" for="wto">Send it to</label>
+            <p class="help">Where the treasurer should pay you.</p>
+            <select id="wto" class="f" disabled="" style="max-width: 320px; background: #F4F6F2"><option>bKash · [your number]</option></select>
+          </div>
+          <div class="warn" style="display: flex; gap: 12px; align-items: flex-start">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5M12 16v.01"></path></svg>
+            <span>Nothing to withdraw yet. Profit appears here after the fund's first investment settles while you hold units.</span>
+          </div>
+          <div class="row" style="gap: 10px">
+            <button class="btn" disabled="">Request withdrawal</button>
+            <a class="btn2" href="Profit.html">See my profit</a>
+          </div>
+        </section>
+
+        <aside class="card" style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 16px; background: #F8FAF8">
+          <h2 class="h2" style="font-size: 18px">What happens when you withdraw</h2>
+          <div style="display: flex; gap: 12px"><span class="ic" style="width: 32px; height: 32px; border-radius: 16px; font-weight: 700">1</span><p style="margin: 0; line-height: 1.5">You ask for an amount up to your profit.</p></div>
+          <div style="display: flex; gap: 12px"><span class="ic" style="width: 32px; height: 32px; border-radius: 16px; font-weight: 700">2</span><p style="margin: 0; line-height: 1.5">Units worth that amount are taken from your savings.</p></div>
+          <div style="display: flex; gap: 12px"><span class="ic" style="width: 32px; height: 32px; border-radius: 16px; font-weight: 700">3</span><p style="margin: 0; line-height: 1.5">An admin approves it and the treasurer sends the money.</p></div>
+          <p class="k" style="font-size: 14px; line-height: 1.5; border-top: 1px solid #E3E9E4; padding-top: 14px">Want to leave Fundsment completely? That's a separate process. <a href="Guide.html">How leaving works</a></p>
+        </aside>
+      </div>
+
+      <section class="card" style="padding: 0">
+        <div style="padding: 20px 24px 8px"><h2 class="h2" style="font-size: 18px">Your withdrawal requests</h2></div>
+        <div class="empty" style="padding: 28px 20px 36px"><p style="margin: 0">No requests yet.</p></div>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

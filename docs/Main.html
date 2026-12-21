@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-screen="Main">
+<head>
+<meta charset="utf-8">
+<title>Fundsment overview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="lite.js"></script>
+<style>x-dc{display:none}</style>
+<link rel="stylesheet" href="fs.css">
+</head>
+<body>
+<div id="screen"></div>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app">
+  <dc-import name="Topbar" hint-size="100%,69px"></dc-import>
+  <div class="wrap">
+    <div style="flex: 1 1 220px; max-width: 260px"><dc-import name="Nav" active="home" hint-size="100%,960px"></dc-import></div>
+    <main class="main">
+      <div class="between" style="align-items: flex-end">
+        <div>
+          <p class="k" style="font-size: 15px; margin-bottom: 6px">Monday, 21 December</p>
+          <h1 class="h1">Good afternoon, Nusrat</h1>
+        </div>
+        <div class="row" style="gap: 10px">
+          <button class="btn2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>Statement (PDF)</button>
+          <a class="btn" href="Submit.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Record a payment</a>
+        </div>
+      </div>
+
+      <sc-if value="{{showNotice}}" hint-placeholder-val="{{ true }}">
+        <section aria-label="Notice from the committee" class="warn" style="display: flex; gap: 14px; align-items: center; border-radius: 16px; padding: 16px 18px">
+          <span class="ic" style="background: #FDECDC; color: #9A3412"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4l11 5V5L4 10zM15 9h2a3 3 0 0 1 0 6h-2"></path></svg></span>
+          <div style="flex: 1; min-width: 0">
+            <p style="margin: 0; font-weight: 600">A late fee is coming for overdue contributions</p>
+            <p style="margin: 2px 0 0">Please clear any outstanding dues soon, so the money can be invested on time. From the President.</p>
+          </div>
+          <a href="Notifications.html" style="font-weight: 600; color: #9A3412">Read</a>
+          <button onClick="{{hideNotice}}" aria-label="Dismiss notice" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; cursor: pointer; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A3412" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        </section>
+      </sc-if>
+
+      <div class="row">
+        <section class="dark" style="flex: 2 1 480px; display: flex; flex-direction: column; gap: 22px">
+          <div class="between" style="align-items: center"><h2 style="margin: 0; font-size: 15px; font-weight: 500; color: #B9DCCB">Your savings</h2><span class="chip" style="background: #1A5442; color: #D7EFE3">Up to date</span></div>
+          <div>
+            <p class="big" style="font-size: 52px">৳98,353.39</p>
+            <p style="margin: 10px 0 0; color: #B9DCCB">Your part of the group fund today</p>
+          </div>
+          <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); padding-top: 20px; border-top: 1px solid #23604D">
+            <div><p class="k">You put in</p><p class="v" style="font-size: 19px">৳98,353.39</p></div>
+            <div><p class="k">Profit so far</p><p class="v" style="font-size: 19px">৳0.00</p></div>
+            <div><p class="k">Your share of the fund</p><p class="v" style="font-size: 19px">2.0235%</p></div>
+          </div>
+          <p class="num" style="margin: 0; font-size: 13px; color: #9CC9B4">87,158.8796 units × ৳1.1284 per unit</p>
+        </section>
+        <section class="card" style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 12px">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></span>
+          <h2 class="h2" style="font-size: 22px">You're all caught up</h2>
+          <p style="margin: 0; color: #5B6B63; line-height: 1.5">No monthly payments are due. We'll remind you before the next one.</p>
+          <a class="btn2" href="Submit.html" style="margin-top: auto">Make an extra payment</a>
+        </section>
+      </div>
+
+      <section class="card" style="display: flex; flex-direction: column; gap: 18px">
+        <div class="between"><h2 class="h2">Group fund</h2><a href="Fund.html" style="font-weight: 600; font-size: 14px">Fund &amp; ledger</a></div>
+        <div class="grid">
+          <div><p class="k" style="font-size: 14px">Total value (NAV)</p><p class="v">৳4,860,462.09</p></div>
+          <div><p class="k" style="font-size: 14px">Invested</p><p class="v">৳4,700,000.00</p></div>
+          <div><p class="k" style="font-size: 14px">Cash in bank</p><p class="v">৳160,462.09</p></div>
+        </div>
+        <div role="img" aria-label="96.7 percent invested, 3.3 percent cash" style="display: flex; gap: 3px; height: 12px">
+          <div style="width: 96.7%; background: #0B6E4F; border-radius: 6px 0 0 6px"></div>
+          <div style="flex: 1; background: #E0A458; border-radius: 0 6px 6px 0"></div>
+        </div>
+        <p class="k">Invested 96.7% · Cash 3.3% · The bank balance can lag a few days.</p>
+      </section>
+
+      <div class="row">
+        <section class="card" style="flex: 2 1 480px; padding: 0">
+          <div class="between" style="padding: 22px 24px 14px"><h2 class="h2">Recent payments</h2><a href="History.html" style="font-weight: 600; font-size: 14px">All payments</a></div>
+          <div class="scroll">
+            <table class="t" style="min-width: 560px">
+              <thead><tr><th scope="col" style="width: 22%">Date</th><th scope="col" style="width: 30%">For</th><th scope="col" style="width: 26%; text-align: right">Amount</th><th scope="col" style="width: 22%">Status</th></tr></thead>
+              <tbody><tr><td>18 Dec 2026</td><th scope="row" style="font-weight: 500">All previous payments<br><span class="k">Bank · City Bank</span></th><td class="num" style="text-align: right; font-weight: 600">৳98,353.39</td><td><span class="chip ok">Approved</span></td></tr></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="card" style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 12px">
+          <h2 class="h2" style="font-size: 18px">Unlock investment for your business</h2>
+          <p style="margin: 0; color: #5B6B63; line-height: 1.5">3 approved payments are needed. You have 1.</p>
+          <div class="bar" role="img" aria-label="1 of 3"><span style="width: 33%"></span></div>
+          <a href="Invest.html" style="font-weight: 600; font-size: 14px; margin-top: auto">How it works</a>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { notice: true }; }
+  renderVals() {
+    return { showNotice: this.state.notice, hideNotice: () => this.setState({ notice: false }) };
+  }
+}
+</script>
+</body>
+</html>

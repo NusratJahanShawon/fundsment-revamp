@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-screen="Board">
+<head>
+<meta charset="utf-8">
+<title>Investment board</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="lite.js"></script>
+<style>x-dc{display:none}</style>
+<link rel="stylesheet" href="fs.css">
+</head>
+<body>
+<div id="screen"></div>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app">
+  <dc-import name="Topbar" hint-size="100%,69px"></dc-import>
+  <div class="wrap">
+    <div style="flex: 1 1 220px; max-width: 260px"><dc-import name="Nav" active="board" hint-size="100%,960px"></dc-import></div>
+    <main class="main">
+      <div>
+        <h1 class="h1">Investment board</h1>
+        <p class="lead">Where the fund's money is working, when it comes back, and what the committee is voting on.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card"><p class="k">Active investments</p><p class="v">6</p></div>
+        <div class="card"><p class="k">Money invested</p><p class="v">৳4,600,000.00</p></div>
+        <div class="card"><p class="k">Expected back</p><p class="v">৳4,600,000.00</p><p class="k" style="margin-top: 4px">Profit not set yet</p></div>
+        <div class="card"><p class="k">Average length</p><p class="v">4 months</p></div>
+      </div>
+
+      <section class="card" style="padding: 0">
+        <div style="padding: 20px 24px 12px"><h2 class="h2">Active investments</h2><p class="k" style="margin-top: 4px; font-size: 14px">In order of when the money comes back. Your share is 2.0235% of each.</p></div>
+        <div class="scroll">
+          <table class="t" style="min-width: 720px">
+            <thead><tr><th scope="col" style="width: 30%">Business</th><th scope="col" style="width: 18%">Comes back</th><th scope="col" style="width: 20%; text-align: right">Invested</th><th scope="col" style="width: 16%; text-align: right">Your part</th><th scope="col" style="width: 16%">Status</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" style="font-weight: 600">OpenLab<br><span class="k">6 months</span></th><td>Dec 2026</td><td class="num" style="text-align: right; font-weight: 600">৳1,500,000</td><td class="num" style="text-align: right">৳30,353</td><td><span class="chip wait">Due this month</span></td></tr>
+              <tr><th scope="row" style="font-weight: 600">RO Group</th><td>Jan 2027</td><td class="num" style="text-align: right; font-weight: 600">৳1,000,000</td><td class="num" style="text-align: right">৳20,235</td><td><span class="chip ok">Active</span></td></tr>
+              <tr><th scope="row" style="font-weight: 600">Furnito</th><td>Jan 2027</td><td class="num" style="text-align: right; font-weight: 600">৳500,000</td><td class="num" style="text-align: right">৳10,118</td><td><span class="chip ok">Active</span></td></tr>
+              <tr><th scope="row" style="font-weight: 600">Winter clothing business</th><td>Feb 2027</td><td class="num" style="text-align: right; font-weight: 600">৳500,000</td><td class="num" style="text-align: right">৳10,118</td><td><span class="chip ok">Active</span></td></tr>
+              <tr><th scope="row" style="font-weight: 600">Lavan Agro</th><td>Apr 2027</td><td class="num" style="text-align: right; font-weight: 600">৳600,000</td><td class="num" style="text-align: right">৳12,141</td><td><span class="chip ok">Active</span></td></tr>
+              <tr><th scope="row" style="font-weight: 600">Dr. Lithium</th><td>May 2027</td><td class="num" style="text-align: right; font-weight: 600">৳500,000</td><td class="num" style="text-align: right">৳10,118</td><td><span class="chip ok">Active</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="between"><h2 class="h2">Proposals being voted on</h2><span class="chip info">2 open</span></div>
+      <div class="row">
+        <sc-for list="{{props}}" as="p" hint-placeholder-count="2">
+          <section class="card" style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 16px">
+            <div class="between" style="align-items: flex-start">
+              <div><h3 class="h2" style="font-size: 19px">{{p.name}}</h3><p class="k" style="margin-top: 4px; font-size: 14px">{{p.meta}}</p></div>
+              <span class="chip mute">Voting</span>
+            </div>
+            <div>
+              <div class="between" style="margin-bottom: 8px"><span style="font-weight: 600">0 of 5 approved</span><span class="k">3 needed (60%)</span></div>
+              <div style="position: relative" class="bar"><span style="width: 0%"></span></div>
+              <div style="position: relative; height: 0"><span style="position: absolute; left: 60%; top: -14px; width: 2px; height: 18px; background: #10231C"></span></div>
+            </div>
+            <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+              <sc-for list="{{officers}}" as="o" hint-placeholder-count="5">
+                <li class="between" style="padding: 10px 0; border-top: 1px solid #EEF2EF; align-items: center">
+                  <span style="display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 16px; background: #EEF2EF; display: grid; place-items: center; font-size: 13px; font-weight: 600">{{o.i}}</span><span><span style="font-weight: 500">{{o.n}}</span><br><span class="k">{{o.r}}</span></span></span>
+                  <span class="chip mute">Not voted</span>
+                </li>
+              </sc-for>
+            </ul>
+            <p class="k" style="font-size: 13px">One rejection from an officer closes the proposal.</p>
+          </section>
+        </sc-for>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      props: [{ name: 'OpenLab', meta: '৳1,000,000 for 6 months' }, { name: 'A to Z Tiles and Sanitary', meta: '৳1,200,000 for 6 months' }],
+      officers: [
+        { i: 'JT', n: 'Jamil Hasnine Tamim', r: 'President' }, { i: 'NN', n: 'Nasif Hasnine Nahin', r: 'Treasurer' },
+        { i: 'RA', n: 'Ruhul Azam', r: 'Secretary' }, { i: 'MS', n: 'MD Sorwar Hosen', r: 'Investment Manager' },
+        { i: 'AG', n: 'Abdul Gafur', r: 'Policy Manager' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

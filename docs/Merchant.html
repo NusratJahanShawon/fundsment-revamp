@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-screen="Merchant">
+<head>
+<meta charset="utf-8">
+<title>Become a merchant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="lite.js"></script>
+<style>x-dc{display:none}</style>
+<link rel="stylesheet" href="fs.css">
+</head>
+<body>
+<div id="screen"></div>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app">
+  <dc-import name="Topbar" hint-size="100%,69px"></dc-import>
+  <div class="wrap">
+    <div style="flex: 1 1 220px; max-width: 260px"><dc-import name="Nav" active="merchant" hint-size="100%,960px"></dc-import></div>
+    <main class="main">
+      <div>
+        <h1 class="h1">Open your store on Fundsment Shop</h1>
+        <p class="lead">Sell to members and their networks. Takes about 5 minutes. We've filled in what we know.</p>
+      </div>
+
+      <ol aria-label="Steps" style="list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap">
+        <sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+          <li aria-current="{{s.cur}}" style="display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 99px; font-size: 14px; font-weight: 600; {{s.style}}"><span style="width: 26px; height: 26px; border-radius: 13px; display: grid; place-items: center; font-size: 13px; {{s.dot}}">{{s.mark}}</span>{{s.label}}</li>
+        </sc-for>
+      </ol>
+
+      <div class="row" style="align-items: flex-start">
+        <section class="card" style="flex: 999 1 480px; padding: 32px; display: flex; flex-direction: column; gap: 22px">
+          <sc-if value="{{is1}}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; gap: 20px">
+              <h2 class="h2">About you</h2>
+              <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))">
+                <div><label class="lab" for="m1">Full name</label><input id="m1" class="f" value="Nusrat Jahan Shawon" autocomplete="name"></div>
+                <div><label class="lab" for="m2">Email</label><input id="m2" class="f" type="email" value="n•••••@gmail.com" autocomplete="email"><p class="help" style="margin-top: 6px">Your member email. The seller panel is added to this account.</p></div>
+                <div><label class="lab" for="m3">Mobile number</label><input id="m3" class="f" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="tel"></div>
+                <div><label class="lab" for="m4">NID number</label><input id="m4" class="f" inputmode="numeric" placeholder="10 or 17 digits"><p class="help" style="margin-top: 6px">Only the Fundsment review team sees this.</p></div>
+              </div>
+              <div style="max-width: 360px"><label class="lab" for="m5">Referred by <span class="k" style="font-weight: 400">(optional)</span></label><input id="m5" class="f" placeholder="Member card number, e.g. FM-000012"></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{is2}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 20px">
+              <h2 class="h2">Your store</h2>
+              <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))">
+                <div><label class="lab" for="s1">Store name</label><input id="s1" class="f" placeholder="What buyers will see"></div>
+                <div><label class="lab" for="s2">What do you sell?</label><select id="s2" class="f"><option>Choose a category</option><option>Building blocks &amp; kids' gifts</option><option>Clothing</option><option>Food &amp; groceries</option><option>Other</option></select></div>
+                <div><label class="lab" for="s3">You ship from</label><select id="s3" class="f"><option>Dhaka</option><option>Outside Dhaka</option></select></div>
+              </div>
+              <div><label class="lab" for="s4">About your store</label><textarea id="s4" class="f" placeholder="A few lines about your products"></textarea></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{is3}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 16px">
+              <h2 class="h2">Check and send</h2>
+              <div class="note">Fundsment reviews every seller before the store opens. You'll get a notification when it's decided.</div>
+              <label style="display: flex; gap: 12px; align-items: flex-start; cursor: pointer; line-height: 1.5"><input type="checkbox" style="width: 22px; height: 22px; margin: 1px 0 0; accent-color: #0B6E4F; flex: none"><span>I agree to the seller terms and confirm the details are correct.</span></label>
+            </div>
+          </sc-if>
+          <div class="between" style="padding-top: 20px; border-top: 1px solid #E3E9E4">
+            <button class="btn2" onClick="{{back}}" disabled="{{first}}">Back</button>
+            <button class="btn" onClick="{{next}}">{{nextLabel}}</button>
+          </div>
+        </section>
+
+        <aside class="card" style="flex: 1 1 260px; background: #F8FAF8; display: flex; flex-direction: column; gap: 14px">
+          <h2 class="h2" style="font-size: 17px">Why sell here</h2>
+          <p style="margin: 0; line-height: 1.5; color: #3D4F47">Buyers trust verified members. Cash on Delivery and bKash are built in.</p>
+          <p style="margin: 0; line-height: 1.5; color: #3D4F47">The shop commission goes into the community fund, so your sales help grow everyone's savings.</p>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { step: 1 }; }
+  renderVals() {
+    const st = this.state.step;
+    const steps = ['You', 'Store', 'Review'].map((label, i) => {
+      const k = i + 1, done = st > k, cur = st === k;
+      return { label, cur: cur ? 'step' : 'false', mark: done ? '✓' : String(k),
+        style: cur ? 'background:#0E3B2E;color:#FFFFFF' : done ? 'background:#DCEFE5;color:#0B6E4F' : 'background:#FFFFFF;color:#5B6B63;border:1px solid #E3E9E4',
+        dot: cur ? 'background:#FFFFFF;color:#0E3B2E' : done ? 'background:#0B6E4F;color:#FFFFFF' : 'background:#EEF2EF;color:#5B6B63' };
+    });
+    return {
+      steps, is1: st === 1, is2: st === 2, is3: st === 3, first: st === 1,
+      nextLabel: st === 3 ? 'Send application' : 'Continue',
+      back: () => this.setState({ step: Math.max(1, st - 1) }),
+      next: () => this.setState({ step: Math.min(3, st + 1) })
+    };
+  }
+}
+</script>
+</body>
+</html>

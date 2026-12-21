@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-screen="Topbar">
+<head>
+<meta charset="utf-8">
+<title>Top bar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="lite.js"></script>
+<style>x-dc{display:none}</style>
+<link rel="stylesheet" href="fs.css">
+</head>
+<body>
+<div id="screen"></div>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 32px; background: #FFFFFF; border-bottom: 1px solid #E3E9E4; flex-wrap: wrap; font-family: Inter, system-ui, sans-serif; color: #10231C">
+  <a href="Main.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: #10231C">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#0B6E4F"></circle><path d="M16 24V13M16 17c-4 0-6-3-6-6 4 0 6 2 6 6zM16 15c0-4 2-6 6-6 0 3-2 6-6 6z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.02em">Fundsment</span>
+  </a>
+  <div style="display: flex; align-items: center; gap: 8px">
+    <a href="Notifications.html" aria-label="Notifications, 2 unread" style="position: relative; width: 44px; height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid #E3E9E4; display: grid; place-items: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3D4F47" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg>
+      <span style="position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 4px; background: #C2410C"></span>
+    </a>
+    <a href="Card.html" style="display: flex; align-items: center; gap: 10px; height: 44px; box-sizing: border-box; padding: 0 12px 0 6px; border-radius: 12px; border: 1px solid #E3E9E4; text-decoration: none; color: #10231C">
+      <span style="width: 32px; height: 32px; border-radius: 10px; background: #DCEFE5; color: #0B6E4F; display: grid; place-items: center; font-weight: 600">N</span>
+      <span style="font-weight: 500">Nusrat</span>
+    </a>
+  </div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":70}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

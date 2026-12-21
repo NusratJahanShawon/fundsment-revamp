@@ -21,6 +21,16 @@ The source of truth for the design is the Claude artifact "Fundsment redesign":
 https://claude.ai/artifact/XHQFRe8b1iM53yequ5Ax94. The files in `design/` are a downloaded copy.
 If the artifact is edited, download again rather than editing both by hand.
 
+### Shareable site (`docs/`, GitHub Pages)
+
+- `docs/` is **generated**: run `node site-src/build.mjs` after any change to `design/`, and commit
+  the result. Never edit `docs/` by hand.
+- `site-src/lite.js` is a small renderer written for this repo. It supports exactly what the screens use:
+  `{{path}}` holes, `sc-if`, `sc-for`, `dc-import` with props, `<helmet>`, and `setState`. If a screen
+  starts using another canvas feature, extend `lite.js` too.
+- `site-src/index.html` is the landing page listing all screens; add new screens to it.
+- Check changes with a local static server (screens `fetch` Topbar/Nav, so `file://` fails).
+
 ### About the `.dc.html` files
 - They are **not** standalone web pages. They run inside the design-canvas runtime: `<x-dc>`,
   `{{holes}}` filled by `renderVals()`, `sc-for` / `sc-if` loops, `dc-import` for shared parts, and a

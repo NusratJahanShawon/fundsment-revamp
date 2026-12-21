@@ -41,3 +41,5 @@ textarea.f{height:110px;padding:12px 14px;resize:vertical}
 .note{padding:14px 16px;border-radius:12px;background:#F1F6F3;border:1px solid #DCE8E1;font-size:14px;line-height:1.5;color:#3D4F47}
 .warn{padding:14px 16px;border-radius:12px;background:#FFF7ED;border:1px solid #FBD9B5;font-size:14px;line-height:1.5;color:#7C2D12}
 .slot{background:#E6EEE9;color:#5B6B63;font-size:13px;display:grid;place-items:center;border-radius:14px}
+
+button:disabled{opacity:.45;cursor:not-allowed}

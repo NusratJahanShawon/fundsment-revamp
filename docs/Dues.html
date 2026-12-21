@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-screen="Dues">
+<head>
+<meta charset="utf-8">
+<title>Dues</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="lite.js"></script>
+<style>x-dc{display:none}</style>
+<link rel="stylesheet" href="fs.css">
+</head>
+<body>
+<div id="screen"></div>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app">
+  <dc-import name="Topbar" hint-size="100%,69px"></dc-import>
+  <div class="wrap">
+    <div style="flex: 1 1 220px; max-width: 260px"><dc-import name="Nav" active="dues" hint-size="100%,960px"></dc-import></div>
+    <main class="main">
+      <div>
+        <h1 class="h1">Dues</h1>
+        <p class="lead">Monthly contributions you haven't paid yet. Pay outside the app, then record the payment with your receipt.</p>
+      </div>
+
+      <div style="display: inline-flex; gap: 4px; padding: 4px; background: #E6EDE8; border-radius: 12px; align-self: flex-start" role="tablist" aria-label="Show">
+        <button role="tab" aria-selected="{{aSel}}" onClick="{{showNone}}" style="height: 40px; padding: 0 16px; border: 0; border-radius: 9px; font: inherit; font-weight: 600; cursor: pointer; {{aStyle}}">Your dues today</button>
+        <button role="tab" aria-selected="{{bSel}}" onClick="{{showSome}}" style="height: 40px; padding: 0 16px; border: 0; border-radius: 9px; font: inherit; font-weight: 600; cursor: pointer; {{bStyle}}">Example: with missed months</button>
+      </div>
+
+      <sc-if value="{{none}}" hint-placeholder-val="{{ true }}">
+        <section class="card" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 56px 24px">
+          <span class="ic" style="width: 64px; height: 64px; border-radius: 20px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></span>
+          <h2 class="h2" style="font-size: 24px">You're all caught up</h2>
+          <p style="margin: 0; color: #5B6B63; max-width: 420px; line-height: 1.5">No missed monthly payments. Paying on time means your money starts earning with the next investment.</p>
+          <div class="row" style="gap: 10px; justify-content: center; margin-top: 8px">
+            <a class="btn2" href="History.html">See payment history</a>
+            <a class="btn" href="Submit.html">Make an extra payment</a>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{some}}" hint-placeholder-val="{{ false }}">
+        <section class="warn" style="display: flex; gap: 14px; align-items: center; border-radius: 16px">
+          <span class="ic" style="background: #FDECDC; color: #9A3412"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3 2"></path></svg></span>
+          <div style="flex: 1"><p style="margin: 0; font-weight: 600">2 months to pay · ৳8,000.00 in total</p><p style="margin: 2px 0 0">Example only. A late fee may apply to overdue months soon.</p></div>
+        </section>
+        <section class="card" style="padding: 0">
+          <div class="scroll">
+            <table class="t" style="min-width: 620px">
+              <thead><tr><th scope="col" style="width: 28%">Month</th><th scope="col" style="width: 22%">Was due</th><th scope="col" style="width: 20%; text-align: right">Amount</th><th scope="col" style="width: 15%">Status</th><th scope="col" style="width: 15%"><br></th></tr></thead>
+              <tbody>
+                <tr><th scope="row" style="font-weight: 600">November 2026</th><td>10 Nov 2026</td><td class="num" style="text-align: right; font-weight: 600">৳4,000.00</td><td><span class="chip bad">Overdue</span></td><td style="text-align: right"><a class="btn" href="Submit.html" style="height: 40px; padding: 0 14px; font-size: 14px">Pay</a></td></tr>
+                <tr><th scope="row" style="font-weight: 600">December 2026</th><td>10 Dec 2026</td><td class="num" style="text-align: right; font-weight: 600">৳4,000.00</td><td><span class="chip wait">Due now</span></td><td style="text-align: right"><a class="btn" href="Submit.html" style="height: 40px; padding: 0 14px; font-size: 14px">Pay</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </sc-if>
+
+      <section class="card" style="display: flex; flex-direction: column; gap: 14px">
+        <h2 class="h2" style="font-size: 18px">How paying works</h2>
+        <div class="grid">
+          <div style="display: flex; gap: 12px"><span class="ic" style="width: 32px; height: 32px; border-radius: 16px; font-weight: 700">1</span><p style="margin: 0; line-height: 1.5">Send money by bKash, Nagad, bank transfer or cash deposit.</p></div>
+          <div style="display: flex; gap: 12px"><span class="ic" style="width: 32px; height: 32px; border-radius: 16px; font-weight: 700">2</span><p style="margin: 0; line-height: 1.5">Record it here with the transaction ID and a receipt photo.</p></div>
+          <div style="display: flex; gap: 12px"><span class="ic" style="width: 32px; height: 32px; border-radius: 16px; font-weight: 700">3</span><p style="margin: 0; line-height: 1.5">An admin checks it. Once approved, units are added to your savings.</p></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { some: false }; }
+  renderVals() {
+    const s = this.state.some;
+    const on = 'background:#FFFFFF;color:#10231C;box-shadow:0 1px 2px rgba(0,0,0,0.08)', off = 'background:transparent;color:#3D4F47';
+    return { none: !s, some: s, aSel: s ? 'false' : 'true', bSel: s ? 'true' : 'false', aStyle: s ? off : on, bStyle: s ? on : off,
+      showNone: () => this.setState({ some: false }), showSome: () => this.setState({ some: true }) };
+  }
+}
+</script>
+</body>
+</html>
