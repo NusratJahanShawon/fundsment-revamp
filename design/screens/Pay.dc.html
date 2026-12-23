@@ -9,7 +9,7 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>body{margin:0} .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
 </helmet>
 <div class="app">
@@ -32,7 +32,7 @@
         <section class="card" style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 48px 24px; text-align: center">
           <span class="ic" style="width: 52px; height: 52px; border-radius: 26px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
           <h2 class="h2">You're all caught up</h2>
-          <p style="margin: 0; color: #5B6B63; max-width: 420px; line-height: 1.5">No monthly contributions are due. Payments you've already sent are waiting for an admin to check them.</p>
+          <p style="margin: 0; color: #6B5D52; max-width: 420px; line-height: 1.5">No monthly contributions are due. Payments you've already sent are waiting for an admin to check them.</p>
           <div class="row" style="justify-content: center; gap: 10px; margin-top: 6px"><a class="btn" href="Main.dc.html">Back to overview</a><a class="btn2" href="Submit.dc.html">Pay an extra amount</a></div>
         </section>
       </sc-if>
@@ -41,7 +41,7 @@
         <section class="card" style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 48px 24px; text-align: center; border-color: #F0D9B5">
           <span class="ic" style="width: 52px; height: 52px; border-radius: 26px; background: #FBF1E2; color: #9A6413"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5M12 16.5v.01M10.3 3.9L2.5 18a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg></span>
           <h2 class="h2">Your profile needs approval first</h2>
-          <p style="margin: 0; color: #5B6B63; max-width: 440px; line-height: 1.5">An admin has to approve your personal details and your nominee before you can pay. This usually happens once, when you join.</p>
+          <p style="margin: 0; color: #6B5D52; max-width: 440px; line-height: 1.5">An admin has to approve your personal details and your nominee before you can pay. This usually happens once, when you join.</p>
           <a class="btn" href="Card.dc.html" style="margin-top: 6px">Check my profile</a>
         </section>
       </sc-if>
@@ -50,7 +50,7 @@
         <section class="card" style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 48px 24px; text-align: center">
           <span class="ic" style="width: 52px; height: 52px; border-radius: 26px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
           <h2 class="h2">Sent for review</h2>
-          <p style="margin: 0; color: #5B6B63; max-width: 440px; line-height: 1.5">We'll tell you when an admin has checked your receipt. Until then it shows as "Waiting for review" in your payment history.</p>
+          <p style="margin: 0; color: #6B5D52; max-width: 440px; line-height: 1.5">We'll tell you when an admin has checked your receipt. Until then it shows as "Waiting for review" in your payment history.</p>
           <div class="row" style="justify-content: center; gap: 10px; margin-top: 6px"><a class="btn" href="History.dc.html">See payment history</a><button type="button" class="btn2" onClick="{{restart}}">Back</button></div>
         </section>
       </sc-if>
@@ -67,7 +67,7 @@
               <h2 class="h2" style="font-size: 18px">How did you pay?</h2>
               <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px">
                 <sc-for list="{{channels}}" as="c" hint-placeholder-count="5">
-                  <button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="box-sizing: border-box; {{c.style}}"><span style="font-weight: 600">{{c.label}}</span><span style="font-size: 13px; color: #5B6B63">{{c.sub}}</span></button>
+                  <button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="box-sizing: border-box; {{c.style}}"><span style="font-weight: 600">{{c.label}}</span><span style="font-size: 13px; color: #6B5D52">{{c.sub}}</span></button>
                 </sc-for>
               </div>
 
@@ -78,14 +78,14 @@
                     <button type="button" onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="box-sizing: border-box; {{a.style}}"><span style="font-weight: 600">{{a.label}}</span><span class="k">{{a.sub}}</span></button>
                   </sc-for>
                   <sc-if value="{{showAdd}}" hint-placeholder-val="{{ false }}">
-                    <div style="display: flex; flex-direction: column; gap: 14px; padding: 18px; border: 1.5px solid #0B6E4F; border-radius: 14px; background: #F8FBF9">
+                    <div style="display: flex; flex-direction: column; gap: 14px; padding: 18px; border: 1.5px solid #55684A; border-radius: 14px; background: #FAF9F4">
                       <div style="display: flex; flex-wrap: wrap; gap: 14px">
                         <div style="flex: 1 1 220px"><label class="lab" for="bank">Bank</label>
                           <select id="bank" class="f" onChange="{{onBank}}"><option value="">Choose a bank</option><option value="Al-Arafah Bank" selected="{{bk.b0}}">Al-Arafah Bank</option><option value="Bank Asia" selected="{{bk.b1}}">Bank Asia</option><option value="BRAC Bank" selected="{{bk.b2}}">BRAC Bank</option><option value="City Bank" selected="{{bk.b3}}">City Bank</option><option value="Dhaka Bank" selected="{{bk.b4}}">Dhaka Bank</option><option value="Dutch-Bangla Bank" selected="{{bk.b5}}">Dutch-Bangla Bank</option><option value="Eastern Bank" selected="{{bk.b6}}">Eastern Bank</option><option value="Islami Bank" selected="{{bk.b7}}">Islami Bank</option><option value="Pubali Bank" selected="{{bk.b8}}">Pubali Bank</option><option value="Sonali Bank" selected="{{bk.b9}}">Sonali Bank</option><option value="Standard Chartered" selected="{{bk.b10}}">Standard Chartered</option><option value="Trust Bank" selected="{{bk.b11}}">Trust Bank</option><option value="UCB" selected="{{bk.b12}}">UCB</option></select></div>
                         <div style="flex: 1 1 220px"><label class="lab" for="acct">Account number</label>
                           <input id="acct" class="f num" inputmode="numeric" autocomplete="off" value="{{acct}}" onChange="{{onAcct}}"></div>
                       </div>
-                      <label style="display: flex; gap: 10px; align-items: center; font-size: 15px; cursor: pointer"><input type="checkbox" checked="{{saveAcct}}" onChange="{{onSave}}" style="width: 20px; height: 20px; accent-color: #0B6E4F">Save this account for next time</label>
+                      <label style="display: flex; gap: 10px; align-items: center; font-size: 15px; cursor: pointer"><input type="checkbox" checked="{{saveAcct}}" onChange="{{onSave}}" style="width: 20px; height: 20px; accent-color: #55684A">Save this account for next time</label>
                     </div>
                   </sc-if>
                 </div>
@@ -95,13 +95,13 @@
             <section class="card" style="display: flex; flex-direction: column; gap: 14px">
               <div><h2 class="h2" style="font-size: 18px">Receipt screenshots</h2><p class="k" style="margin-top: 4px; font-size: 14px">Photos or PDFs. You can add more than one, for example the SMS and the app screen.</p></div>
               <sc-for list="{{files}}" as="f" hint-placeholder-count="0">
-                <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid #E3E9E4; border-radius: 12px">
+                <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid #E6DDD0; border-radius: 12px">
                   <span class="ic" style="width: 36px; height: 36px; font-size: 11px; font-weight: 700">{{f.kind}}</span>
                   <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500">{{f.name}}</span>
-                  <button type="button" onClick="{{f.remove}}" aria-label="{{f.removeLabel}}" style="min-height: 40px; padding: 0 12px; border: 0; background: transparent; color: #0B6E4F; font: inherit; font-weight: 600; cursor: pointer">Remove</button>
+                  <button type="button" onClick="{{f.remove}}" aria-label="{{f.removeLabel}}" style="min-height: 40px; padding: 0 12px; border: 0; background: transparent; color: #55684A; font: inherit; font-weight: 600; cursor: pointer">Remove</button>
                 </div>
               </sc-for>
-              <label style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; border: 1.5px dashed #9CC9B4; border-radius: 14px; background: #F8FBF9; color: #0B6E4F; font-weight: 600; cursor: pointer">
+              <label style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; border: 1.5px dashed #BBC9AE; border-radius: 14px; background: #FAF9F4; color: #55684A; font-weight: 600; cursor: pointer">
                 <input type="file" class="sr" multiple accept="image/jpeg,image/png,image/webp,application/pdf" onChange="{{onFiles}}">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>{{addLabel}}
               </label>
@@ -114,14 +114,14 @@
           </div>
 
           <aside class="dark" style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 14px; position: sticky; top: 24px">
-            <p class="k" style="color: #9CC9B4">You're paying</p>
+            <p class="k" style="color: #BBC9AE">You're paying</p>
             <p class="big" style="font-size: 36px">৳[amount]</p>
-            <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; border-top: 1px solid #1F5A47; padding-top: 14px">
-              <div class="between"><span style="color: #9CC9B4">For</span><span style="font-weight: 600">[month]</span></div>
-              <div class="between"><span style="color: #9CC9B4">Paid by</span><span style="font-weight: 600">{{channelShow}}</span></div>
-              <div class="between"><span style="color: #9CC9B4">Screenshots</span><span style="font-weight: 600">{{fileCount}}</span></div>
+            <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; border-top: 1px solid #45563B; padding-top: 14px">
+              <div class="between"><span style="color: #BBC9AE">For</span><span style="font-weight: 600">[month]</span></div>
+              <div class="between"><span style="color: #BBC9AE">Paid by</span><span style="font-weight: 600">{{channelShow}}</span></div>
+              <div class="between"><span style="color: #BBC9AE">Screenshots</span><span style="font-weight: 600">{{fileCount}}</span></div>
             </div>
-            <p style="margin: 0; padding: 12px 14px; border-radius: 12px; background: #1A5442; color: #D7EFE3; font-size: 13px; line-height: 1.5">Nothing is charged through this app. You pay by bKash, Nagad, bank or cash, then tell us here.</p>
+            <p style="margin: 0; padding: 12px 14px; border-radius: 12px; background: #4A3A30; color: #D4C4B0; font-size: 13px; line-height: 1.5">Nothing is charged through this app. You pay by bKash, Nagad, bank or cash, then tell us here.</p>
           </aside>
         </div>
       </sc-if>
@@ -137,8 +137,8 @@ class Component extends DCLogic {
   }
   renderVals() {
     const s = this.state, set = (o) => this.setState(o);
-    const pill = (on) => 'display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:99px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;' + (on ? 'border:0;background:#0E3B2E;color:#FFFFFF' : 'border:1px solid #CBD6CF;background:#FFFFFF;color:#3D4F47');
-    const tile = (on) => 'display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:68px;padding:14px 16px;border-radius:14px;cursor:pointer;font:inherit;color:#10231C;' + (on ? 'border:2px solid #0B6E4F;background:#EEF6F1' : 'border:1.5px solid #CBD6CF;background:#FFFFFF');
+    const pill = (on) => 'display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:99px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;' + (on ? 'border:0;background:#372A23;color:#FFFFFF' : 'border:1px solid #D4C4B0;background:#FFFFFF;color:#4E4038');
+    const tile = (on) => 'display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:68px;padding:14px 16px;border-radius:14px;cursor:pointer;font:inherit;color:#372A23;' + (on ? 'border:2px solid #55684A;background:#EEF2E8' : 'border:1.5px solid #D4C4B0;background:#FFFFFF');
     const views = [['due', 'Example: a month is due'], ['clear', 'Your account today'], ['profile', 'Example: profile not approved']]
       .map(([id, label]) => ({ label, on: s.view === id ? 'true' : 'false', style: pill(s.view === id), pick: () => set({ view: id, sent: false }) }));
     const chans = [['bkash', 'bKash', 'Send money'], ['nagad', 'Nagad', 'Send money'], ['bank', 'Bank transfer', 'From your account'], ['cash', 'Cash deposit', 'At a bank branch'], ['overseas', 'Overseas transfer', 'From outside Bangladesh']];

@@ -23,7 +23,7 @@ mkdirSync(tmp, { recursive: true });
 mkdirSync(out, { recursive: true });
 
 const PARTS = ['Topbar', 'Nav'];
-const FONT = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">';
+const FONT = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">';
 const CSS = readFileSync(join(root, 'design', 'fs.css'), 'utf8');
 const HOOK_CSS = '.if,.each,.it{display:contents}.if[hidden],.it[hidden],[data-proto]{display:none!important}';
 

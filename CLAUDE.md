@@ -56,9 +56,11 @@ If the artifact is edited, download again rather than editing both by hand.
 
 ## Design system
 
-- **Colours:** ground `#F4F6F2`, ink `#10231C`, primary green `#0B6E4F`, dark green `#0E3B2E`,
-  muted text `#5B6B63`, amber accent `#E0A458`.
-- **Type:** Plus Jakarta Sans for headings and big numbers, Inter for body text.
+- **Colours (earthy palette):** Cocoa `#372A23` (text, dark panels), Dusty Olive `#6A7E59`
+  (fills, bars), Sage `#BBC9AE` (light text on dark, tints), Beige `#D4C4B0` (borders, cash bar),
+  Off-White `#F7F7F0` (page). Text and primary buttons use the deeper olive `#55684A`, because
+  `#6A7E59` on white is 4.4:1, just under the 4.5:1 needed for small text. Muted text `#6B5D52`.
+- **Type:** Fraunces (serif) for headings and big numbers, Inter for body text.
 - **Status chips:** `.chip.ok` (Approved/Verified), `.wait` (Waiting for review), `.bad` (needs action),
   `.info`, `.mute`. Filter pills are plain buttons, not `.chip` (chips draw a status dot).
 - **Plain-language rule:** say "Your savings", "You put in", "Profit so far", "Your share of the fund",
