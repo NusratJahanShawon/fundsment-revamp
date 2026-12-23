@@ -13,12 +13,12 @@
 <style>body{margin:0} .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
 </helmet>
 <div class="app">
-  <header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 32px; background: #FFFFFF; border-bottom: 1px solid #E6DDD0; flex-wrap: wrap">
-    <a href="Home.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: #372A23">
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#55684A"></circle><path d="M16 24V13M16 17c-4 0-6-3-6-6 4 0 6 2 6 6zM16 15c0-4 2-6 6-6 0 3-2 6-6 6z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+  <header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 32px; background: var(--b-FFFFFF); border-bottom: 1px solid var(--l-E6DDC6); flex-wrap: wrap">
+    <a href="Home.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: var(--t-0C1707)">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#4A612F"></circle><path d="M16 24V13M16 17c-4 0-6-3-6-6 4 0 6 2 6 6zM16 15c0-4 2-6 6-6 0 3-2 6-6 6z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
       <span class="disp" style="font-weight: 800; font-size: 20px">Fundsment</span>
     </a>
-    <a href="Guide.dc.html" style="font-weight: 600">How business investment works</a>
+    <span style="display: flex; align-items: center; gap: 14px"><button type="button" class="themebtn" data-theme-toggle aria-pressed="false" aria-label="Night mode" title="Switch day / night mode"><svg class="moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><svg class="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button><a href="Guide.dc.html" style="font-weight: 600">How business investment works</a></span>
   </header>
 
   <div style="max-width: 1120px; margin: 0 auto; padding: 36px 32px 64px; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box">
@@ -31,7 +31,7 @@
       <section class="card" style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 48px 24px; text-align: center">
         <span class="ic" style="width: 52px; height: 52px; border-radius: 26px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
         <h2 class="h2">Application sent</h2>
-        <p style="margin: 0; color: #6B5D52; max-width: 460px; line-height: 1.5">The investment committee will review {{bizShow}} and contact you at {{emailShow}}. If they approve, you'll sign an agreement and provide collateral before any money is sent.</p>
+        <p style="margin: 0; color: var(--t-5B6350); max-width: 460px; line-height: 1.5">The investment committee will review {{bizShow}} and contact you at {{emailShow}}. If they approve, you'll sign an agreement and provide collateral before any money is sent.</p>
         <a class="btn2" href="Home.dc.html">Back to the home page</a>
       </section>
     </sc-if>
@@ -43,7 +43,7 @@
             <h2 class="h2" style="font-size: 19px">1. Your business</h2>
             <div><label class="lab" for="bn">Business name</label><input id="bn" class="f" value="{{biz}}" onChange="{{onBiz}}"></div>
             <div style="display: flex; flex-wrap: wrap; gap: 14px">
-              <div style="flex: 1 1 200px"><label class="lab" for="amt">Amount needed (৳)</label><input id="amt" class="f num" inputmode="numeric" value="{{amt}}" onChange="{{onAmt}}"><p class="help" role="alert" style="margin: 6px 0 0; color: #B91C1C; min-height: 18px">{{amtError}}</p></div>
+              <div style="flex: 1 1 200px"><label class="lab" for="amt">Amount needed (৳)</label><input id="amt" class="f num" inputmode="numeric" value="{{amt}}" onChange="{{onAmt}}"><p class="help" role="alert" style="margin: 6px 0 0; color: var(--t-B91C1C); min-height: 18px">{{amtError}}</p></div>
               <div style="flex: 1 1 160px"><label class="lab" for="ten">For how long</label><select id="ten" class="f"><option>3 months</option><option selected>6 months</option><option>12 months</option></select></div>
               <div style="flex: 1 1 200px"><label class="lab" for="cat">Category</label><select id="cat" class="f"><option>Retail</option><option>Food &amp; restaurant</option><option>Agriculture</option><option>Manufacturing</option><option>Services</option><option>Technology</option><option>Trading</option><option>Other</option></select></div>
             </div>
@@ -73,13 +73,13 @@
           <section class="card" style="display: flex; flex-direction: column; gap: 14px">
             <div><h2 class="h2" style="font-size: 19px">3. Documents</h2><p class="k" style="margin-top: 4px; font-size: 14px">Financial statements, RJSC or registration papers, trade licence, tax returns, collateral papers. JPEG, PNG or PDF.</p></div>
             <sc-for list="{{files}}" as="f" hint-placeholder-count="0">
-              <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid #E6DDD0; border-radius: 12px">
+              <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--l-E6DDC6); border-radius: 12px">
                 <span class="ic" style="width: 36px; height: 36px; font-size: 11px; font-weight: 700">{{f.kind}}</span>
                 <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500">{{f.name}}</span>
-                <button type="button" onClick="{{f.remove}}" aria-label="{{f.removeLabel}}" style="min-height: 40px; padding: 0 12px; border: 0; background: transparent; color: #55684A; font: inherit; font-weight: 600; cursor: pointer">Remove</button>
+                <button type="button" onClick="{{f.remove}}" aria-label="{{f.removeLabel}}" style="min-height: 40px; padding: 0 12px; border: 0; background: transparent; color: var(--t-4A612F); font: inherit; font-weight: 600; cursor: pointer">Remove</button>
               </div>
             </sc-for>
-            <label style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; border: 1.5px dashed #BBC9AE; border-radius: 14px; background: #FAF9F4; color: #55684A; font-weight: 600; cursor: pointer">
+            <label style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; border: 1.5px dashed var(--l-D8E3B8); border-radius: 14px; background: var(--b-FCFAF5); color: var(--t-4A612F); font-weight: 600; cursor: pointer">
               <input type="file" class="sr" multiple accept="image/jpeg,image/png,application/pdf" onChange="{{onFiles}}">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add documents
             </label>
@@ -93,8 +93,8 @@
 
         <aside style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 16px">
           <section class="dark" style="display: flex; flex-direction: column; gap: 12px">
-            <h2 class="h2" style="font-size: 17px; color: #FFFFFF">How it works</h2>
-            <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; color: #D4C4B0; line-height: 1.5; font-size: 15px">
+            <h2 class="h2" style="font-size: 17px; color: var(--t-FFFFFF)">How it works</h2>
+            <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; color: var(--t-D8CCAE); line-height: 1.5; font-size: 15px">
               <li>The committee reviews your plan and terms.</li>
               <li>At least 60% of officers must approve.</li>
               <li>You sign an agreement and provide collateral.</li>
@@ -103,7 +103,7 @@
           </section>
           <section class="card" style="display: flex; flex-direction: column; gap: 8px">
             <h2 class="h2" style="font-size: 17px">Perform well, get rated</h2>
-            <p style="margin: 0; color: #4E4038; line-height: 1.5; font-size: 15px">Partners are scored from 5 to 10 on on-time returns and profit. Higher scores get priority for the next round and a Fundsment certificate.</p>
+            <p style="margin: 0; color: var(--t-3A4232); line-height: 1.5; font-size: 15px">Partners are scored from 5 to 10 on on-time returns and profit. Higher scores get priority for the next round and a Fundsment certificate.</p>
           </section>
         </aside>
       </div>

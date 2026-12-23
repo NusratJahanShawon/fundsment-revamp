@@ -22,24 +22,24 @@
         <button class="btn2" onClick="{{readAll}}">Mark all as read</button>
       </div>
 
-      <section aria-label="Notice from the committee" class="card" style="display: flex; gap: 14px; border-color: #FBD9B5; background: #FFF7ED">
-        <span class="ic" style="background: #FDECDC; color: #9A3412"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4l11 5V5L4 10zM15 9h2a3 3 0 0 1 0 6h-2"></path></svg></span>
+      <section aria-label="Notice from the committee" class="card" style="display: flex; gap: 14px; border-color: var(--l-FBD9B5); background: var(--b-FFF7ED)">
+        <span class="ic" style="background: var(--b-FDECDC); color: var(--t-9A3412)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4l11 5V5L4 10zM15 9h2a3 3 0 0 1 0 6h-2"></path></svg></span>
         <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
-          <div class="between"><p style="margin: 0; font-weight: 700; color: #7C2D12">Late fee for overdue contributions</p><span class="k">Notice from the President</span></div>
-          <p style="margin: 0; color: #7C4A2A; line-height: 1.6">Please clear outstanding contributions as soon as possible. Late money can't be included in investments on time, which affects everyone's growth. To keep things fair and help planning, a late fee for overdue contributions will be introduced soon. Thank you for paying on time.</p>
+          <div class="between"><p style="margin: 0; font-weight: 700; color: var(--t-7C2D12)">Late fee for overdue contributions</p><span class="k">Notice from the President</span></div>
+          <p style="margin: 0; color: var(--t-7C4A2A); line-height: 1.6">Please clear outstanding contributions as soon as possible. Late money can't be included in investments on time, which affects everyone's growth. To keep things fair and help planning, a late fee for overdue contributions will be introduced soon. Thank you for paying on time.</p>
         </div>
       </section>
 
       <section class="card" style="padding: 0">
         <sc-for list="{{items}}" as="n" hint-placeholder-count="2">
-          <article style="display: flex; gap: 14px; padding: 20px 24px; border-bottom: 1px solid #EFEBE3; {{n.bg}}">
+          <article style="display: flex; gap: 14px; padding: 20px 24px; border-bottom: 1px solid var(--l-EEE6D1); {{n.bg}}">
             <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.d}}"></path></svg></span>
             <div style="flex: 1; min-width: 0">
               <div class="between"><p style="margin: 0; font-weight: 600">{{n.title}}</p><span class="k">{{n.when}}</span></div>
-              <p style="margin: 4px 0 0; color: #4E4038; line-height: 1.5">{{n.body}}</p>
+              <p style="margin: 4px 0 0; color: var(--t-3A4232); line-height: 1.5">{{n.body}}</p>
               <a href="{{n.href}}" style="display: inline-block; margin-top: 8px; font-weight: 600; font-size: 14px">{{n.cta}}</a>
             </div>
-            <sc-if value="{{n.unread}}" hint-placeholder-val="{{ true }}"><span aria-label="Unread" style="flex: none; width: 10px; height: 10px; margin-top: 6px; border-radius: 5px; background: #C2410C"></span></sc-if>
+            <sc-if value="{{n.unread}}" hint-placeholder-val="{{ true }}"><span aria-label="Unread" style="flex: none; width: 10px; height: 10px; margin-top: 6px; border-radius: 5px; background: var(--b-C2410C)"></span></sc-if>
           </article>
         </sc-for>
       </section>
@@ -52,7 +52,7 @@ class Component extends DCLogic {
   constructor(p) { super(p); this.state = { read: false }; }
   renderVals() {
     const u = !this.state.read;
-    const bg = u ? 'background:#F8F8F1' : 'background:#FFFFFF';
+    const bg = u ? 'background:var(--b-F9F5EC)' : 'background:var(--b-FFFFFF)';
     return {
       readAll: () => this.setState({ read: true }),
       items: [

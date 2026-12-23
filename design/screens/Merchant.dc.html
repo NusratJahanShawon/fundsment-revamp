@@ -57,19 +57,19 @@
             <div style="display: flex; flex-direction: column; gap: 16px">
               <h2 class="h2">Check and send</h2>
               <div class="note">Fundsment reviews every seller before the store opens. You'll get a notification when it's decided.</div>
-              <label style="display: flex; gap: 12px; align-items: flex-start; cursor: pointer; line-height: 1.5"><input type="checkbox" style="width: 22px; height: 22px; margin: 1px 0 0; accent-color: #55684A; flex: none"><span>I agree to the seller terms and confirm the details are correct.</span></label>
+              <label style="display: flex; gap: 12px; align-items: flex-start; cursor: pointer; line-height: 1.5"><input type="checkbox" style="width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--t-4A612F); flex: none"><span>I agree to the seller terms and confirm the details are correct.</span></label>
             </div>
           </sc-if>
-          <div class="between" style="padding-top: 20px; border-top: 1px solid #E6DDD0">
+          <div class="between" style="padding-top: 20px; border-top: 1px solid var(--l-E6DDC6)">
             <button class="btn2" onClick="{{back}}" disabled="{{first}}">Back</button>
             <button class="btn" onClick="{{next}}">{{nextLabel}}</button>
           </div>
         </section>
 
-        <aside class="card" style="flex: 1 1 260px; background: #FAF8F2; display: flex; flex-direction: column; gap: 14px">
+        <aside class="card" style="flex: 1 1 260px; background: var(--b-FCF9F4); display: flex; flex-direction: column; gap: 14px">
           <h2 class="h2" style="font-size: 17px">Why sell here</h2>
-          <p style="margin: 0; line-height: 1.5; color: #4E4038">Buyers trust verified members. Cash on Delivery and bKash are built in.</p>
-          <p style="margin: 0; line-height: 1.5; color: #4E4038">The shop commission goes into the community fund, so your sales help grow everyone's savings.</p>
+          <p style="margin: 0; line-height: 1.5; color: var(--t-3A4232)">Buyers trust verified members. Cash on Delivery and bKash are built in.</p>
+          <p style="margin: 0; line-height: 1.5; color: var(--t-3A4232)">The shop commission goes into the community fund, so your sales help grow everyone's savings.</p>
         </aside>
       </div>
     </main>
@@ -84,8 +84,8 @@ class Component extends DCLogic {
     const steps = ['You', 'Store', 'Review'].map((label, i) => {
       const k = i + 1, done = st > k, cur = st === k;
       return { label, cur: cur ? 'step' : 'false', mark: done ? '✓' : String(k),
-        style: cur ? 'background:#372A23;color:#FFFFFF' : done ? 'background:#E4EADC;color:#55684A' : 'background:#FFFFFF;color:#6B5D52;border:1px solid #E6DDD0',
-        dot: cur ? 'background:#FFFFFF;color:#372A23' : done ? 'background:#55684A;color:#FFFFFF' : 'background:#EFEBE3;color:#6B5D52' };
+        style: cur ? 'background:var(--b-0C1707);color:var(--t-FFFFFF)' : done ? 'background:var(--b-E6EBD6);color:var(--t-4A612F)' : 'background:var(--b-FFFFFF);color:var(--t-5B6350);border:1px solid var(--l-E6DDC6)',
+        dot: cur ? 'background:var(--b-FFFFFF);color:var(--t-0C1707)' : done ? 'background:var(--b-4A612F);color:var(--t-FFFFFF)' : 'background:var(--b-EEE6D1);color:var(--t-5B6350)' };
     });
     return {
       steps, is1: st === 1, is2: st === 2, is3: st === 3, first: st === 1,

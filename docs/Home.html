@@ -6,57 +6,74 @@
 <title>Fundsment home · Fundsment redesign</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("fundsment-theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-body{margin:0;background:#F7F7F0}
-a{color:#55684A}a:hover{color:#45563B}
-.app{min-height:100vh;font-family:Inter,system-ui,sans-serif;color:#372A23;background:#F7F7F0;font-size:15px}
+body{margin:0;background:var(--b-FAF5EF)}
+a{color:var(--t-4A612F)}a:hover{color:var(--t-3A4D24)}
+.app{min-height:100vh;font-family:Inter,system-ui,sans-serif;color:var(--t-0C1707);background:var(--b-FAF5EF);font-size:15px}
 .wrap{display:flex;flex-wrap:wrap;gap:32px;max-width:1360px;margin:0 auto;padding:32px;box-sizing:border-box}
 .main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px}
 .disp{font-family:'Fraunces', Georgia,sans-serif;letter-spacing:-0.02em}
 .h1{margin:0;font-family:'Fraunces', Georgia,sans-serif;font-size:32px;font-weight:700;letter-spacing:-0.02em}
-.lead{margin:6px 0 0;color:#6B5D52;font-size:16px;line-height:1.5;max-width:680px}
+.lead{margin:6px 0 0;color:var(--t-5B6350);font-size:16px;line-height:1.5;max-width:680px}
 .h2{margin:0;font-family:'Fraunces', Georgia,sans-serif;font-size:20px;font-weight:700}
-.card{background:#FFFFFF;border:1px solid #E6DDD0;border-radius:20px;padding:24px;box-sizing:border-box;min-width:0}
-.dark{background:#372A23;color:#FFFFFF;border-radius:20px;padding:28px;box-sizing:border-box;min-width:0}
-.k{margin:0;font-size:13px;color:#6B5D52}
-.dark .k{color:#BBC9AE}
-.dark.olive{background:#3F4E36}
+.card{background:var(--b-FFFFFF);border:1px solid var(--l-E6DDC6);border-radius:20px;padding:24px;box-sizing:border-box;min-width:0}
+.dark{background:var(--b-0C1707);color:var(--t-FFFFFF);border-radius:20px;padding:28px;box-sizing:border-box;min-width:0}
+.k{margin:0;font-size:13px;color:var(--t-5B6350)}
+.dark .k{color:var(--t-D8E3B8)}
+.dark.olive{background:var(--b-4A612F)}
 .v{margin:4px 0 0;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
 .big{margin:0;font-family:'Fraunces', Georgia,sans-serif;font-size:44px;font-weight:700;letter-spacing:-0.03em;line-height:1.05;font-variant-numeric:tabular-nums}
 .num{font-variant-numeric:tabular-nums}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
 .row{display:flex;flex-wrap:wrap;gap:20px}
 .between{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:12px;border:0;background:#55684A;color:#FFFFFF;text-decoration:none;font:inherit;font-weight:600;cursor:pointer;box-sizing:border-box}
-.btn:hover{background:#45563B;color:#FFFFFF}
-.btn:disabled,.btn.off{background:#CFCBBE;cursor:not-allowed}
-.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 18px;border-radius:12px;border:1px solid #D4C4B0;background:#FFFFFF;color:#372A23;text-decoration:none;font:inherit;font-weight:600;cursor:pointer;box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--b-4A612F);color:var(--t-FFFFFF);text-decoration:none;font:inherit;font-weight:600;cursor:pointer;box-sizing:border-box}
+.btn:hover{background:var(--b-3A4D24);color:var(--t-FFFFFF)}
+.btn:disabled,.btn.off{background:var(--b-CDCDB4);cursor:not-allowed}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--l-D8CCAE);background:var(--b-FFFFFF);color:var(--t-0C1707);text-decoration:none;font:inherit;font-weight:600;cursor:pointer;box-sizing:border-box}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap}
 .chip:before{content:"";width:6px;height:6px;border-radius:3px;background:currentColor}
-.ok{color:#1B6E3E;background:#E2F1E6}.tag{color:#55684A;background:#E4EADC}.wait{color:#92400E;background:#FEF3C7}.bad{color:#B91C1C;background:#FEE2E2}.info{color:#5C4A3D;background:#EFE6DA}.mute{color:#4E4038;background:#EFEBE3}
+.ok{color:var(--t-1B6E3E);background:var(--b-E2F1E6)}.tag{color:var(--t-4A612F);background:var(--b-E6EBD6)}.wait{color:var(--t-92400E);background:var(--b-FEF3C7)}.bad{color:var(--t-B91C1C);background:var(--b-FEE2E2)}.info{color:var(--t-4A3F22);background:var(--b-EEE6D1)}.mute{color:var(--t-3A4232);background:var(--b-EEE6D1)}
 .t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:15px}
-.t th,.t td{border-bottom:1px solid #EAE3D8;padding:14px 18px;text-align:left;vertical-align:middle}
-.t thead th{font-size:13px;font-weight:500;color:#6B5D52;background:#FAF8F2}
+.t th,.t td{border-bottom:1px solid var(--l-E9E1CC);padding:14px 18px;text-align:left;vertical-align:middle}
+.t thead th{font-size:13px;font-weight:500;color:var(--t-5B6350);background:var(--b-FCF9F4)}
 .t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
 .scroll{overflow-x:auto}
 .lab{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
-.help{margin:0 0 10px;font-size:14px;color:#6B5D52;line-height:1.45}
-.f{width:100%;box-sizing:border-box;height:50px;padding:0 14px;border:1.5px solid #D4C4B0;border-radius:12px;font:inherit;font-size:16px;color:#372A23;background:#FFFFFF}
+.help{margin:0 0 10px;font-size:14px;color:var(--t-5B6350);line-height:1.45}
+.f{width:100%;box-sizing:border-box;height:50px;padding:0 14px;border:1.5px solid var(--l-D8CCAE);border-radius:12px;font:inherit;font-size:16px;color:var(--t-0C1707);background:var(--b-FFFFFF)}
 textarea.f{height:110px;padding:12px 14px;resize:vertical}
-.f:focus{outline:none;border-color:#55684A;box-shadow:0 0 0 4px #E4EADC}
-.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:40px 20px;color:#6B5D52}
-.ic{width:44px;height:44px;border-radius:12px;background:#E4EADC;color:#55684A;display:grid;place-items:center;flex:none}
-.bar{height:10px;border-radius:5px;background:#EAE3D8;overflow:hidden}
-.bar>span{display:block;height:100%;background:#55684A;border-radius:5px}
-.note{padding:14px 16px;border-radius:12px;background:#F1F3EA;border:1px solid #DCE3D2;font-size:14px;line-height:1.5;color:#4E4038}
-.warn{padding:14px 16px;border-radius:12px;background:#FFF7ED;border:1px solid #FBD9B5;font-size:14px;line-height:1.5;color:#7C2D12}
-.slot{background:#ECE5DA;color:#6B5D52;font-size:13px;display:grid;place-items:center;border-radius:14px}
+.f:focus{outline:none;border-color:var(--l-4A612F);box-shadow:0 0 0 4px var(--l-E6EBD6)}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:40px 20px;color:var(--t-5B6350)}
+.ic{width:44px;height:44px;border-radius:12px;background:var(--b-E6EBD6);color:var(--t-4A612F);display:grid;place-items:center;flex:none}
+.bar{height:10px;border-radius:5px;background:var(--b-E9E1CC);overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--b-4A612F);border-radius:5px}
+.note{padding:14px 16px;border-radius:12px;background:var(--b-F2F4E8);border:1px solid var(--l-DCE3C8);font-size:14px;line-height:1.5;color:var(--t-3A4232)}
+.warn{padding:14px 16px;border-radius:12px;background:var(--b-FFF7ED);border:1px solid var(--l-FBD9B5);font-size:14px;line-height:1.5;color:var(--t-7C2D12)}
+.slot{background:var(--b-EEE6D1);color:var(--t-5B6350);font-size:13px;display:grid;place-items:center;border-radius:14px}
 
 button:disabled{opacity:.45;cursor:not-allowed}
 
 /* Member layout: the top bar stays put and the side menu scrolls on its own */
-.side{flex:1 1 220px;max-width:260px;position:sticky;top:93px;align-self:flex-start;max-height:calc(100vh - 109px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#D4C4B0 transparent;padding-right:4px;box-sizing:border-box}
+.side{flex:1 1 220px;max-width:260px;position:sticky;top:93px;align-self:flex-start;max-height:calc(100vh - 109px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--l-D8CCAE) transparent;padding-right:4px;box-sizing:border-box}
 @media (max-width:860px){.side{position:static;max-width:none;max-height:none;overflow:visible;padding-right:0}}
+
+/* THEME:START (generated by site-src/theme.mjs, do not edit by hand) */
+:root{--b-0C1707:#0C1707;--b-1F2C17:#1F2C17;--b-3A4D24:#3A4D24;--b-4A612F:#4A612F;--b-C2410C:#C2410C;--b-CDCDB4:#CDCDB4;--b-D8CCAE:#D8CCAE;--b-D8E3B8:#D8E3B8;--b-E2F1E6:#E2F1E6;--b-E6DDC6:#E6DDC6;--b-E6EBD6:#E6EBD6;--b-E8E0CB:#E8E0CB;--b-E9E1CC:#E9E1CC;--b-EAEEDC:#EAEEDC;--b-EEE6D1:#EEE6D1;--b-EFF2E3:#EFF2E3;--b-F2F4E8:#F2F4E8;--b-F9F5EC:#F9F5EC;--b-FAF5EF:#FAF5EF;--b-FBF1E2:#FBF1E2;--b-FBF3E6:#FBF3E6;--b-FCF9F4:#FCF9F4;--b-FCFAF5:#FCFAF5;--b-FDECDC:#FDECDC;--b-FEE2E2:#FEE2E2;--b-FEF3C7:#FEF3C7;--b-FFF7ED:#FFF7ED;--b-FFFFFF:#FFFFFF;--l-1F2C17:#1F2C17;--l-2A3A20:#2A3A20;--l-3A4D24:#3A4D24;--l-4A612F:#4A612F;--l-879D55:#879D55;--l-CDCDB4:#CDCDB4;--l-D8CCAE:#D8CCAE;--l-D8E3B8:#D8E3B8;--l-D97706:#D97706;--l-DCE3C8:#DCE3C8;--l-E6DDC6:#E6DDC6;--l-E6EBD6:#E6EBD6;--l-E9E1CC:#E9E1CC;--l-EEE6D1:#EEE6D1;--l-F0D9B5:#F0D9B5;--l-FBD9B5:#FBD9B5;--t-0C1707:#0C1707;--t-1B6E3E:#1B6E3E;--t-3A4232:#3A4232;--t-3A4D24:#3A4D24;--t-4A3F22:#4A3F22;--t-4A612F:#4A612F;--t-5B6350:#5B6350;--t-5C4520:#5C4520;--t-7C2D12:#7C2D12;--t-7C4A2A:#7C4A2A;--t-92400E:#92400E;--t-9A3412:#9A3412;--t-9A6413:#9A6413;--t-B91C1C:#B91C1C;--t-D8CCAE:#D8CCAE;--t-D8E3B8:#D8E3B8;--t-E3EBCB:#E3EBCB;--t-FFFFFF:#FFFFFF}
+html[data-theme=dark]{color-scheme:dark;--b-0C1707:#1C2B15;--b-1F2C17:#324725;--b-3A4D24:#4A612F;--b-4A612F:#5C7838;--b-C2410C:#C2410C;--b-CDCDB4:#34402B;--b-D8CCAE:#333F2A;--b-D8E3B8:#2E3926;--b-E2F1E6:#222A1C;--b-E6DDC6:#2A3523;--b-E6EBD6:#262F1F;--b-E8E0CB:#293322;--b-E9E1CC:#293222;--b-EAEEDC:#242D1E;--b-EEE6D1:#263020;--b-EFF2E3:#222A1C;--b-F2F4E8:#20281B;--b-F9F5EC:#1E2519;--b-FAF5EF:#0B1209;--b-FBF1E2:#2C2315;--b-FBF3E6:#2B2315;--b-FCF9F4:#1C2217;--b-FCFAF5:#1B2217;--b-FDECDC:#2E2116;--b-FEE2E2:#2C1515;--b-FEF3C7:#342E19;--b-FFF7ED:#281F13;--b-FFFFFF:#151F11;--l-1F2C17:#1F2C17;--l-2A3A20:#2A3A20;--l-3A4D24:#3A4D24;--l-4A612F:#4A612F;--l-879D55:#879D55;--l-CDCDB4:#44503C;--l-D8CCAE:#3A4A30;--l-D8E3B8:#404B39;--l-D97706:#D97706;--l-DCE3C8:#3E4837;--l-E6DDC6:#3E4836;--l-E6EBD6:#3B4534;--l-E9E1CC:#3D4735;--l-EEE6D1:#3B4534;--l-F0D9B5:#3F4937;--l-FBD9B5:#3D4736;--t-0C1707:#ECEFE4;--t-1B6E3E:#AEE8C6;--t-3A4232:#D0D7CA;--t-3A4D24:#BCD093;--t-4A3F22:#E3DAC2;--t-4A612F:#A9C27A;--t-5B6350:#C1C7BA;--t-5C4520:#E6D4B7;--t-7C2D12:#E7BBAC;--t-7C4A2A:#E1BDA6;--t-92400E:#E5BDA5;--t-9A3412:#E4B1A1;--t-9A6413:#E4C9A0;--t-B91C1C:#DF9191;--t-D8CCAE:#D8CCAE;--t-D8E3B8:#D8E3B8;--t-E3EBCB:#E3EBCB;--t-FFFFFF:#FFFFFF}
+html[data-theme=dark] .dark{--b-0C1707:#0C1707;--b-1F2C17:#1F2C17;--b-3A4D24:#3A4D24;--b-4A612F:#4A612F;--b-C2410C:#C2410C;--b-CDCDB4:#CDCDB4;--b-D8CCAE:#D8CCAE;--b-D8E3B8:#D8E3B8;--b-E2F1E6:#E2F1E6;--b-E6DDC6:#E6DDC6;--b-E6EBD6:#E6EBD6;--b-E8E0CB:#E8E0CB;--b-E9E1CC:#E9E1CC;--b-EAEEDC:#EAEEDC;--b-EEE6D1:#EEE6D1;--b-EFF2E3:#EFF2E3;--b-F2F4E8:#F2F4E8;--b-F9F5EC:#F9F5EC;--b-FAF5EF:#FAF5EF;--b-FBF1E2:#FBF1E2;--b-FBF3E6:#FBF3E6;--b-FCF9F4:#FCF9F4;--b-FCFAF5:#FCFAF5;--b-FDECDC:#FDECDC;--b-FEE2E2:#FEE2E2;--b-FEF3C7:#FEF3C7;--b-FFF7ED:#FFF7ED;--b-FFFFFF:#FFFFFF;--l-1F2C17:#1F2C17;--l-2A3A20:#2A3A20;--l-3A4D24:#3A4D24;--l-4A612F:#4A612F;--l-879D55:#879D55;--l-CDCDB4:#CDCDB4;--l-D8CCAE:#D8CCAE;--l-D8E3B8:#D8E3B8;--l-D97706:#D97706;--l-DCE3C8:#DCE3C8;--l-E6DDC6:#E6DDC6;--l-E6EBD6:#E6EBD6;--l-E9E1CC:#E9E1CC;--l-EEE6D1:#EEE6D1;--l-F0D9B5:#F0D9B5;--l-FBD9B5:#FBD9B5;--t-0C1707:#0C1707;--t-1B6E3E:#1B6E3E;--t-3A4232:#3A4232;--t-3A4D24:#3A4D24;--t-4A3F22:#4A3F22;--t-4A612F:#4A612F;--t-5B6350:#5B6350;--t-5C4520:#5C4520;--t-7C2D12:#7C2D12;--t-7C4A2A:#7C4A2A;--t-92400E:#92400E;--t-9A3412:#9A3412;--t-9A6413:#9A6413;--t-B91C1C:#B91C1C;--t-D8CCAE:#D8CCAE;--t-D8E3B8:#D8E3B8;--t-E3EBCB:#E3EBCB;--t-FFFFFF:#FFFFFF;background:#101A0B;box-shadow:inset 0 0 0 1px #2A3A20}
+html[data-theme=dark] .dark.olive{background:#2E4020}
+html[data-theme=dark] [fill="#0C1707" i]{fill:#ECEFE4}
+html[data-theme=dark] [fill="#5B6350" i]{fill:#C1C7BA}
+html[data-theme=dark] [stroke="#3A4232" i]{stroke:#D0D7CA}
+html[data-theme=dark] [stroke="#4A612F" i]{stroke:#A9C27A}
+html[data-theme=dark] [stroke="#5B6350" i]{stroke:#C1C7BA}
+html[data-theme=dark] [stroke="#9A3412" i]{stroke:#E4B1A1}
+.themebtn{width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid var(--l-E6DDC6);background:transparent;color:inherit;display:inline-grid;place-items:center;cursor:pointer;padding:0;flex:none}
+.themebtn .sun,html[data-theme=dark] .themebtn .moon{display:none}
+html[data-theme=dark] .themebtn .sun{display:block}
+/* THEME:END */
 body{margin:0}
 
 </style>
@@ -64,17 +81,17 @@ body{margin:0}
 <body>
 <div id="screen">
 
-<div class="app" style="background: #FFFFFF">
+<div class="app" style="background: var(--b-FFFFFF)">
   <header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 40px; flex-wrap: wrap; max-width: 1280px; margin: 0 auto; box-sizing: border-box">
-    <a href="Home.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: #372A23">
-      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#55684A"></circle><path d="M16 24V13M16 17c-4 0-6-3-6-6 4 0 6 2 6 6zM16 15c0-4 2-6 6-6 0 3-2 6-6 6z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    <a href="Home.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: var(--t-0C1707)">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#4A612F"></circle><path d="M16 24V13M16 17c-4 0-6-3-6-6 4 0 6 2 6 6zM16 15c0-4 2-6 6-6 0 3-2 6-6 6z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
       <span class="disp" style="font-weight: 800; font-size: 21px">Fundsment</span>
     </a>
     <nav aria-label="Site" style="display: flex; gap: 4px; align-items: center; flex-wrap: wrap">
       <a class="btn2" href="#how" style="border: 0">How it works</a>
       <a class="btn2" href="Shop.html" style="border: 0">Shop</a>
       <a class="btn2" href="Guide.html" style="border: 0">Guide</a>
-      <a class="btn2" href="SignIn.html">Sign in</a>
+      <button type="button" class="themebtn" data-theme-toggle="" aria-pressed="false" aria-label="Night mode" title="Switch day / night mode"><svg class="moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><svg class="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button><a class="btn2" href="SignIn.html">Sign in</a>
       <a class="btn" href="Apply.html">Become a member</a>
     </nav>
   </header>
@@ -82,27 +99,27 @@ body{margin:0}
   <section style="max-width: 1280px; margin: 0 auto; padding: 48px 40px 56px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
     <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 22px">
       <span class="chip tag" style="align-self: flex-start">A community savings fund · Bangladesh</span>
-      <h1 class="disp" style="margin: 0; font-size: 60px; font-weight: 800; line-height: 1.02">Save together.<br><span style="color: #55684A">Grow together.</span></h1>
-      <p style="margin: 0; font-size: 19px; line-height: 1.55; color: #4E4038; max-width: 540px">Members pool monthly savings. The fund invests in real local businesses, interest-free. Profit raises everyone's share, and every taka is on an open ledger.</p>
+      <h1 class="disp" style="margin: 0; font-size: 60px; font-weight: 800; line-height: 1.02">Save together.<br><span style="color: var(--t-4A612F)">Grow together.</span></h1>
+      <p style="margin: 0; font-size: 19px; line-height: 1.55; color: var(--t-3A4232); max-width: 540px">Members pool monthly savings. The fund invests in real local businesses, interest-free. Profit raises everyone's share, and every taka is on an open ledger.</p>
       <div class="row" style="gap: 12px">
         <a class="btn" href="Apply.html" style="height: 54px; padding: 0 26px; font-size: 16px">Become a member</a>
         <a class="btn2" href="ApplyInvest.html" style="height: 54px; padding: 0 22px; font-size: 16px">Get investment for a business</a>
       </div>
     </div>
     <div class="dark olive" style="flex: 1 1 380px; padding: 32px; border-radius: 28px; display: flex; flex-direction: column; gap: 22px">
-      <div class="between" style="align-items: center"><p class="k" style="font-size: 14px">The fund today</p><span class="chip" style="background: #4E6043; color: #D7E2CC">Live from the ledger</span></div>
+      <div class="between" style="align-items: center"><p class="k" style="font-size: 14px">The fund today</p><span class="chip" style="background: var(--b-3A4D24); color: var(--t-E3EBCB)">Live from the ledger</span></div>
       <p class="big" style="font-size: 48px">৳4.86M</p>
-      <div role="img" aria-label="96.7 percent invested, 3.3 percent cash" style="display: flex; gap: 3px; height: 10px"><div style="width: 96.7%; background: #BBC9AE; border-radius: 5px 0 0 5px"></div><div style="flex: 1; background: #D4C4B0; border-radius: 0 5px 5px 0"></div></div>
+      <div role="img" aria-label="96.7 percent invested, 3.3 percent cash" style="display: flex; gap: 3px; height: 10px"><div style="width: 96.7%; background: var(--b-D8E3B8); border-radius: 5px 0 0 5px"></div><div style="flex: 1; background: var(--b-D8CCAE); border-radius: 0 5px 5px 0"></div></div>
       <div class="grid" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
         <div><p class="k">Invested</p><p class="v" style="font-size: 19px">৳4.70M</p></div>
         <div><p class="k">Cash</p><p class="v" style="font-size: 19px">৳160K</p></div>
         <div><p class="k">Profit</p><p class="v" style="font-size: 19px">৳253K</p></div>
       </div>
-      <p style="margin: 0; font-size: 13px; color: #BBC9AE">6 businesses funded · unit price ৳1.1284</p>
+      <p style="margin: 0; font-size: 13px; color: var(--t-D8E3B8)">6 businesses funded · unit price ৳1.1284</p>
     </div>
   </section>
 
-  <section id="how" style="background: #F7F7F0; padding: 64px 40px">
+  <section id="how" style="background: var(--b-FAF5EF); padding: 64px 40px">
     <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
       <h2 class="disp" style="margin: 0; font-size: 36px; font-weight: 700; text-align: center">How it works</h2>
       <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
@@ -116,83 +133,83 @@ body{margin:0}
 
   <section style="padding: 64px 40px">
     <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
-      <div style="display: flex; flex-direction: column; gap: 10px; max-width: 720px"><p class="k" style="font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 13px; color: #55684A">Two ways in</p><h2 class="disp" style="margin: 0; font-size: 36px; font-weight: 700; line-height: 1.1">Save with the fund, or get capital from it</h2><p style="margin: 0; font-size: 17px; color: #4E4038; line-height: 1.55">Members who save and businesses that need capital meet in one open community fund.</p></div>
+      <div style="display: flex; flex-direction: column; gap: 10px; max-width: 720px"><p class="k" style="font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 13px; color: var(--t-4A612F)">Two ways in</p><h2 class="disp" style="margin: 0; font-size: 36px; font-weight: 700; line-height: 1.1">Save with the fund, or get capital from it</h2><p style="margin: 0; font-size: 17px; color: var(--t-3A4232); line-height: 1.55">Members who save and businesses that need capital meet in one open community fund.</p></div>
       <div class="row" style="gap: 20px; align-items: stretch">
         <div class="dark olive" style="flex: 1 1 420px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
-          <p class="k" style="font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 12px; color: #BBC9AE">For individuals</p>
-          <h3 class="disp" style="margin: 0; font-size: 26px">Join and save</h3><p style="margin: 0; color: #BBC9AE">Pool your savings with other members.</p>
+          <p class="k" style="font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 12px; color: var(--t-D8E3B8)">For individuals</p>
+          <h3 class="disp" style="margin: 0; font-size: 26px">Join and save</h3><p style="margin: 0; color: var(--t-D8E3B8)">Pool your savings with other members.</p>
           <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; line-height: 1.5"><li>Apply for membership online</li><li>Pay each month with proof (bKash, bank or cash)</li><li>Get units: your share of the fund</li></ol>
-          <a class="btn" href="Apply.html" style="align-self: flex-start; background: #FFFFFF; color: #372A23">Apply for membership</a>
+          <a class="btn" href="Apply.html" style="align-self: flex-start; background: var(--b-FFFFFF); color: var(--t-0C1707)">Apply for membership</a>
         </div>
         <div class="card" style="flex: 1 1 420px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
           <p class="k" style="font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 12px">For business owners</p>
-          <h3 class="disp" style="margin: 0; font-size: 26px">Get investment</h3><p style="margin: 0; color: #6B5D52">Bring your business to the community.</p>
+          <h3 class="disp" style="margin: 0; font-size: 26px">Get investment</h3><p style="margin: 0; color: var(--t-5B6350)">Bring your business to the community.</p>
           <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; line-height: 1.5"><li>Send your business application</li><li>The committee reviews your plan and terms</li><li>Approved money is sent to you</li></ol>
           <a class="btn2" href="ApplyInvest.html" style="align-self: flex-start">Apply for investment</a>
         </div>
       </div>
-      <p style="margin: 0; text-align: center; color: #6B5D52">Savings build the fund. Investments put it to work. Profit raises the unit price for every member.</p>
+      <p style="margin: 0; text-align: center; color: var(--t-5B6350)">Savings build the fund. Investments put it to work. Profit raises the unit price for every member.</p>
     </div>
   </section>
-  <section style="background: #F7F7F0; padding: 64px 40px">
+  <section style="background: var(--b-FAF5EF); padding: 64px 40px">
     <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
       <div class="row" style="gap: 40px; align-items: center">
         <div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 18px">
-          <div style="display: flex; flex-direction: column; gap: 10px; max-width: 720px"><p class="k" style="font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 13px; color: #55684A">For business owners</p><h2 class="disp" style="margin: 0; font-size: 36px; font-weight: 700; line-height: 1.1">Perform well. Get rated.</h2><p style="margin: 0; font-size: 17px; color: #4E4038; line-height: 1.55">Partner businesses are scored from 5 to 10 on on-time returns and profit. Strong performers get priority for capital, a certificate, and a place on our Top 5 list.</p></div>
+          <div style="display: flex; flex-direction: column; gap: 10px; max-width: 720px"><p class="k" style="font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 13px; color: var(--t-4A612F)">For business owners</p><h2 class="disp" style="margin: 0; font-size: 36px; font-weight: 700; line-height: 1.1">Perform well. Get rated.</h2><p style="margin: 0; font-size: 17px; color: var(--t-3A4232); line-height: 1.55">Partner businesses are scored from 5 to 10 on on-time returns and profit. Strong performers get priority for capital, a certificate, and a place on our Top 5 list.</p></div>
           <div class="grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
-            <div class="card" style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px">Score from 5 to 10</h3><p style="margin: 0; color: #6B5D52; line-height: 1.5; font-size: 15px">Based on paying back on time and making healthy profit, reviewed as you keep performing.</p></div>
-            <div class="card" style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px">First in line for capital</h3><p style="margin: 0; color: #6B5D52; line-height: 1.5; font-size: 15px">When proposals compete, higher-rated partners are considered first.</p></div>
-            <div class="card" style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px">A certificate to share</h3><p style="margin: 0; color: #6B5D52; line-height: 1.5; font-size: 15px">A Fundsment digital certificate shows customers and partners you're trusted.</p></div>
-            <div class="card" style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px">Top 5 on this site</h3><p style="margin: 0; color: #6B5D52; line-height: 1.5; font-size: 15px">The five highest-rated businesses will be listed here. Coming soon.</p></div>
+            <div class="card" style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px">Score from 5 to 10</h3><p style="margin: 0; color: var(--t-5B6350); line-height: 1.5; font-size: 15px">Based on paying back on time and making healthy profit, reviewed as you keep performing.</p></div>
+            <div class="card" style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px">First in line for capital</h3><p style="margin: 0; color: var(--t-5B6350); line-height: 1.5; font-size: 15px">When proposals compete, higher-rated partners are considered first.</p></div>
+            <div class="card" style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px">A certificate to share</h3><p style="margin: 0; color: var(--t-5B6350); line-height: 1.5; font-size: 15px">A Fundsment digital certificate shows customers and partners you're trusted.</p></div>
+            <div class="card" style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px">Top 5 on this site</h3><p style="margin: 0; color: var(--t-5B6350); line-height: 1.5; font-size: 15px">The five highest-rated businesses will be listed here. Coming soon.</p></div>
           </div>
           <a class="btn" href="ApplyInvest.html" style="align-self: flex-start">Present your business</a>
         </div>
-        <div aria-label="Example certificate" style="flex: 1 1 340px; max-width: 420px; padding: 32px; border-radius: 24px; background: linear-gradient(160deg, #372A23, #55684A); color: #FFFFFF; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 20px 40px rgba(55, 42, 35,0.18)">
-          <p style="margin: 0; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #BBC9AE">Fundsment · Certified partner</p>
+        <div aria-label="Example certificate" style="flex: 1 1 340px; max-width: 420px; padding: 32px; border-radius: 24px; background: linear-gradient(160deg, var(--b-0C1707), var(--b-4A612F)); color: var(--t-FFFFFF); display: flex; flex-direction: column; gap: 14px; box-shadow: 0 20px 40px rgba(12, 23, 7,0.18)">
+          <p style="margin: 0; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--t-D8E3B8)">Fundsment · Certified partner</p>
           <p class="disp" style="margin: 0; font-size: 24px; font-weight: 700">Your business name</p>
-          <p class="disp num" style="margin: 0; font-size: 56px; font-weight: 800; line-height: 1">8.0<span style="font-size: 22px; color: #BBC9AE"> / 10</span></p>
-          <p style="margin: 0; color: #D4C4B0">On-time returns · healthy profit</p>
-          <p style="margin: 0; font-size: 13px; color: #BBC9AE; border-top: 1px solid #54443A; padding-top: 12px">Example. The score is reviewed as the business keeps working with the fund.</p>
+          <p class="disp num" style="margin: 0; font-size: 56px; font-weight: 800; line-height: 1">8.0<span style="font-size: 22px; color: var(--t-D8E3B8)"> / 10</span></p>
+          <p style="margin: 0; color: var(--t-D8CCAE)">On-time returns · healthy profit</p>
+          <p style="margin: 0; font-size: 13px; color: var(--t-D8E3B8); border-top: 1px solid var(--l-2A3A20); padding-top: 12px">Example. The score is reviewed as the business keeps working with the fund.</p>
         </div>
       </div>
     </div>
   </section>
   <section style="padding: 64px 40px">
     <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
-      <div style="display: flex; flex-direction: column; gap: 10px; max-width: 720px"><p class="k" style="font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 13px; color: #55684A">About us</p><h2 class="disp" style="margin: 0; font-size: 36px; font-weight: 700; line-height: 1.1">A community that grows together</h2><p style="margin: 0; font-size: 17px; color: #4E4038; line-height: 1.55">Members pool capital, decide together, and see the fund's numbers openly.</p></div>
+      <div style="display: flex; flex-direction: column; gap: 10px; max-width: 720px"><p class="k" style="font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 13px; color: var(--t-4A612F)">About us</p><h2 class="disp" style="margin: 0; font-size: 36px; font-weight: 700; line-height: 1.1">A community that grows together</h2><p style="margin: 0; font-size: 17px; color: var(--t-3A4232); line-height: 1.55">Members pool capital, decide together, and see the fund's numbers openly.</p></div>
       <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
-        <div class="card" style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px">Community first</h3><p style="margin: 0; color: #6B5D52; line-height: 1.5; font-size: 15px">Built on trust and shared growth. Monthly savings, pooled, open up real opportunities.</p></div>
-        <div class="card" style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px">Strength in numbers</h3><p style="margin: 0; color: #6B5D52; line-height: 1.5; font-size: 15px">Saving together lowers each person's risk while the fund backs carefully checked ventures.</p></div>
-        <div class="card" style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px">Open and fair</h3><p style="margin: 0; color: #6B5D52; line-height: 1.5; font-size: 15px">Payments, investments and profit sharing are recorded openly and accountably.</p></div>
+        <div class="card" style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px">Community first</h3><p style="margin: 0; color: var(--t-5B6350); line-height: 1.5; font-size: 15px">Built on trust and shared growth. Monthly savings, pooled, open up real opportunities.</p></div>
+        <div class="card" style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px">Strength in numbers</h3><p style="margin: 0; color: var(--t-5B6350); line-height: 1.5; font-size: 15px">Saving together lowers each person's risk while the fund backs carefully checked ventures.</p></div>
+        <div class="card" style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px">Open and fair</h3><p style="margin: 0; color: var(--t-5B6350); line-height: 1.5; font-size: 15px">Payments, investments and profit sharing are recorded openly and accountably.</p></div>
       </div>
       <div class="card" style="display: flex; flex-direction: column; gap: 16px">
         <div class="between" style="align-items: flex-end"><div><h3 style="margin: 0; font-size: 20px">Businesses we invest in</h3><p class="k" style="margin-top: 4px; font-size: 15px">Each partner is an active investment in the fund.</p></div><span class="chip ok">4 active partners</span></div>
         <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
-          <div style="display: flex; gap: 12px; align-items: center; padding: 14px; border: 1px solid #E6DDD0; border-radius: 14px"><span class="ic" style="font-weight: 700">P</span><div><p style="margin: 0; font-weight: 600">Plant Shop</p><p class="k">Retail &amp; horticulture</p></div></div>
-          <div style="display: flex; gap: 12px; align-items: center; padding: 14px; border: 1px solid #E6DDD0; border-radius: 14px"><span class="ic" style="font-weight: 700">R</span><div><p style="margin: 0; font-weight: 600">RO Group</p><p class="k">Business &amp; growth</p></div></div>
-          <div style="display: flex; gap: 12px; align-items: center; padding: 14px; border: 1px solid #E6DDD0; border-radius: 14px"><span class="ic" style="font-weight: 700">O</span><div><p style="margin: 0; font-weight: 600">OpenLab R&amp;D</p><p class="k">Advanced energy</p></div></div>
-          <div style="display: flex; gap: 12px; align-items: center; padding: 14px; border: 1px solid #E6DDD0; border-radius: 14px"><span class="ic" style="font-weight: 700">L</span><div><p style="margin: 0; font-weight: 600">Lavan Agro</p><p class="k">Agriculture &amp; food</p></div></div>
+          <div style="display: flex; gap: 12px; align-items: center; padding: 14px; border: 1px solid var(--l-E6DDC6); border-radius: 14px"><span class="ic" style="font-weight: 700">P</span><div><p style="margin: 0; font-weight: 600">Plant Shop</p><p class="k">Retail &amp; horticulture</p></div></div>
+          <div style="display: flex; gap: 12px; align-items: center; padding: 14px; border: 1px solid var(--l-E6DDC6); border-radius: 14px"><span class="ic" style="font-weight: 700">R</span><div><p style="margin: 0; font-weight: 600">RO Group</p><p class="k">Business &amp; growth</p></div></div>
+          <div style="display: flex; gap: 12px; align-items: center; padding: 14px; border: 1px solid var(--l-E6DDC6); border-radius: 14px"><span class="ic" style="font-weight: 700">O</span><div><p style="margin: 0; font-weight: 600">OpenLab R&amp;D</p><p class="k">Advanced energy</p></div></div>
+          <div style="display: flex; gap: 12px; align-items: center; padding: 14px; border: 1px solid var(--l-E6DDC6); border-radius: 14px"><span class="ic" style="font-weight: 700">L</span><div><p style="margin: 0; font-weight: 600">Lavan Agro</p><p class="k">Agriculture &amp; food</p></div></div>
         </div>
         <p class="k" style="font-size: 14px">Want your company in the network? Email <a href="#">info.fundsment@gmail.com</a></p>
       </div>
     </div>
   </section>
-  <section style="background: #F7F7F0; padding: 64px 40px">
+  <section style="background: var(--b-FAF5EF); padding: 64px 40px">
     <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
-      <div style="display: flex; flex-direction: column; gap: 10px; max-width: 720px"><p class="k" style="font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 13px; color: #55684A">Why Fundsment</p><h2 class="disp" style="margin: 0; font-size: 36px; font-weight: 700; line-height: 1.1">Built for trust</h2><p style="margin: 0; font-size: 17px; color: #4E4038; line-height: 1.55">No hidden spreadsheets. Every member sees the same fund maths, the same ledger and the same unit price.</p></div>
+      <div style="display: flex; flex-direction: column; gap: 10px; max-width: 720px"><p class="k" style="font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 13px; color: var(--t-4A612F)">Why Fundsment</p><h2 class="disp" style="margin: 0; font-size: 36px; font-weight: 700; line-height: 1.1">Built for trust</h2><p style="margin: 0; font-size: 17px; color: var(--t-3A4232); line-height: 1.55">No hidden spreadsheets. Every member sees the same fund maths, the same ledger and the same unit price.</p></div>
       <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
-        <div class="card" style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px">Open ledger</h3><p style="margin: 0; color: #6B5D52; line-height: 1.5; font-size: 15px">Every money movement is recorded and never edited. Members check the same ledger admins use.</p></div>
-        <div class="card" style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px">You own units</h3><p style="margin: 0; color: #6B5D52; line-height: 1.5; font-size: 15px">Your share grows when the unit price rises: in proportion, fairly, automatically.</p></div>
-        <div class="card" style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px">Pooled investing</h3><p style="margin: 0; color: #6B5D52; line-height: 1.5; font-size: 15px">Money goes into checked businesses, and their returns raise the fund value for everyone.</p></div>
-        <div class="card" style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px">Live fund view</h3><p style="margin: 0; color: #6B5D52; line-height: 1.5; font-size: 15px">Fund value, bank balance, where the money is, and payment history, always visible.</p></div>
+        <div class="card" style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px">Open ledger</h3><p style="margin: 0; color: var(--t-5B6350); line-height: 1.5; font-size: 15px">Every money movement is recorded and never edited. Members check the same ledger admins use.</p></div>
+        <div class="card" style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px">You own units</h3><p style="margin: 0; color: var(--t-5B6350); line-height: 1.5; font-size: 15px">Your share grows when the unit price rises: in proportion, fairly, automatically.</p></div>
+        <div class="card" style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px">Pooled investing</h3><p style="margin: 0; color: var(--t-5B6350); line-height: 1.5; font-size: 15px">Money goes into checked businesses, and their returns raise the fund value for everyone.</p></div>
+        <div class="card" style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px">Live fund view</h3><p style="margin: 0; color: var(--t-5B6350); line-height: 1.5; font-size: 15px">Fund value, bank balance, where the money is, and payment history, always visible.</p></div>
       </div>
       <div class="dark olive" style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; padding: 28px 32px">
         <div style="display: flex; flex-wrap: wrap; gap: 28px">
-          <div><p class="k" style="color: #BBC9AE">1. Save</p><p style="margin: 4px 0 0; color: #D4C4B0">Members pay with proof</p></div>
-          <div><p class="k" style="color: #BBC9AE">2. Invest</p><p style="margin: 4px 0 0; color: #D4C4B0">The committee funds businesses</p></div>
-          <div><p class="k" style="color: #BBC9AE">3. Grow</p><p style="margin: 4px 0 0; color: #D4C4B0">Returns raise the unit price</p></div>
+          <div><p class="k" style="color: var(--t-D8E3B8)">1. Save</p><p style="margin: 4px 0 0; color: var(--t-D8CCAE)">Members pay with proof</p></div>
+          <div><p class="k" style="color: var(--t-D8E3B8)">2. Invest</p><p style="margin: 4px 0 0; color: var(--t-D8CCAE)">The committee funds businesses</p></div>
+          <div><p class="k" style="color: var(--t-D8E3B8)">3. Grow</p><p style="margin: 4px 0 0; color: var(--t-D8CCAE)">Returns raise the unit price</p></div>
         </div>
-        <div class="num" style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #FFFFFF">
+        <div class="num" style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--t-FFFFFF)">
           <span>Fund value = Cash + Active investments</span><span>Unit price = Fund value ÷ Total units</span><span>Your share = Your units × Unit price</span>
         </div>
       </div>
@@ -200,24 +217,25 @@ body{margin:0}
   </section>
   <section style="padding: 64px 40px">
     <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 20px">
-      <div class="card" style="flex: 1 1 440px; padding: 32px; display: flex; flex-direction: column; gap: 14px; background: #F7F7F0">
+      <div class="card" style="flex: 1 1 440px; padding: 32px; display: flex; flex-direction: column; gap: 14px; background: var(--b-FAF5EF)">
         <h2 class="h2" style="font-size: 24px">Shop from community sellers</h2>
-        <p style="margin: 0; color: #4E4038; line-height: 1.6">Verified merchants, Cash on Delivery or bKash. Every delivered order adds commission to the fund.</p>
+        <p style="margin: 0; color: var(--t-3A4232); line-height: 1.6">Verified merchants, Cash on Delivery or bKash. Every delivered order adds commission to the fund.</p>
         <a class="btn2" href="Shop.html" style="align-self: flex-start">Visit the shop</a>
       </div>
       <div class="dark olive" style="flex: 1 1 440px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
-        <h2 class="h2" style="font-size: 24px; color: #FFFFFF">Already a member?</h2>
-        <p style="margin: 0; color: #BBC9AE; line-height: 1.6">Your savings, payments, the investment board and the full ledger, one sign-in away.</p>
-        <a class="btn" href="Main.html" style="align-self: flex-start; background: #FFFFFF; color: #372A23">Go to your dashboard</a>
+        <h2 class="h2" style="font-size: 24px; color: var(--t-FFFFFF)">Already a member?</h2>
+        <p style="margin: 0; color: var(--t-D8E3B8); line-height: 1.6">Your savings, payments, the investment board and the full ledger, one sign-in away.</p>
+        <a class="btn" href="Main.html" style="align-self: flex-start; background: var(--b-FFFFFF); color: var(--t-0C1707)">Go to your dashboard</a>
       </div>
     </div>
   </section>
 
-  <footer style="border-top: 1px solid #E6DDD0; padding: 28px 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; max-width: 1280px; margin: 0 auto; box-sizing: border-box; color: #6B5D52; font-size: 14px">
+  <footer style="border-top: 1px solid var(--l-E6DDC6); padding: 28px 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; max-width: 1280px; margin: 0 auto; box-sizing: border-box; color: var(--t-5B6350); font-size: 14px">
     <span>Fundsment · Deposit. Invest. Grow.</span>
     <span style="display: flex; gap: 20px"><a href="Guide.html">Guide</a><a href="#">Contact</a><a href="#">Privacy</a></span>
   </footer>
 </div>
 </div>
+<script>(function(){var h=document.documentElement;function sync(){var d=h.dataset.theme==="dark";document.querySelectorAll("[data-theme-toggle]").forEach(function(b){b.setAttribute("aria-pressed",d);b.setAttribute("aria-label",d?"Day mode":"Night mode")})}document.addEventListener("click",function(e){if(!e.target.closest("[data-theme-toggle]"))return;h.dataset.theme=h.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("fundsment-theme",h.dataset.theme)}catch(x){}sync()});sync()})();</script>
 </body>
 </html>

@@ -35,10 +35,10 @@
             <label class="lab" for="qa">How much do you need?</label>
             <p id="qa-h" class="help">Between ৳10,000 and ৳70,000.</p>
             <div style="position: relative; max-width: 320px">
-              <span aria-hidden="true" style="position: absolute; left: 14px; top: 13px; font-size: 17px; color: #6B5D52">৳</span>
+              <span aria-hidden="true" style="position: absolute; left: 14px; top: 13px; font-size: 17px; color: var(--t-5B6350)">৳</span>
               <input id="qa" class="f num" inputmode="numeric" placeholder="10,000" aria-describedby="qa-h qa-e" value="{{amount}}" onChange="{{onAmount}}" style="padding-left: 32px; font-weight: 600">
             </div>
-            <p id="qa-e" role="alert" style="margin: 8px 0 0; font-size: 14px; color: #B91C1C; min-height: 20px">{{err}}</p>
+            <p id="qa-e" role="alert" style="margin: 8px 0 0; font-size: 14px; color: var(--t-B91C1C); min-height: 20px">{{err}}</p>
           </div>
           <fieldset style="border: 0; margin: 0; padding: 0">
             <legend class="lab" style="padding: 0; margin-bottom: 10px">Pay back over</legend>
@@ -57,15 +57,15 @@
         </section>
 
         <aside class="dark" style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 14px">
-          <h2 style="margin: 0; font-size: 15px; font-weight: 500; color: #BBC9AE">Your repayment plan</h2>
+          <h2 style="margin: 0; font-size: 15px; font-weight: 500; color: var(--t-D8E3B8)">Your repayment plan</h2>
           <p class="big" style="font-size: 38px">৳{{monthly}}</p>
-          <p style="margin: 0; color: #BBC9AE">each month for {{months}}</p>
-          <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid #4A3A30; font-size: 14px">
-            <div class="between"><span style="color: #BBC9AE">You borrow</span><span class="num" style="font-weight: 600">৳{{total}}</span></div>
-            <div class="between"><span style="color: #BBC9AE">Interest or fees</span><span style="font-weight: 600">৳0</span></div>
-            <div class="between"><span style="color: #BBC9AE">You pay back</span><span class="num" style="font-weight: 600">৳{{total}}</span></div>
+          <p style="margin: 0; color: var(--t-D8E3B8)">each month for {{months}}</p>
+          <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid var(--l-1F2C17); font-size: 14px">
+            <div class="between"><span style="color: var(--t-D8E3B8)">You borrow</span><span class="num" style="font-weight: 600">৳{{total}}</span></div>
+            <div class="between"><span style="color: var(--t-D8E3B8)">Interest or fees</span><span style="font-weight: 600">৳0</span></div>
+            <div class="between"><span style="color: var(--t-D8E3B8)">You pay back</span><span class="num" style="font-weight: 600">৳{{total}}</span></div>
           </div>
-          <p style="margin: 0; padding: 12px; border-radius: 12px; background: #4A3A30; font-size: 13px; line-height: 1.5; color: #D4C4B0">An admin must approve the request before money is sent.</p>
+          <p style="margin: 0; padding: 12px; border-radius: 12px; background: var(--b-1F2C17); font-size: 13px; line-height: 1.5; color: var(--t-D8CCAE)">An admin must approve the request before money is sent.</p>
         </aside>
       </div>
     </main>
@@ -86,7 +86,7 @@ class Component extends DCLogic {
     const terms = [1, 2, 3].map((m) => {
       const on = s.term === m;
       return { label: m + (m === 1 ? ' month' : ' months'), on: on ? 'true' : 'false', pick: () => this.setState({ term: m }),
-        style: on ? 'border:2px solid #55684A;background:#EEF2E8;color:#55684A' : 'border:1.5px solid #D4C4B0;background:#FFFFFF;color:#372A23' };
+        style: on ? 'border:2px solid var(--l-4A612F);background:var(--b-EFF2E3);color:var(--t-4A612F)' : 'border:1.5px solid var(--l-D8CCAE);background:var(--b-FFFFFF);color:var(--t-0C1707)' };
     });
     return {
       amount: s.amount, purpose: s.purpose, err, terms,

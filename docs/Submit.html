@@ -6,66 +6,83 @@
 <title>Record a payment · Fundsment redesign</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("fundsment-theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-body{margin:0;background:#F7F7F0}
-a{color:#55684A}a:hover{color:#45563B}
-.app{min-height:100vh;font-family:Inter,system-ui,sans-serif;color:#372A23;background:#F7F7F0;font-size:15px}
+body{margin:0;background:var(--b-FAF5EF)}
+a{color:var(--t-4A612F)}a:hover{color:var(--t-3A4D24)}
+.app{min-height:100vh;font-family:Inter,system-ui,sans-serif;color:var(--t-0C1707);background:var(--b-FAF5EF);font-size:15px}
 .wrap{display:flex;flex-wrap:wrap;gap:32px;max-width:1360px;margin:0 auto;padding:32px;box-sizing:border-box}
 .main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px}
 .disp{font-family:'Fraunces', Georgia,sans-serif;letter-spacing:-0.02em}
 .h1{margin:0;font-family:'Fraunces', Georgia,sans-serif;font-size:32px;font-weight:700;letter-spacing:-0.02em}
-.lead{margin:6px 0 0;color:#6B5D52;font-size:16px;line-height:1.5;max-width:680px}
+.lead{margin:6px 0 0;color:var(--t-5B6350);font-size:16px;line-height:1.5;max-width:680px}
 .h2{margin:0;font-family:'Fraunces', Georgia,sans-serif;font-size:20px;font-weight:700}
-.card{background:#FFFFFF;border:1px solid #E6DDD0;border-radius:20px;padding:24px;box-sizing:border-box;min-width:0}
-.dark{background:#372A23;color:#FFFFFF;border-radius:20px;padding:28px;box-sizing:border-box;min-width:0}
-.k{margin:0;font-size:13px;color:#6B5D52}
-.dark .k{color:#BBC9AE}
-.dark.olive{background:#3F4E36}
+.card{background:var(--b-FFFFFF);border:1px solid var(--l-E6DDC6);border-radius:20px;padding:24px;box-sizing:border-box;min-width:0}
+.dark{background:var(--b-0C1707);color:var(--t-FFFFFF);border-radius:20px;padding:28px;box-sizing:border-box;min-width:0}
+.k{margin:0;font-size:13px;color:var(--t-5B6350)}
+.dark .k{color:var(--t-D8E3B8)}
+.dark.olive{background:var(--b-4A612F)}
 .v{margin:4px 0 0;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
 .big{margin:0;font-family:'Fraunces', Georgia,sans-serif;font-size:44px;font-weight:700;letter-spacing:-0.03em;line-height:1.05;font-variant-numeric:tabular-nums}
 .num{font-variant-numeric:tabular-nums}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
 .row{display:flex;flex-wrap:wrap;gap:20px}
 .between{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:12px;border:0;background:#55684A;color:#FFFFFF;text-decoration:none;font:inherit;font-weight:600;cursor:pointer;box-sizing:border-box}
-.btn:hover{background:#45563B;color:#FFFFFF}
-.btn:disabled,.btn.off{background:#CFCBBE;cursor:not-allowed}
-.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 18px;border-radius:12px;border:1px solid #D4C4B0;background:#FFFFFF;color:#372A23;text-decoration:none;font:inherit;font-weight:600;cursor:pointer;box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--b-4A612F);color:var(--t-FFFFFF);text-decoration:none;font:inherit;font-weight:600;cursor:pointer;box-sizing:border-box}
+.btn:hover{background:var(--b-3A4D24);color:var(--t-FFFFFF)}
+.btn:disabled,.btn.off{background:var(--b-CDCDB4);cursor:not-allowed}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--l-D8CCAE);background:var(--b-FFFFFF);color:var(--t-0C1707);text-decoration:none;font:inherit;font-weight:600;cursor:pointer;box-sizing:border-box}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap}
 .chip:before{content:"";width:6px;height:6px;border-radius:3px;background:currentColor}
-.ok{color:#1B6E3E;background:#E2F1E6}.tag{color:#55684A;background:#E4EADC}.wait{color:#92400E;background:#FEF3C7}.bad{color:#B91C1C;background:#FEE2E2}.info{color:#5C4A3D;background:#EFE6DA}.mute{color:#4E4038;background:#EFEBE3}
+.ok{color:var(--t-1B6E3E);background:var(--b-E2F1E6)}.tag{color:var(--t-4A612F);background:var(--b-E6EBD6)}.wait{color:var(--t-92400E);background:var(--b-FEF3C7)}.bad{color:var(--t-B91C1C);background:var(--b-FEE2E2)}.info{color:var(--t-4A3F22);background:var(--b-EEE6D1)}.mute{color:var(--t-3A4232);background:var(--b-EEE6D1)}
 .t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:15px}
-.t th,.t td{border-bottom:1px solid #EAE3D8;padding:14px 18px;text-align:left;vertical-align:middle}
-.t thead th{font-size:13px;font-weight:500;color:#6B5D52;background:#FAF8F2}
+.t th,.t td{border-bottom:1px solid var(--l-E9E1CC);padding:14px 18px;text-align:left;vertical-align:middle}
+.t thead th{font-size:13px;font-weight:500;color:var(--t-5B6350);background:var(--b-FCF9F4)}
 .t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
 .scroll{overflow-x:auto}
 .lab{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
-.help{margin:0 0 10px;font-size:14px;color:#6B5D52;line-height:1.45}
-.f{width:100%;box-sizing:border-box;height:50px;padding:0 14px;border:1.5px solid #D4C4B0;border-radius:12px;font:inherit;font-size:16px;color:#372A23;background:#FFFFFF}
+.help{margin:0 0 10px;font-size:14px;color:var(--t-5B6350);line-height:1.45}
+.f{width:100%;box-sizing:border-box;height:50px;padding:0 14px;border:1.5px solid var(--l-D8CCAE);border-radius:12px;font:inherit;font-size:16px;color:var(--t-0C1707);background:var(--b-FFFFFF)}
 textarea.f{height:110px;padding:12px 14px;resize:vertical}
-.f:focus{outline:none;border-color:#55684A;box-shadow:0 0 0 4px #E4EADC}
-.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:40px 20px;color:#6B5D52}
-.ic{width:44px;height:44px;border-radius:12px;background:#E4EADC;color:#55684A;display:grid;place-items:center;flex:none}
-.bar{height:10px;border-radius:5px;background:#EAE3D8;overflow:hidden}
-.bar>span{display:block;height:100%;background:#55684A;border-radius:5px}
-.note{padding:14px 16px;border-radius:12px;background:#F1F3EA;border:1px solid #DCE3D2;font-size:14px;line-height:1.5;color:#4E4038}
-.warn{padding:14px 16px;border-radius:12px;background:#FFF7ED;border:1px solid #FBD9B5;font-size:14px;line-height:1.5;color:#7C2D12}
-.slot{background:#ECE5DA;color:#6B5D52;font-size:13px;display:grid;place-items:center;border-radius:14px}
+.f:focus{outline:none;border-color:var(--l-4A612F);box-shadow:0 0 0 4px var(--l-E6EBD6)}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:40px 20px;color:var(--t-5B6350)}
+.ic{width:44px;height:44px;border-radius:12px;background:var(--b-E6EBD6);color:var(--t-4A612F);display:grid;place-items:center;flex:none}
+.bar{height:10px;border-radius:5px;background:var(--b-E9E1CC);overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--b-4A612F);border-radius:5px}
+.note{padding:14px 16px;border-radius:12px;background:var(--b-F2F4E8);border:1px solid var(--l-DCE3C8);font-size:14px;line-height:1.5;color:var(--t-3A4232)}
+.warn{padding:14px 16px;border-radius:12px;background:var(--b-FFF7ED);border:1px solid var(--l-FBD9B5);font-size:14px;line-height:1.5;color:var(--t-7C2D12)}
+.slot{background:var(--b-EEE6D1);color:var(--t-5B6350);font-size:13px;display:grid;place-items:center;border-radius:14px}
 
 button:disabled{opacity:.45;cursor:not-allowed}
 
 /* Member layout: the top bar stays put and the side menu scrolls on its own */
-.side{flex:1 1 220px;max-width:260px;position:sticky;top:93px;align-self:flex-start;max-height:calc(100vh - 109px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#D4C4B0 transparent;padding-right:4px;box-sizing:border-box}
+.side{flex:1 1 220px;max-width:260px;position:sticky;top:93px;align-self:flex-start;max-height:calc(100vh - 109px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--l-D8CCAE) transparent;padding-right:4px;box-sizing:border-box}
 @media (max-width:860px){.side{position:static;max-width:none;max-height:none;overflow:visible;padding-right:0}}
 
-body{margin:0;background:#F7F7F0}
-a{color:#55684A}a:hover{color:#45563B}
+/* THEME:START (generated by site-src/theme.mjs, do not edit by hand) */
+:root{--b-0C1707:#0C1707;--b-1F2C17:#1F2C17;--b-3A4D24:#3A4D24;--b-4A612F:#4A612F;--b-C2410C:#C2410C;--b-CDCDB4:#CDCDB4;--b-D8CCAE:#D8CCAE;--b-D8E3B8:#D8E3B8;--b-E2F1E6:#E2F1E6;--b-E6DDC6:#E6DDC6;--b-E6EBD6:#E6EBD6;--b-E8E0CB:#E8E0CB;--b-E9E1CC:#E9E1CC;--b-EAEEDC:#EAEEDC;--b-EEE6D1:#EEE6D1;--b-EFF2E3:#EFF2E3;--b-F2F4E8:#F2F4E8;--b-F9F5EC:#F9F5EC;--b-FAF5EF:#FAF5EF;--b-FBF1E2:#FBF1E2;--b-FBF3E6:#FBF3E6;--b-FCF9F4:#FCF9F4;--b-FCFAF5:#FCFAF5;--b-FDECDC:#FDECDC;--b-FEE2E2:#FEE2E2;--b-FEF3C7:#FEF3C7;--b-FFF7ED:#FFF7ED;--b-FFFFFF:#FFFFFF;--l-1F2C17:#1F2C17;--l-2A3A20:#2A3A20;--l-3A4D24:#3A4D24;--l-4A612F:#4A612F;--l-879D55:#879D55;--l-CDCDB4:#CDCDB4;--l-D8CCAE:#D8CCAE;--l-D8E3B8:#D8E3B8;--l-D97706:#D97706;--l-DCE3C8:#DCE3C8;--l-E6DDC6:#E6DDC6;--l-E6EBD6:#E6EBD6;--l-E9E1CC:#E9E1CC;--l-EEE6D1:#EEE6D1;--l-F0D9B5:#F0D9B5;--l-FBD9B5:#FBD9B5;--t-0C1707:#0C1707;--t-1B6E3E:#1B6E3E;--t-3A4232:#3A4232;--t-3A4D24:#3A4D24;--t-4A3F22:#4A3F22;--t-4A612F:#4A612F;--t-5B6350:#5B6350;--t-5C4520:#5C4520;--t-7C2D12:#7C2D12;--t-7C4A2A:#7C4A2A;--t-92400E:#92400E;--t-9A3412:#9A3412;--t-9A6413:#9A6413;--t-B91C1C:#B91C1C;--t-D8CCAE:#D8CCAE;--t-D8E3B8:#D8E3B8;--t-E3EBCB:#E3EBCB;--t-FFFFFF:#FFFFFF}
+html[data-theme=dark]{color-scheme:dark;--b-0C1707:#1C2B15;--b-1F2C17:#324725;--b-3A4D24:#4A612F;--b-4A612F:#5C7838;--b-C2410C:#C2410C;--b-CDCDB4:#34402B;--b-D8CCAE:#333F2A;--b-D8E3B8:#2E3926;--b-E2F1E6:#222A1C;--b-E6DDC6:#2A3523;--b-E6EBD6:#262F1F;--b-E8E0CB:#293322;--b-E9E1CC:#293222;--b-EAEEDC:#242D1E;--b-EEE6D1:#263020;--b-EFF2E3:#222A1C;--b-F2F4E8:#20281B;--b-F9F5EC:#1E2519;--b-FAF5EF:#0B1209;--b-FBF1E2:#2C2315;--b-FBF3E6:#2B2315;--b-FCF9F4:#1C2217;--b-FCFAF5:#1B2217;--b-FDECDC:#2E2116;--b-FEE2E2:#2C1515;--b-FEF3C7:#342E19;--b-FFF7ED:#281F13;--b-FFFFFF:#151F11;--l-1F2C17:#1F2C17;--l-2A3A20:#2A3A20;--l-3A4D24:#3A4D24;--l-4A612F:#4A612F;--l-879D55:#879D55;--l-CDCDB4:#44503C;--l-D8CCAE:#3A4A30;--l-D8E3B8:#404B39;--l-D97706:#D97706;--l-DCE3C8:#3E4837;--l-E6DDC6:#3E4836;--l-E6EBD6:#3B4534;--l-E9E1CC:#3D4735;--l-EEE6D1:#3B4534;--l-F0D9B5:#3F4937;--l-FBD9B5:#3D4736;--t-0C1707:#ECEFE4;--t-1B6E3E:#AEE8C6;--t-3A4232:#D0D7CA;--t-3A4D24:#BCD093;--t-4A3F22:#E3DAC2;--t-4A612F:#A9C27A;--t-5B6350:#C1C7BA;--t-5C4520:#E6D4B7;--t-7C2D12:#E7BBAC;--t-7C4A2A:#E1BDA6;--t-92400E:#E5BDA5;--t-9A3412:#E4B1A1;--t-9A6413:#E4C9A0;--t-B91C1C:#DF9191;--t-D8CCAE:#D8CCAE;--t-D8E3B8:#D8E3B8;--t-E3EBCB:#E3EBCB;--t-FFFFFF:#FFFFFF}
+html[data-theme=dark] .dark{--b-0C1707:#0C1707;--b-1F2C17:#1F2C17;--b-3A4D24:#3A4D24;--b-4A612F:#4A612F;--b-C2410C:#C2410C;--b-CDCDB4:#CDCDB4;--b-D8CCAE:#D8CCAE;--b-D8E3B8:#D8E3B8;--b-E2F1E6:#E2F1E6;--b-E6DDC6:#E6DDC6;--b-E6EBD6:#E6EBD6;--b-E8E0CB:#E8E0CB;--b-E9E1CC:#E9E1CC;--b-EAEEDC:#EAEEDC;--b-EEE6D1:#EEE6D1;--b-EFF2E3:#EFF2E3;--b-F2F4E8:#F2F4E8;--b-F9F5EC:#F9F5EC;--b-FAF5EF:#FAF5EF;--b-FBF1E2:#FBF1E2;--b-FBF3E6:#FBF3E6;--b-FCF9F4:#FCF9F4;--b-FCFAF5:#FCFAF5;--b-FDECDC:#FDECDC;--b-FEE2E2:#FEE2E2;--b-FEF3C7:#FEF3C7;--b-FFF7ED:#FFF7ED;--b-FFFFFF:#FFFFFF;--l-1F2C17:#1F2C17;--l-2A3A20:#2A3A20;--l-3A4D24:#3A4D24;--l-4A612F:#4A612F;--l-879D55:#879D55;--l-CDCDB4:#CDCDB4;--l-D8CCAE:#D8CCAE;--l-D8E3B8:#D8E3B8;--l-D97706:#D97706;--l-DCE3C8:#DCE3C8;--l-E6DDC6:#E6DDC6;--l-E6EBD6:#E6EBD6;--l-E9E1CC:#E9E1CC;--l-EEE6D1:#EEE6D1;--l-F0D9B5:#F0D9B5;--l-FBD9B5:#FBD9B5;--t-0C1707:#0C1707;--t-1B6E3E:#1B6E3E;--t-3A4232:#3A4232;--t-3A4D24:#3A4D24;--t-4A3F22:#4A3F22;--t-4A612F:#4A612F;--t-5B6350:#5B6350;--t-5C4520:#5C4520;--t-7C2D12:#7C2D12;--t-7C4A2A:#7C4A2A;--t-92400E:#92400E;--t-9A3412:#9A3412;--t-9A6413:#9A6413;--t-B91C1C:#B91C1C;--t-D8CCAE:#D8CCAE;--t-D8E3B8:#D8E3B8;--t-E3EBCB:#E3EBCB;--t-FFFFFF:#FFFFFF;background:#101A0B;box-shadow:inset 0 0 0 1px #2A3A20}
+html[data-theme=dark] .dark.olive{background:#2E4020}
+html[data-theme=dark] [fill="#0C1707" i]{fill:#ECEFE4}
+html[data-theme=dark] [fill="#5B6350" i]{fill:#C1C7BA}
+html[data-theme=dark] [stroke="#3A4232" i]{stroke:#D0D7CA}
+html[data-theme=dark] [stroke="#4A612F" i]{stroke:#A9C27A}
+html[data-theme=dark] [stroke="#5B6350" i]{stroke:#C1C7BA}
+html[data-theme=dark] [stroke="#9A3412" i]{stroke:#E4B1A1}
+.themebtn{width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid var(--l-E6DDC6);background:transparent;color:inherit;display:inline-grid;place-items:center;cursor:pointer;padding:0;flex:none}
+.themebtn .sun,html[data-theme=dark] .themebtn .moon{display:none}
+html[data-theme=dark] .themebtn .sun{display:block}
+/* THEME:END */
+
+body{margin:0;background:var(--b-FAF5EF)}
+a{color:var(--t-4A612F)}a:hover{color:var(--t-3A4D24)}
 .num{font-variant-numeric:tabular-nums}
-.f{width:100%;box-sizing:border-box;height:52px;padding:0 16px;border:1.5px solid #D4C4B0;border-radius:12px;font:inherit;font-size:17px;color:#372A23;background:#FFFFFF}
-.f:focus{outline:none;border-color:#55684A;box-shadow:0 0 0 4px #E4EADC}
-.btn:disabled{background:#CFCBBE;cursor:not-allowed}
+.f{width:100%;box-sizing:border-box;height:52px;padding:0 16px;border:1.5px solid var(--l-D8CCAE);border-radius:12px;font:inherit;font-size:17px;color:var(--t-0C1707);background:var(--b-FFFFFF)}
+.f:focus{outline:none;border-color:var(--l-4A612F);box-shadow:0 0 0 4px var(--l-E6EBD6)}
+.btn:disabled{background:var(--b-CDCDB4);cursor:not-allowed}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.drop:focus-within{border-color:#55684A;box-shadow:0 0 0 4px #E4EADC}
+.drop:focus-within{border-color:var(--l-4A612F);box-shadow:0 0 0 4px var(--l-E6EBD6)}
 
 body{margin:0}
 .if,.each,.it{display:contents}.if[hidden],.it[hidden],[data-proto]{display:none!important}
@@ -74,21 +91,22 @@ body{margin:0}
 <body>
 <div id="screen">
 
-<div style="min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #372A23; background: #F7F7F0">
+<div style="min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: var(--t-0C1707); background: var(--b-FAF5EF)">
   
 
-<header style="position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 32px; background: #FFFFFF; border-bottom: 1px solid #E6DDD0; flex-wrap: wrap; font-family: Inter, system-ui, sans-serif; color: #372A23">
-  <a href="Main.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: #372A23">
-    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#55684A"></circle><path d="M16 24V13M16 17c-4 0-6-3-6-6 4 0 6 2 6 6zM16 15c0-4 2-6 6-6 0 3-2 6-6 6z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<header style="position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 32px; background: var(--b-FFFFFF); border-bottom: 1px solid var(--l-E6DDC6); flex-wrap: wrap; font-family: Inter, system-ui, sans-serif; color: var(--t-0C1707)">
+  <a href="Main.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: var(--t-0C1707)">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#4A612F"></circle><path d="M16 24V13M16 17c-4 0-6-3-6-6 4 0 6 2 6 6zM16 15c0-4 2-6 6-6 0 3-2 6-6 6z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
     <span style="font-family: 'Fraunces', Georgia, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.02em">Fundsment</span>
   </a>
   <div style="display: flex; align-items: center; gap: 8px">
-    <a href="Notifications.html" aria-label="Notifications, 2 unread" style="position: relative; width: 44px; height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid #E6DDD0; display: grid; place-items: center">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4E4038" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg>
-      <span style="position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 4px; background: #C2410C"></span>
+    <button type="button" class="themebtn" data-theme-toggle="" aria-pressed="false" aria-label="Night mode" title="Switch day / night mode"><svg class="moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><svg class="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
+    <a href="Notifications.html" aria-label="Notifications, 2 unread" style="position: relative; width: 44px; height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--l-E6DDC6); display: grid; place-items: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3A4232" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg>
+      <span style="position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 4px; background: var(--b-C2410C)"></span>
     </a>
-    <a href="Card.html" style="display: flex; align-items: center; gap: 10px; height: 44px; box-sizing: border-box; padding: 0 12px 0 6px; border-radius: 12px; border: 1px solid #E6DDD0; text-decoration: none; color: #372A23">
-      <span style="width: 32px; height: 32px; border-radius: 10px; background: #E4EADC; color: #55684A; display: grid; place-items: center; font-weight: 600">N</span>
+    <a href="Card.html" style="display: flex; align-items: center; gap: 10px; height: 44px; box-sizing: border-box; padding: 0 12px 0 6px; border-radius: 12px; border: 1px solid var(--l-E6DDC6); text-decoration: none; color: var(--t-0C1707)">
+      <span style="width: 32px; height: 32px; border-radius: 10px; background: var(--b-E6EBD6); color: var(--t-4A612F); display: grid; place-items: center; font-weight: 600">N</span>
       <span style="font-weight: 500">Nusrat</span>
     </a>
   </div>
@@ -97,42 +115,42 @@ body{margin:0}
   <div class="wrap">
     <div class="side">
 
-<nav aria-label="Main" style="display: flex; flex-direction: column; gap: 18px; font-family: Inter, system-ui, sans-serif; color: #372A23; font-size: 15px">
+<nav aria-label="Main" style="display: flex; flex-direction: column; gap: 18px; font-family: Inter, system-ui, sans-serif; color: var(--t-0C1707); font-size: 15px">
   
     <div style="display: flex; flex-direction: column; gap: 2px">
-      <p style="margin: 0 0 6px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6B5D52">Your money</p>
+      <p style="margin: 0 0 6px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--t-5B6350)">Your money</p>
       
-        <a href="Main.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+        <a href="Main.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:var(--t-3A4232);font-weight:500">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>
           <span>Overview</span>
         </a>
       
-        <a href="Pay.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+        <a href="Pay.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:var(--t-3A4232);font-weight:500">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v12H3zM3 11h18M16 15h2"></path></svg>
           <span>Pay dues</span>
         </a>
       
-        <a href="Submit.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; background:#E4EADC;color:#55684A;font-weight:600">
+        <a href="Submit.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; background:var(--b-E6EBD6);color:var(--t-4A612F);font-weight:600">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8v8M8 12h8"></path></svg>
           <span>Record a payment</span>
         </a>
       
-        <a href="Dues.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+        <a href="Dues.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:var(--t-3A4232);font-weight:500">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"></path></svg>
           <span>Dues</span>
         </a>
       
-        <a href="History.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+        <a href="History.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:var(--t-3A4232);font-weight:500">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
           <span>Payment history</span>
         </a>
       
-        <a href="Profit.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+        <a href="Profit.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:var(--t-3A4232);font-weight:500">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"></path></svg>
           <span>Profit</span>
         </a>
       
-        <a href="Withdraw.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+        <a href="Withdraw.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:var(--t-3A4232);font-weight:500">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
           <span>Withdraw profit</span>
         </a>
@@ -140,14 +158,14 @@ body{margin:0}
     </div>
   
     <div style="display: flex; flex-direction: column; gap: 2px">
-      <p style="margin: 0 0 6px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6B5D52">Borrow &amp; grow</p>
+      <p style="margin: 0 0 6px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--t-5B6350)">Borrow &amp; grow</p>
       
-        <a href="Qard.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+        <a href="Qard.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:var(--t-3A4232);font-weight:500">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"></path></svg>
           <span>Qard-e-Hasana</span>
         </a>
       
-        <a href="Invest.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+        <a href="Invest.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:var(--t-3A4232);font-weight:500">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"></path></svg>
           <span>Request investment</span>
         </a>
@@ -155,24 +173,24 @@ body{margin:0}
     </div>
   
     <div style="display: flex; flex-direction: column; gap: 2px">
-      <p style="margin: 0 0 6px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6B5D52">Community fund</p>
+      <p style="margin: 0 0 6px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--t-5B6350)">Community fund</p>
       
-        <a href="Fund.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+        <a href="Fund.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:var(--t-3A4232);font-weight:500">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"></path></svg>
           <span>Fund &amp; ledger</span>
         </a>
       
-        <a href="NavHistory.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+        <a href="NavHistory.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:var(--t-3A4232);font-weight:500">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 6-6"></path></svg>
           <span>NAV history</span>
         </a>
       
-        <a href="AssocProfit.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+        <a href="AssocProfit.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:var(--t-3A4232);font-weight:500">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
           <span>Association profit</span>
         </a>
       
-        <a href="Board.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+        <a href="Board.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:var(--t-3A4232);font-weight:500">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M9 9v11"></path></svg>
           <span>Investment board</span>
         </a>
@@ -180,19 +198,19 @@ body{margin:0}
     </div>
   
     <div style="display: flex; flex-direction: column; gap: 2px">
-      <p style="margin: 0 0 6px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6B5D52">Shop</p>
+      <p style="margin: 0 0 6px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--t-5B6350)">Shop</p>
       
-        <a href="Shop.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+        <a href="Shop.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:var(--t-3A4232);font-weight:500">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"></path></svg>
           <span>Shop</span>
         </a>
       
-        <a href="Referrals.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+        <a href="Referrals.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:var(--t-3A4232);font-weight:500">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8a3 3 0 1 0 0-.01M6 15a3 3 0 1 0 0-.01M18 18a3 3 0 1 0 0-.01M8.6 13.5l6.8-4M8.6 16.5l6.8 2"></path></svg>
           <span>Shop referrals</span>
         </a>
       
-        <a href="Merchant.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+        <a href="Merchant.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:var(--t-3A4232);font-weight:500">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M9 20v-6h6v6"></path></svg>
           <span>Become a merchant</span>
         </a>
@@ -200,24 +218,24 @@ body{margin:0}
     </div>
   
     <div style="display: flex; flex-direction: column; gap: 2px">
-      <p style="margin: 0 0 6px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6B5D52">You</p>
+      <p style="margin: 0 0 6px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--t-5B6350)">You</p>
       
-        <a href="Card.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+        <a href="Card.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:var(--t-3A4232);font-weight:500">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v13H3zM3 10h18M7 15h4"></path></svg>
           <span>Member card</span>
         </a>
       
-        <a href="Notifications.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+        <a href="Notifications.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:var(--t-3A4232);font-weight:500">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"></path></svg>
           <span>Notifications</span>
         </a>
       
-        <a href="Guide.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+        <a href="Guide.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:var(--t-3A4232);font-weight:500">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6M12 17v.01"></path></svg>
           <span>Guide</span>
         </a>
       
-        <a href="SignIn.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+        <a href="SignIn.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:var(--t-3A4232);font-weight:500">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l-4-4 4-4M6 12h10"></path></svg>
           <span>Sign out</span>
         </a>
@@ -230,22 +248,22 @@ body{margin:0}
 
   <div>
     <h1 style="margin: 0; font-family: 'Fraunces', Georgia, sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -0.02em">Record a payment</h1>
-    <p style="margin: 8px 0 28px; color: #6B5D52; font-size: 16px; line-height: 1.5; max-width: 640px">Already sent money by bKash, Nagad, bank or cash? Tell us about it here. An admin checks your receipt, then it's added to your savings.</p>
+    <p style="margin: 8px 0 28px; color: var(--t-5B6350); font-size: 16px; line-height: 1.5; max-width: 640px">Already sent money by bKash, Nagad, bank or cash? Tell us about it here. An admin checks your receipt, then it's added to your savings.</p>
 
     <ol aria-label="Steps" style="list-style: none; margin: 0 0 24px; padding: 0; display: flex; gap: 8px; flex-wrap: wrap">
       
-        <li data-a-aria-current="steps.0.current" aria-current="step" data-a-style="~box-sizing: border-box; {{steps.0.style}}" style="box-sizing: border-box; display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:99px;font-size:14px;font-weight:600;background:#372A23;color:#FFFFFF"><span data-a-style="~box-sizing: border-box; {{steps.0.dot}}" style="box-sizing: border-box; width:26px;height:26px;border-radius:13px;display:grid;place-items:center;font-size:13px;background:#FFFFFF;color:#372A23"><span data-t="steps.0.mark">1</span></span><span data-t="steps.0.label">Amount</span></li>
+        <li data-a-aria-current="steps.0.current" aria-current="step" data-a-style="~box-sizing: border-box; {{steps.0.style}}" style="box-sizing: border-box; display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:99px;font-size:14px;font-weight:600;background:var(--b-0C1707);color:var(--t-FFFFFF)"><span data-a-style="~box-sizing: border-box; {{steps.0.dot}}" style="box-sizing: border-box; width:26px;height:26px;border-radius:13px;display:grid;place-items:center;font-size:13px;background:var(--b-FFFFFF);color:var(--t-0C1707)"><span data-t="steps.0.mark">1</span></span><span data-t="steps.0.label">Amount</span></li>
       
-        <li data-a-aria-current="steps.1.current" aria-current="false" data-a-style="~box-sizing: border-box; {{steps.1.style}}" style="box-sizing: border-box; display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:99px;font-size:14px;font-weight:600;background:#FFFFFF;color:#6B5D52;border:1px solid #E6DDD0"><span data-a-style="~box-sizing: border-box; {{steps.1.dot}}" style="box-sizing: border-box; width:26px;height:26px;border-radius:13px;display:grid;place-items:center;font-size:13px;background:#EFEBE3;color:#6B5D52"><span data-t="steps.1.mark">2</span></span><span data-t="steps.1.label">Payment details</span></li>
+        <li data-a-aria-current="steps.1.current" aria-current="false" data-a-style="~box-sizing: border-box; {{steps.1.style}}" style="box-sizing: border-box; display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:99px;font-size:14px;font-weight:600;background:var(--b-FFFFFF);color:var(--t-5B6350);border:1px solid var(--l-E6DDC6)"><span data-a-style="~box-sizing: border-box; {{steps.1.dot}}" style="box-sizing: border-box; width:26px;height:26px;border-radius:13px;display:grid;place-items:center;font-size:13px;background:var(--b-EEE6D1);color:var(--t-5B6350)"><span data-t="steps.1.mark">2</span></span><span data-t="steps.1.label">Payment details</span></li>
       
-        <li data-a-aria-current="steps.2.current" aria-current="false" data-a-style="~box-sizing: border-box; {{steps.2.style}}" style="box-sizing: border-box; display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:99px;font-size:14px;font-weight:600;background:#FFFFFF;color:#6B5D52;border:1px solid #E6DDD0"><span data-a-style="~box-sizing: border-box; {{steps.2.dot}}" style="box-sizing: border-box; width:26px;height:26px;border-radius:13px;display:grid;place-items:center;font-size:13px;background:#EFEBE3;color:#6B5D52"><span data-t="steps.2.mark">3</span></span><span data-t="steps.2.label">Receipt</span></li>
+        <li data-a-aria-current="steps.2.current" aria-current="false" data-a-style="~box-sizing: border-box; {{steps.2.style}}" style="box-sizing: border-box; display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:99px;font-size:14px;font-weight:600;background:var(--b-FFFFFF);color:var(--t-5B6350);border:1px solid var(--l-E6DDC6)"><span data-a-style="~box-sizing: border-box; {{steps.2.dot}}" style="box-sizing: border-box; width:26px;height:26px;border-radius:13px;display:grid;place-items:center;font-size:13px;background:var(--b-EEE6D1);color:var(--t-5B6350)"><span data-t="steps.2.mark">3</span></span><span data-t="steps.2.label">Receipt</span></li>
       
-        <li data-a-aria-current="steps.3.current" aria-current="false" data-a-style="~box-sizing: border-box; {{steps.3.style}}" style="box-sizing: border-box; display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:99px;font-size:14px;font-weight:600;background:#FFFFFF;color:#6B5D52;border:1px solid #E6DDD0"><span data-a-style="~box-sizing: border-box; {{steps.3.dot}}" style="box-sizing: border-box; width:26px;height:26px;border-radius:13px;display:grid;place-items:center;font-size:13px;background:#EFEBE3;color:#6B5D52"><span data-t="steps.3.mark">4</span></span><span data-t="steps.3.label">Review</span></li>
+        <li data-a-aria-current="steps.3.current" aria-current="false" data-a-style="~box-sizing: border-box; {{steps.3.style}}" style="box-sizing: border-box; display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:99px;font-size:14px;font-weight:600;background:var(--b-FFFFFF);color:var(--t-5B6350);border:1px solid var(--l-E6DDC6)"><span data-a-style="~box-sizing: border-box; {{steps.3.dot}}" style="box-sizing: border-box; width:26px;height:26px;border-radius:13px;display:grid;place-items:center;font-size:13px;background:var(--b-EEE6D1);color:var(--t-5B6350)"><span data-t="steps.3.mark">4</span></span><span data-t="steps.3.label">Review</span></li>
       
     </ol>
 
     <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
-      <section style="flex: 999 1 520px; min-width: 0; padding: 32px; background: #FFFFFF; border: 1px solid #E6DDD0; border-radius: 20px; box-sizing: border-box">
+      <section style="flex: 999 1 520px; min-width: 0; padding: 32px; background: var(--b-FFFFFF); border: 1px solid var(--l-E6DDC6); border-radius: 20px; box-sizing: border-box">
 
         <div class="if" data-if="is1">
           <div style="display: flex; flex-direction: column; gap: 26px">
@@ -253,26 +271,26 @@ body{margin:0}
               <legend style="padding: 0; font-weight: 600; font-size: 17px; margin-bottom: 12px">What is this payment for?</legend>
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
                 
-                  <button type="button" data-on-click="periods.0.pick" data-a-aria-pressed="periods.0.on" aria-pressed="false" data-a-style="~box-sizing: border-box; {{periods.0.style}}" style="box-sizing: border-box; display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:76px;padding:16px 18px;border-radius:14px;cursor:pointer;font:inherit;color:#372A23;border:1.5px solid #D4C4B0;background:#FFFFFF">
+                  <button type="button" data-on-click="periods.0.pick" data-a-aria-pressed="periods.0.on" aria-pressed="false" data-a-style="~box-sizing: border-box; {{periods.0.style}}" style="box-sizing: border-box; display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:76px;padding:16px 18px;border-radius:14px;cursor:pointer;font:inherit;color:var(--t-0C1707);border:1.5px solid var(--l-D8CCAE);background:var(--b-FFFFFF)">
                     <span style="font-weight: 600; font-size: 16px"><span data-t="periods.0.label">Monthly dues</span></span>
-                    <span style="font-size: 14px; color: #6B5D52"><span data-t="periods.0.sub">Nothing due right now</span></span>
+                    <span style="font-size: 14px; color: var(--t-5B6350)"><span data-t="periods.0.sub">Nothing due right now</span></span>
                   </button>
                 
-                  <button type="button" data-on-click="periods.1.pick" data-a-aria-pressed="periods.1.on" aria-pressed="true" data-a-style="~box-sizing: border-box; {{periods.1.style}}" style="box-sizing: border-box; display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:76px;padding:16px 18px;border-radius:14px;cursor:pointer;font:inherit;color:#372A23;border:2px solid #55684A;background:#EEF2E8">
+                  <button type="button" data-on-click="periods.1.pick" data-a-aria-pressed="periods.1.on" aria-pressed="true" data-a-style="~box-sizing: border-box; {{periods.1.style}}" style="box-sizing: border-box; display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:76px;padding:16px 18px;border-radius:14px;cursor:pointer;font:inherit;color:var(--t-0C1707);border:2px solid var(--l-4A612F);background:var(--b-EFF2E3)">
                     <span style="font-weight: 600; font-size: 16px"><span data-t="periods.1.label">Boosted amount</span></span>
-                    <span style="font-size: 14px; color: #6B5D52"><span data-t="periods.1.sub">Extra, on top of your monthly dues</span></span>
+                    <span style="font-size: 14px; color: var(--t-5B6350)"><span data-t="periods.1.sub">Extra, on top of your monthly dues</span></span>
                   </button>
                 
               </div>
             </fieldset>
             <div>
               <label for="amt" style="display: block; font-weight: 600; font-size: 17px; margin-bottom: 4px">How much did you send?</label>
-              <p id="amt-help" style="margin: 0 0 12px; font-size: 14px; color: #6B5D52">Enter exactly the amount on your receipt, in taka.</p>
+              <p id="amt-help" style="margin: 0 0 12px; font-size: 14px; color: var(--t-5B6350)">Enter exactly the amount on your receipt, in taka.</p>
               <div style="position: relative; max-width: 360px">
-                <span aria-hidden="true" style="position: absolute; left: 16px; top: 14px; font-size: 18px; color: #6B5D52">৳</span>
+                <span aria-hidden="true" style="position: absolute; left: 16px; top: 14px; font-size: 18px; color: var(--t-5B6350)">৳</span>
                 <input id="amt" class="f num" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="amt-help amt-err" data-a-value="amount" value="" data-on-input="onAmount" style="padding-left: 36px; font-size: 22px; font-weight: 600">
               </div>
-              <p id="amt-err" role="alert" style="margin: 8px 0 0; font-size: 14px; color: #B91C1C; min-height: 20px"><span data-t="amountError"></span></p>
+              <p id="amt-err" role="alert" style="margin: 8px 0 0; font-size: 14px; color: var(--t-B91C1C); min-height: 20px"><span data-t="amountError"></span></p>
             </div>
           </div>
         </div>
@@ -283,23 +301,23 @@ body{margin:0}
               <legend style="padding: 0; font-weight: 600; font-size: 17px; margin-bottom: 12px">How did you pay?</legend>
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
                 
-                  <button type="button" data-on-click="channels.0.pick" data-a-aria-pressed="channels.0.on" aria-pressed="false" data-a-style="~box-sizing: border-box; {{channels.0.style}}" style="box-sizing: border-box; display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:96px;padding:16px;border-radius:14px;cursor:pointer;font:inherit;color:#372A23;text-align:left;border:1.5px solid #D4C4B0;background:#FFFFFF">
-                    <span data-a-style="~box-sizing: border-box; {{channels.0.badge}}" style="box-sizing: border-box; width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;background:#EFEBE3;color:#4E4038"><span data-t="channels.0.short">bK</span></span>
+                  <button type="button" data-on-click="channels.0.pick" data-a-aria-pressed="channels.0.on" aria-pressed="false" data-a-style="~box-sizing: border-box; {{channels.0.style}}" style="box-sizing: border-box; display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:96px;padding:16px;border-radius:14px;cursor:pointer;font:inherit;color:var(--t-0C1707);text-align:left;border:1.5px solid var(--l-D8CCAE);background:var(--b-FFFFFF)">
+                    <span data-a-style="~box-sizing: border-box; {{channels.0.badge}}" style="box-sizing: border-box; width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--b-EEE6D1);color:var(--t-3A4232)"><span data-t="channels.0.short">bK</span></span>
                     <span style="font-weight: 600; font-size: 15px"><span data-t="channels.0.label">bKash</span></span>
                   </button>
                 
-                  <button type="button" data-on-click="channels.1.pick" data-a-aria-pressed="channels.1.on" aria-pressed="false" data-a-style="~box-sizing: border-box; {{channels.1.style}}" style="box-sizing: border-box; display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:96px;padding:16px;border-radius:14px;cursor:pointer;font:inherit;color:#372A23;text-align:left;border:1.5px solid #D4C4B0;background:#FFFFFF">
-                    <span data-a-style="~box-sizing: border-box; {{channels.1.badge}}" style="box-sizing: border-box; width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;background:#EFEBE3;color:#4E4038"><span data-t="channels.1.short">Ng</span></span>
+                  <button type="button" data-on-click="channels.1.pick" data-a-aria-pressed="channels.1.on" aria-pressed="false" data-a-style="~box-sizing: border-box; {{channels.1.style}}" style="box-sizing: border-box; display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:96px;padding:16px;border-radius:14px;cursor:pointer;font:inherit;color:var(--t-0C1707);text-align:left;border:1.5px solid var(--l-D8CCAE);background:var(--b-FFFFFF)">
+                    <span data-a-style="~box-sizing: border-box; {{channels.1.badge}}" style="box-sizing: border-box; width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--b-EEE6D1);color:var(--t-3A4232)"><span data-t="channels.1.short">Ng</span></span>
                     <span style="font-weight: 600; font-size: 15px"><span data-t="channels.1.label">Nagad</span></span>
                   </button>
                 
-                  <button type="button" data-on-click="channels.2.pick" data-a-aria-pressed="channels.2.on" aria-pressed="false" data-a-style="~box-sizing: border-box; {{channels.2.style}}" style="box-sizing: border-box; display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:96px;padding:16px;border-radius:14px;cursor:pointer;font:inherit;color:#372A23;text-align:left;border:1.5px solid #D4C4B0;background:#FFFFFF">
-                    <span data-a-style="~box-sizing: border-box; {{channels.2.badge}}" style="box-sizing: border-box; width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;background:#EFEBE3;color:#4E4038"><span data-t="channels.2.short">Bk</span></span>
+                  <button type="button" data-on-click="channels.2.pick" data-a-aria-pressed="channels.2.on" aria-pressed="false" data-a-style="~box-sizing: border-box; {{channels.2.style}}" style="box-sizing: border-box; display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:96px;padding:16px;border-radius:14px;cursor:pointer;font:inherit;color:var(--t-0C1707);text-align:left;border:1.5px solid var(--l-D8CCAE);background:var(--b-FFFFFF)">
+                    <span data-a-style="~box-sizing: border-box; {{channels.2.badge}}" style="box-sizing: border-box; width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--b-EEE6D1);color:var(--t-3A4232)"><span data-t="channels.2.short">Bk</span></span>
                     <span style="font-weight: 600; font-size: 15px"><span data-t="channels.2.label">Bank transfer</span></span>
                   </button>
                 
-                  <button type="button" data-on-click="channels.3.pick" data-a-aria-pressed="channels.3.on" aria-pressed="false" data-a-style="~box-sizing: border-box; {{channels.3.style}}" style="box-sizing: border-box; display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:96px;padding:16px;border-radius:14px;cursor:pointer;font:inherit;color:#372A23;text-align:left;border:1.5px solid #D4C4B0;background:#FFFFFF">
-                    <span data-a-style="~box-sizing: border-box; {{channels.3.badge}}" style="box-sizing: border-box; width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;background:#EFEBE3;color:#4E4038"><span data-t="channels.3.short">Cs</span></span>
+                  <button type="button" data-on-click="channels.3.pick" data-a-aria-pressed="channels.3.on" aria-pressed="false" data-a-style="~box-sizing: border-box; {{channels.3.style}}" style="box-sizing: border-box; display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:96px;padding:16px;border-radius:14px;cursor:pointer;font:inherit;color:var(--t-0C1707);text-align:left;border:1.5px solid var(--l-D8CCAE);background:var(--b-FFFFFF)">
+                    <span data-a-style="~box-sizing: border-box; {{channels.3.badge}}" style="box-sizing: border-box; width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--b-EEE6D1);color:var(--t-3A4232)"><span data-t="channels.3.short">Cs</span></span>
                     <span style="font-weight: 600; font-size: 15px"><span data-t="channels.3.label">Cash deposit</span></span>
                   </button>
                 
@@ -308,12 +326,12 @@ body{margin:0}
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
               <div>
                 <label for="tx" style="display: block; font-weight: 600; font-size: 15px; margin-bottom: 4px"><span data-t="txLabel">Transaction ID</span></label>
-                <p id="tx-help" style="margin: 0 0 10px; font-size: 14px; color: #6B5D52"><span data-t="txHelp">Pick how you paid first.</span></p>
+                <p id="tx-help" style="margin: 0 0 10px; font-size: 14px; color: var(--t-5B6350)"><span data-t="txHelp">Pick how you paid first.</span></p>
                 <input id="tx" class="f" autocomplete="off" aria-describedby="tx-help" data-a-value="txid" value="" data-on-input="onTx" style="font-size: 16px; letter-spacing: 0.04em">
               </div>
               <div>
                 <label for="dt" style="display: block; font-weight: 600; font-size: 15px; margin-bottom: 4px">Date you paid</label>
-                <p style="margin: 0 0 10px; font-size: 14px; color: #6B5D52">As shown on the receipt.</p>
+                <p style="margin: 0 0 10px; font-size: 14px; color: var(--t-5B6350)">As shown on the receipt.</p>
                 <input id="dt" type="date" class="f" data-a-value="date" value="" data-on-change="onDate" style="font-size: 16px">
               </div>
             </div>
@@ -324,19 +342,19 @@ body{margin:0}
           <div style="display: flex; flex-direction: column; gap: 16px">
             <div>
               <p style="margin: 0 0 4px; font-weight: 600; font-size: 17px">Add your receipt</p>
-              <p style="margin: 0; font-size: 14px; color: #6B5D52">A screenshot of the bKash or Nagad message, or a photo of the bank or deposit slip. JPG, PNG or PDF, up to 5 MB.</p>
+              <p style="margin: 0; font-size: 14px; color: var(--t-5B6350)">A screenshot of the bKash or Nagad message, or a photo of the bank or deposit slip. JPG, PNG or PDF, up to 5 MB.</p>
             </div>
-            <label class="drop" style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 40px 24px; border: 2px dashed #CFCBBE; border-radius: 16px; background: #FAF8F2; cursor: pointer; text-align: center">
+            <label class="drop" style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 40px 24px; border: 2px dashed var(--l-CDCDB4); border-radius: 16px; background: var(--b-FCF9F4); cursor: pointer; text-align: center">
               <input type="file" class="sr" accept="image/jpeg,image/png,image/webp,application/pdf" data-on-change="onFile">
-              <span style="width: 52px; height: 52px; border-radius: 14px; background: #E4EADC; display: grid; place-items: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#55684A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path></svg></span>
+              <span style="width: 52px; height: 52px; border-radius: 14px; background: var(--b-E6EBD6); display: grid; place-items: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4A612F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path></svg></span>
               <span style="font-weight: 600; font-size: 16px">Choose a file or take a photo</span>
-              <span style="font-size: 14px; color: #6B5D52">Make sure the amount and transaction ID can be read.</span>
+              <span style="font-size: 14px; color: var(--t-5B6350)">Make sure the amount and transaction ID can be read.</span>
             </label>
             <div class="if" data-if="hasFile" hidden="">
-              <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; background: #EEF2E8; border: 1px solid #BBC9AE">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55684A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
+              <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; background: var(--b-EFF2E3); border: 1px solid var(--l-D8E3B8)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A612F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
                 <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500"><span data-t="fileName"></span></span>
-                <button type="button" data-on-click="clearFile" style="min-height: 40px; padding: 0 12px; border: 0; background: transparent; color: #55684A; font: inherit; font-weight: 600; cursor: pointer">Remove</button>
+                <button type="button" data-on-click="clearFile" style="min-height: 40px; padding: 0 12px; border: 0; background: transparent; color: var(--t-4A612F); font: inherit; font-weight: 600; cursor: pointer">Remove</button>
               </div>
             </div>
           </div>
@@ -345,41 +363,41 @@ body{margin:0}
         <div class="if" data-if="is4" hidden="">
           <div style="display: flex; flex-direction: column; gap: 20px">
             <p style="margin: 0; font-weight: 600; font-size: 17px">Check everything before you send</p>
-            <dl style="margin: 0; display: flex; flex-direction: column; border: 1px solid #E6DDD0; border-radius: 14px; overflow: hidden">
+            <dl style="margin: 0; display: flex; flex-direction: column; border: 1px solid var(--l-E6DDC6); border-radius: 14px; overflow: hidden">
               
-                <div style="display: flex; flex-wrap: wrap; border-top: 1px solid #E6DDD0; margin-top: -1px">
-                  <dt style="flex: 0 0 200px; box-sizing: border-box; padding: 14px 18px; background: #FAF8F2; color: #6B5D52; font-size: 15px"><span data-t="review.0.k">For</span></dt>
+                <div style="display: flex; flex-wrap: wrap; border-top: 1px solid var(--l-E6DDC6); margin-top: -1px">
+                  <dt style="flex: 0 0 200px; box-sizing: border-box; padding: 14px 18px; background: var(--b-FCF9F4); color: var(--t-5B6350); font-size: 15px"><span data-t="review.0.k">For</span></dt>
                   <dd class="num" style="flex: 1 1 200px; margin: 0; padding: 14px 18px; font-weight: 600; font-size: 15px; overflow-wrap: anywhere"><span data-t="review.0.v">Boosted amount</span></dd>
                 </div>
               
-                <div style="display: flex; flex-wrap: wrap; border-top: 1px solid #E6DDD0; margin-top: -1px">
-                  <dt style="flex: 0 0 200px; box-sizing: border-box; padding: 14px 18px; background: #FAF8F2; color: #6B5D52; font-size: 15px"><span data-t="review.1.k">Amount</span></dt>
+                <div style="display: flex; flex-wrap: wrap; border-top: 1px solid var(--l-E6DDC6); margin-top: -1px">
+                  <dt style="flex: 0 0 200px; box-sizing: border-box; padding: 14px 18px; background: var(--b-FCF9F4); color: var(--t-5B6350); font-size: 15px"><span data-t="review.1.k">Amount</span></dt>
                   <dd class="num" style="flex: 1 1 200px; margin: 0; padding: 14px 18px; font-weight: 600; font-size: 15px; overflow-wrap: anywhere"><span data-t="review.1.v">৳0.00</span></dd>
                 </div>
               
-                <div style="display: flex; flex-wrap: wrap; border-top: 1px solid #E6DDD0; margin-top: -1px">
-                  <dt style="flex: 0 0 200px; box-sizing: border-box; padding: 14px 18px; background: #FAF8F2; color: #6B5D52; font-size: 15px"><span data-t="review.2.k">Paid by</span></dt>
+                <div style="display: flex; flex-wrap: wrap; border-top: 1px solid var(--l-E6DDC6); margin-top: -1px">
+                  <dt style="flex: 0 0 200px; box-sizing: border-box; padding: 14px 18px; background: var(--b-FCF9F4); color: var(--t-5B6350); font-size: 15px"><span data-t="review.2.k">Paid by</span></dt>
                   <dd class="num" style="flex: 1 1 200px; margin: 0; padding: 14px 18px; font-weight: 600; font-size: 15px; overflow-wrap: anywhere"><span data-t="review.2.v">—</span></dd>
                 </div>
               
-                <div style="display: flex; flex-wrap: wrap; border-top: 1px solid #E6DDD0; margin-top: -1px">
-                  <dt style="flex: 0 0 200px; box-sizing: border-box; padding: 14px 18px; background: #FAF8F2; color: #6B5D52; font-size: 15px"><span data-t="review.3.k">Transaction ID</span></dt>
+                <div style="display: flex; flex-wrap: wrap; border-top: 1px solid var(--l-E6DDC6); margin-top: -1px">
+                  <dt style="flex: 0 0 200px; box-sizing: border-box; padding: 14px 18px; background: var(--b-FCF9F4); color: var(--t-5B6350); font-size: 15px"><span data-t="review.3.k">Transaction ID</span></dt>
                   <dd class="num" style="flex: 1 1 200px; margin: 0; padding: 14px 18px; font-weight: 600; font-size: 15px; overflow-wrap: anywhere"><span data-t="review.3.v">—</span></dd>
                 </div>
               
-                <div style="display: flex; flex-wrap: wrap; border-top: 1px solid #E6DDD0; margin-top: -1px">
-                  <dt style="flex: 0 0 200px; box-sizing: border-box; padding: 14px 18px; background: #FAF8F2; color: #6B5D52; font-size: 15px"><span data-t="review.4.k">Date paid</span></dt>
+                <div style="display: flex; flex-wrap: wrap; border-top: 1px solid var(--l-E6DDC6); margin-top: -1px">
+                  <dt style="flex: 0 0 200px; box-sizing: border-box; padding: 14px 18px; background: var(--b-FCF9F4); color: var(--t-5B6350); font-size: 15px"><span data-t="review.4.k">Date paid</span></dt>
                   <dd class="num" style="flex: 1 1 200px; margin: 0; padding: 14px 18px; font-weight: 600; font-size: 15px; overflow-wrap: anywhere"><span data-t="review.4.v">—</span></dd>
                 </div>
               
-                <div style="display: flex; flex-wrap: wrap; border-top: 1px solid #E6DDD0; margin-top: -1px">
-                  <dt style="flex: 0 0 200px; box-sizing: border-box; padding: 14px 18px; background: #FAF8F2; color: #6B5D52; font-size: 15px"><span data-t="review.5.k">Receipt</span></dt>
+                <div style="display: flex; flex-wrap: wrap; border-top: 1px solid var(--l-E6DDC6); margin-top: -1px">
+                  <dt style="flex: 0 0 200px; box-sizing: border-box; padding: 14px 18px; background: var(--b-FCF9F4); color: var(--t-5B6350); font-size: 15px"><span data-t="review.5.k">Receipt</span></dt>
                   <dd class="num" style="flex: 1 1 200px; margin: 0; padding: 14px 18px; font-weight: 600; font-size: 15px; overflow-wrap: anywhere"><span data-t="review.5.v">—</span></dd>
                 </div>
               
             </dl>
             <label style="display: flex; gap: 12px; align-items: flex-start; cursor: pointer; font-size: 15px; line-height: 1.5">
-              <input type="checkbox" data-a-checked="agreed" data-on-change="onAgree" style="width: 22px; height: 22px; margin: 1px 0 0; accent-color: #55684A; flex: none">
+              <input type="checkbox" data-a-checked="agreed" data-on-change="onAgree" style="width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--t-4A612F); flex: none">
               <span>I confirm I have already sent this money to the Fundsment account, and the receipt is mine.</span>
             </label>
           </div>
@@ -387,40 +405,40 @@ body{margin:0}
 
         <div class="if" data-if="is5" hidden="">
           <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 18px">
-            <span style="width: 60px; height: 60px; border-radius: 18px; background: #E4EADC; display: grid; place-items: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#55684A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></span>
+            <span style="width: 60px; height: 60px; border-radius: 18px; background: var(--b-E6EBD6); display: grid; place-items: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4A612F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></span>
             <div>
               <h2 style="margin: 0; font-family: 'Fraunces', Georgia, sans-serif; font-size: 26px; font-weight: 700">Payment recorded</h2>
-              <p class="num" style="margin: 8px 0 0; color: #6B5D52; font-size: 16px; line-height: 1.5">Reference <strong style="color: #372A23">FS-[reference]</strong>. We've sent you a notification with the details.</p>
+              <p class="num" style="margin: 8px 0 0; color: var(--t-5B6350); font-size: 16px; line-height: 1.5">Reference <strong style="color: var(--t-0C1707)">FS-[reference]</strong>. We've sent you a notification with the details.</p>
             </div>
             <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; width: 100%">
-              <li style="display: flex; gap: 12px; align-items: center"><span style="width: 28px; height: 28px; border-radius: 14px; background: #55684A; color: #FFFFFF; display: grid; place-items: center; font-size: 14px; font-weight: 700">✓</span><span><strong>Sent for review</strong> · just now</span></li>
-              <li style="display: flex; gap: 12px; align-items: center"><span style="width: 28px; height: 28px; border-radius: 14px; border: 2px solid #D97706; box-sizing: border-box"></span><span><strong>An admin checks your receipt</strong> · you'll be notified</span></li>
-              <li style="display: flex; gap: 12px; align-items: center; color: #6B5D52"><span style="width: 28px; height: 28px; border-radius: 14px; border: 2px solid #D4C4B0; box-sizing: border-box"></span><span>Added to your savings</span></li>
+              <li style="display: flex; gap: 12px; align-items: center"><span style="width: 28px; height: 28px; border-radius: 14px; background: var(--b-4A612F); color: var(--t-FFFFFF); display: grid; place-items: center; font-size: 14px; font-weight: 700">✓</span><span><strong>Sent for review</strong> · just now</span></li>
+              <li style="display: flex; gap: 12px; align-items: center"><span style="width: 28px; height: 28px; border-radius: 14px; border: 2px solid var(--l-D97706); box-sizing: border-box"></span><span><strong>An admin checks your receipt</strong> · you'll be notified</span></li>
+              <li style="display: flex; gap: 12px; align-items: center; color: var(--t-5B6350)"><span style="width: 28px; height: 28px; border-radius: 14px; border: 2px solid var(--l-D8CCAE); box-sizing: border-box"></span><span>Added to your savings</span></li>
             </ol>
             <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px">
-              <a href="Main.html" style="display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 12px; background: #55684A; color: #FFFFFF; text-decoration: none; font-weight: 600">Back to overview</a>
-              <button type="button" data-on-click="restart" style="height: 48px; padding: 0 22px; border-radius: 12px; border: 1px solid #D4C4B0; background: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Record another</button>
+              <a href="Main.html" style="display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 12px; background: var(--b-4A612F); color: var(--t-FFFFFF); text-decoration: none; font-weight: 600">Back to overview</a>
+              <button type="button" data-on-click="restart" style="height: 48px; padding: 0 22px; border-radius: 12px; border: 1px solid var(--l-D8CCAE); background: var(--b-FFFFFF); font: inherit; font-weight: 600; cursor: pointer">Record another</button>
             </div>
           </div>
         </div>
 
         <div class="if" data-if="showNav">
-          <div style="display: flex; justify-content: space-between; gap: 12px; margin-top: 32px; padding-top: 24px; border-top: 1px solid #E6DDD0">
-            <button type="button" data-on-click="back" data-a-disabled="noBack" disabled="" style="height: 50px; padding: 0 20px; border-radius: 12px; border: 1px solid #D4C4B0; background: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Back</button>
-            <button type="button" class="btn" data-on-click="next" data-a-disabled="blocked" disabled="" style="height: 50px; padding: 0 28px; border-radius: 12px; border: 0; background: #55684A; color: #FFFFFF; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer"><span data-t="nextLabel">Continue</span></button>
+          <div style="display: flex; justify-content: space-between; gap: 12px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--l-E6DDC6)">
+            <button type="button" data-on-click="back" data-a-disabled="noBack" disabled="" style="height: 50px; padding: 0 20px; border-radius: 12px; border: 1px solid var(--l-D8CCAE); background: var(--b-FFFFFF); font: inherit; font-weight: 600; cursor: pointer">Back</button>
+            <button type="button" class="btn" data-on-click="next" data-a-disabled="blocked" disabled="" style="height: 50px; padding: 0 28px; border-radius: 12px; border: 0; background: var(--b-4A612F); color: var(--t-FFFFFF); font: inherit; font-weight: 600; font-size: 16px; cursor: pointer"><span data-t="nextLabel">Continue</span></button>
           </div>
         </div>
       </section>
 
-      <aside aria-label="Summary" style="flex: 1 1 280px; min-width: 0; padding: 24px; background: #372A23; color: #FFFFFF; border-radius: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
-        <h2 style="margin: 0; font-size: 15px; font-weight: 500; color: #BBC9AE">You're recording</h2>
+      <aside aria-label="Summary" style="flex: 1 1 280px; min-width: 0; padding: 24px; background: var(--b-0C1707); color: var(--t-FFFFFF); border-radius: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 500; color: var(--t-D8E3B8)">You're recording</h2>
         <p class="num" style="margin: 0; font-family: 'Fraunces', Georgia, sans-serif; font-size: 40px; font-weight: 700; letter-spacing: -0.02em; line-height: 1">৳<span data-t="amountShow">0.00</span></p>
-        <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid #4A3A30; font-size: 14px">
-          <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #BBC9AE">For</span><span style="font-weight: 600"><span data-t="periodShow">Boosted amount</span></span></div>
-          <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #BBC9AE">Paid by</span><span style="font-weight: 600"><span data-t="channelShow">—</span></span></div>
-          <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #BBC9AE">Receipt</span><span style="font-weight: 600"><span data-t="fileShow">—</span></span></div>
+        <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid var(--l-1F2C17); font-size: 14px">
+          <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: var(--t-D8E3B8)">For</span><span style="font-weight: 600"><span data-t="periodShow">Boosted amount</span></span></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: var(--t-D8E3B8)">Paid by</span><span style="font-weight: 600"><span data-t="channelShow">—</span></span></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: var(--t-D8E3B8)">Receipt</span><span style="font-weight: 600"><span data-t="fileShow">—</span></span></div>
         </div>
-        <p style="margin: 0; padding: 14px; border-radius: 12px; background: #4A3A30; font-size: 13px; line-height: 1.5; color: #D4C4B0">Your savings won't change until an admin verifies the receipt. Nothing is charged through this app.</p>
+        <p style="margin: 0; padding: 14px; border-radius: 12px; background: var(--b-1F2C17); font-size: 13px; line-height: 1.5; color: var(--t-D8CCAE)">Your savings won't change until an admin verifies the receipt. Nothing is charged through this app.</p>
       </aside>
     </div>
   </div>
@@ -530,7 +548,7 @@ class Screen extends PageLogic {
     ].map((p) => {
       const on = s.period === p.id;
       return { ...p, on: on ? 'true' : 'false', pick: () => set({ period: p.id }),
-        style: 'display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:76px;padding:16px 18px;border-radius:14px;cursor:pointer;font:inherit;color:#372A23;' + (on ? 'border:2px solid #55684A;background:#EEF2E8' : 'border:1.5px solid #D4C4B0;background:#FFFFFF') };
+        style: 'display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:76px;padding:16px 18px;border-radius:14px;cursor:pointer;font:inherit;color:var(--t-0C1707);' + (on ? 'border:2px solid var(--l-4A612F);background:var(--b-EFF2E3)' : 'border:1.5px solid var(--l-D8CCAE);background:var(--b-FFFFFF)') };
     });
     const chans = [
       { id: 'bkash', label: 'bKash', short: 'bK', tx: 'bKash transaction ID', help: '10 characters, in the bKash SMS, e.g. 9JK7A2B4CD' },
@@ -542,8 +560,8 @@ class Screen extends PageLogic {
     const channels = chans.map((c) => {
       const on = s.channel === c.id;
       return { ...c, on: on ? 'true' : 'false', pick: () => set({ channel: c.id }),
-        badge: 'width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;' + (on ? 'background:#55684A;color:#FFFFFF' : 'background:#EFEBE3;color:#4E4038'),
-        style: 'display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:96px;padding:16px;border-radius:14px;cursor:pointer;font:inherit;color:#372A23;text-align:left;' + (on ? 'border:2px solid #55684A;background:#EEF2E8' : 'border:1.5px solid #D4C4B0;background:#FFFFFF') };
+        badge: 'width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;' + (on ? 'background:var(--b-4A612F);color:var(--t-FFFFFF)' : 'background:var(--b-EEE6D1);color:var(--t-3A4232)'),
+        style: 'display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:96px;padding:16px;border-radius:14px;cursor:pointer;font:inherit;color:var(--t-0C1707);text-align:left;' + (on ? 'border:2px solid var(--l-4A612F);background:var(--b-EFF2E3)' : 'border:1.5px solid var(--l-D8CCAE);background:var(--b-FFFFFF)') };
     });
     const pLabel = s.period === 'dec' ? 'Monthly dues' : 'Boosted amount';
     const ok = { 1: amountOk, 2: !!ch && s.txid.trim().length >= 4 && !!s.date, 3: !!s.fileName, 4: s.agreed };
@@ -551,8 +569,8 @@ class Screen extends PageLogic {
     const steps = names.map((label, i) => {
       const k = i + 1, done = s.step > k, cur = s.step === k;
       return { label, current: cur ? 'step' : 'false', mark: done ? '✓' : String(k),
-        style: 'display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:99px;font-size:14px;font-weight:600;' + (cur ? 'background:#372A23;color:#FFFFFF' : done ? 'background:#E4EADC;color:#55684A' : 'background:#FFFFFF;color:#6B5D52;border:1px solid #E6DDD0'),
-        dot: 'width:26px;height:26px;border-radius:13px;display:grid;place-items:center;font-size:13px;' + (cur ? 'background:#FFFFFF;color:#372A23' : done ? 'background:#55684A;color:#FFFFFF' : 'background:#EFEBE3;color:#6B5D52') };
+        style: 'display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:99px;font-size:14px;font-weight:600;' + (cur ? 'background:var(--b-0C1707);color:var(--t-FFFFFF)' : done ? 'background:var(--b-E6EBD6);color:var(--t-4A612F)' : 'background:var(--b-FFFFFF);color:var(--t-5B6350);border:1px solid var(--l-E6DDC6)'),
+        dot: 'width:26px;height:26px;border-radius:13px;display:grid;place-items:center;font-size:13px;' + (cur ? 'background:var(--b-FFFFFF);color:var(--t-0C1707)' : done ? 'background:var(--b-4A612F);color:var(--t-FFFFFF)' : 'background:var(--b-EEE6D1);color:var(--t-5B6350)') };
     });
     return {
       steps, periods, channels,
@@ -582,5 +600,6 @@ class Screen extends PageLogic {
 FundsmentPage(Screen);
 </script>
 <script>(function(){var s=document.querySelector(".side"),a=s&&s.querySelector("[aria-current=page]");if(a&&a.offsetTop+a.offsetHeight>s.clientHeight)s.scrollTop=a.offsetTop-s.clientHeight/2;})();</script>
+<script>(function(){var h=document.documentElement;function sync(){var d=h.dataset.theme==="dark";document.querySelectorAll("[data-theme-toggle]").forEach(function(b){b.setAttribute("aria-pressed",d);b.setAttribute("aria-label",d?"Day mode":"Night mode")})}document.addEventListener("click",function(e){if(!e.target.closest("[data-theme-toggle]"))return;h.dataset.theme=h.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("fundsment-theme",h.dataset.theme)}catch(x){}sync()});sync()})();</script>
 </body>
 </html>

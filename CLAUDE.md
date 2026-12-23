@@ -67,12 +67,19 @@ If the artifact is edited, download again rather than editing both by hand.
 
 ## Design system
 
-- **Colours (earthy palette):** Cocoa `#372A23` (text, dark panels), Dusty Olive `#6A7E59`
-  (fills, bars), Sage `#BBC9AE` (light text on dark, tints), Beige `#D4C4B0` (borders, cash bar),
-  Off-White `#F7F7F0` (page). Text and primary buttons use the deeper olive `#55684A`, because
-  `#6A7E59` on white is 4.4:1, just under the 4.5:1 needed for small text. Muted text `#6B5D52`.
-  Cocoa panels (`.dark`) are kept for the member pages; Home and Sign in use deep olive (`.dark.olive`, `#3F4E36`).
-  Status "approved" (`.chip.ok`) is its own green `#1B6E3E`, so it never looks like an olive button; for a plain olive label use `.chip.tag`.
+- **Colours:** Onyx `#0C1707` (text, dark panels), Olive Leaf `#4A612F` (buttons, links, olive text),
+  Matcha `#879D55` (bars, accents), Cream `#EEE6D1` (tints, bands), Parchment `#FAF5EF` (page).
+  Light text on dark panels `#D8E3B8`; muted text `#5B6350`. Home and Sign in use Olive Leaf panels
+  (`.dark.olive`); member pages use Onyx (`.dark`). Status "approved" (`.chip.ok`) is its own green
+  `#1B6E3E`; for a plain olive label use `.chip.tag`.
+- **Day / night mode:** colours are never written as raw hex in styles. `node site-src/theme.mjs` turns
+  each one into a variable named after its role and day colour (`--b-` background, `--t-` text, `--l-` line,
+  e.g. `var(--t-0C1707)`) and regenerates the THEME block at the end of `design/fs.css` with day and night
+  values. **After adding or changing a colour, run `node site-src/theme.mjs`, then the build.** Night
+  colours are worked out automatically; fix any that look off in `OVERRIDE` in theme.mjs. Inside `.dark`
+  panels the day colours are kept, because those panels are dark in both modes. The choice is saved in
+  `localStorage` as `fundsment-theme`; with no choice the site follows the device setting. The switch is a
+  `[data-theme-toggle]` button (top bar and public headers); the build adds the scripts that run it.
 - **Type:** Fraunces (serif) for headings and big numbers, Inter for body text.
 - **Status chips:** `.chip.ok` (Approved/Verified), `.wait` (Waiting for review), `.bad` (needs action),
   `.info`, `.mute`. Filter pills are plain buttons, not `.chip` (chips draw a status dot).

@@ -57,6 +57,10 @@ const browser = [process.env.CHROME,
   '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].filter(Boolean).find((p) => existsSync(p));
 if (!browser) throw new Error('No Chrome or Edge found. Set CHROME=<path to the browser> and run again.');
 
+// Day / night mode: the head script applies the saved choice (or the device setting) before the page
+// draws, so there is no flash; the body script makes every [data-theme-toggle] button switch it.
+const THEME_HEAD = `<script>try{var t=localStorage.getItem("fundsment-theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>`;
+const THEME_JS = `\n<script>(function(){var h=document.documentElement;function sync(){var d=h.dataset.theme==="dark";document.querySelectorAll("[data-theme-toggle]").forEach(function(b){b.setAttribute("aria-pressed",d);b.setAttribute("aria-label",d?"Day mode":"Night mode")})}document.addEventListener("click",function(e){if(!e.target.closest("[data-theme-toggle]"))return;h.dataset.theme=h.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("fundsment-theme",h.dataset.theme)}catch(x){}sync()});sync()})();</script>`;
 // Opens the side menu scrolled so the current page is in view.
 const SIDE_JS = `\n<script>(function(){var s=document.querySelector(".side"),a=s&&s.querySelector("[aria-current=page]");if(a&&a.offsetTop+a.offsetHeight>s.clientHeight)s.scrollTop=a.offsetTop-s.clientHeight/2;})();</script>`;
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript' };
@@ -100,6 +104,7 @@ FundsmentPage(Screen);
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title(n)} · Fundsment redesign</title>
 ${FONT}
+${THEME_HEAD}
 <style>
 ${CSS.trim()}
 ${styles}
@@ -107,7 +112,7 @@ ${meta.interactive ? HOOK_CSS : ''}
 </style>
 </head>
 <body>
-<div id="screen">${body}</div>${script}${body.includes("class=\"side\"") ? SIDE_JS : ""}
+<div id="screen">${body}</div>${script}${body.includes("class=\"side\"") ? SIDE_JS : ""}${THEME_JS}
 </body>
 </html>
 `);
@@ -116,7 +121,7 @@ server.close();
 
 // 3. The index page, with its CSS built in too. Remove files the pages no longer need.
 writeFileSync(join(out, 'screens.html'), readFileSync(join(root, 'site-src', 'index.html'), 'utf8')
-  .replace('<link rel="stylesheet" href="fs.css">', `<style>\n${CSS.trim()}\n</style>`));
+  .replace('<link rel="stylesheet" href="fs.css">', `${THEME_HEAD}\n<style>\n${CSS.trim()}\n</style>`));
 // Opening the site starts where a visitor would: the home page.
 writeFileSync(join(out, 'index.html'), '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>Fundsment redesign</title>\n<meta http-equiv="refresh" content="0; url=Home.html"></head>\n<body><p><a href="Home.html">Open the Fundsment redesign</a> · <a href="screens.html">All screens</a></p></body></html>\n');
 for (const old of ['lite.js', 'fs.css']) rmSync(join(out, old), { force: true });
