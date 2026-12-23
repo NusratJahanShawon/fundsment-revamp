@@ -5,13 +5,16 @@ Nothing in it is saved or sent anywhere.
 
 The ready-to-host site is in `docs/`: plain HTML, CSS and JavaScript. Every page already contains its
 full content (it reads fine even with JavaScript off); `lite.js` only makes buttons and forms work.
-Open `docs/index.html` in a browser to look around.
+Open **`index.html`** (or `docs/index.html`) in a browser to look around.
+
+> Don't open the files in `design/screens/` directly: they are the design source and only show
+> styles inside the Claude design canvas. The styled pages are in `docs/`.
 
 ## Put it online with GitHub Pages
 
 1. On GitHub, open this repo → **Settings** → **Pages**.
 2. Under **Build and deployment**, set **Source** to *Deploy from a branch*.
-3. Pick branch **main** and folder **/docs**, then **Save**.
+3. Pick branch **main** and folder **/docs** (or **/ (root)**, which forwards to `docs/`), then **Save**.
 4. After a minute or two the page shows the address, usually
    `https://<your-github-name>.github.io/fundsment-revamp/`. Share that link.
 
