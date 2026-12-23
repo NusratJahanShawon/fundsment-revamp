@@ -5,7 +5,8 @@ Nothing in it is saved or sent anywhere.
 
 The website is in `docs/`. Each page is one self-contained HTML file: its CSS is built in, and pages with
 forms or tabs carry a small plain-JavaScript script. A page looks right even if you open or send it on its own.
-Open **`index.html`** (or `docs/index.html`) in a browser to look around.
+Open **`index.html`**: it starts on the home page, like a real visit (Sign in → dashboard). `docs/screens.html` lists every screen.
+Or open (or `docs/index.html`) in a browser to look around.
 
 > Don't open the files in `design/screens/` directly: they are the design source and only show
 > styles inside the Claude design canvas. The styled pages are in `docs/`.

@@ -113,8 +113,10 @@ ${meta.interactive ? HOOK_CSS : ''}
 server.close();
 
 // 3. The index page, with its CSS built in too. Remove files the pages no longer need.
-writeFileSync(join(out, 'index.html'), readFileSync(join(root, 'site-src', 'index.html'), 'utf8')
+writeFileSync(join(out, 'screens.html'), readFileSync(join(root, 'site-src', 'index.html'), 'utf8')
   .replace('<link rel="stylesheet" href="fs.css">', `<style>\n${CSS.trim()}\n</style>`));
+// Opening the site starts where a visitor would: the home page.
+writeFileSync(join(out, 'index.html'), '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>Fundsment redesign</title>\n<meta http-equiv="refresh" content="0; url=Home.html"></head>\n<body><p><a href="Home.html">Open the Fundsment redesign</a> · <a href="screens.html">All screens</a></p></body></html>\n');
 for (const old of ['lite.js', 'fs.css']) rmSync(join(out, old), { force: true });
 writeFileSync(join(out, '.nojekyll'), '');
 try { rmSync(tmp, { recursive: true, force: true }); } catch (e) { /* the browser may still hold its profile */ }

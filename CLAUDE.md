@@ -32,7 +32,8 @@ If the artifact is edited, download again rather than editing both by hand.
   `data-if`, `data-t`, `data-a-*`, `data-on-*` and `data-each` hooks.
 - In the browser, `site-src/bind.js` (inlined into the page) runs the page's own `renderVals()` logic, renamed
   `class Screen extends PageLogic`, and pushes the values into those hooks. No templates ship to the browser.
-- `site-src/index.html` is the landing page listing all screens; add new screens to it.
+- The site opens on `Home.html` (`docs/index.html` forwards there). `site-src/index.html` becomes `docs/screens.html`, the list of all screens; add new screens to it.
+- `SignIn` is a **demo** sign-in: it must never check, store or send what is typed, and keeps its "Demo, don't enter your real password" notice, because the site is public and mimics the real login.
 - If a screen starts using another canvas feature, extend both `lite.js` (export) and `bind.js`.
 
 ### About the `.dc.html` files
