@@ -60,6 +60,8 @@ If the artifact is edited, download again rather than editing both by hand.
   (fills, bars), Sage `#BBC9AE` (light text on dark, tints), Beige `#D4C4B0` (borders, cash bar),
   Off-White `#F7F7F0` (page). Text and primary buttons use the deeper olive `#55684A`, because
   `#6A7E59` on white is 4.4:1, just under the 4.5:1 needed for small text. Muted text `#6B5D52`.
+  Cocoa panels (`.dark`) are kept for the member pages; Home and Sign in use deep olive (`.dark.olive`, `#3F4E36`).
+  Status "approved" (`.chip.ok`) is its own green `#1B6E3E`, so it never looks like an olive button; for a plain olive label use `.chip.tag`.
 - **Type:** Fraunces (serif) for headings and big numbers, Inter for body text.
 - **Status chips:** `.chip.ok` (Approved/Verified), `.wait` (Waiting for review), `.bad` (needs action),
   `.info`, `.mute`. Filter pills are plain buttons, not `.chip` (chips draw a status dot).
