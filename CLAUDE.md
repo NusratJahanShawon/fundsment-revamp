@@ -44,10 +44,10 @@ If the artifact is edited, download again rather than editing both by hand.
 
 | Canvas page | Screens (file) |
 |---|---|
-| Your money | Overview (`Main`), Record a payment (`Submit`), Dues, Payment history (`History`), Profit, Withdraw, Qard-e-Hasana (`Qard`), Request investment (`Invest`), Notifications, Member card (`Card`), phone overview (`Phone`, 390px) |
+| Your money | Overview (`Main`), Pay dues (`Pay`), Record a payment (`Submit`), Dues, Payment history (`History`), Profit, Withdraw, Qard-e-Hasana (`Qard`), Request investment (`Invest`), Notifications, Member card (`Card`), phone overview (`Phone`, 390px) |
 | Community fund | Fund & ledger (`Fund`), NAV history & ledger (`NavHistory`), Association profit (`AssocProfit`), Investment board (`Board`) |
-| Shop | Shop, Shop referrals (`Referrals`), Become a merchant (`Merchant`) |
-| Public site | Home, Guide |
+| Shop | Shop, Shop referrals (`Referrals`), Become a merchant (`Merchant`), Track order (`Track`) |
+| Public site | Home, Become a member (`Apply`), Get investment (`ApplyInvest`), Guide |
 | Shared parts | `Topbar`, `Nav` (side menu, prop `active` picks the highlighted item) |
 
 ## Design system
@@ -75,6 +75,10 @@ If the artifact is edited, download again rather than editing both by hand.
 - `[date]`, `[amount]`, `FS-[reference]`, `bKash · [your number]` are placeholders.
 - 12 Guide answers read `[Answer from the current guide]`.
 - Merchant sign-up "Store" step fields are guessed.
+- Membership application "Work" and "Payment" step fields are guessed (the live site names the steps but they were not visible).
+- Pay dues: `[month]`, `[amount]`, `[date]` placeholders; channel list combines bKash/Nagad with the live site's bank, cash and overseas options.
+- Track order result is an example timeline.
+- The design files in `design/screens/` were edited locally after the Dec 23 crawl and are ahead of the Claude artifact.
 - Association-profit event labels are interpretations of shortened names on the live site.
 - Product photos and the guide video are empty picture slots.
 

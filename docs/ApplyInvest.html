@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get investment for your business · Fundsment redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fs.css">
+<style>body{margin:0} .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
+<script src="lite.js" defer></script>
+</head>
+<body data-screen="ApplyInvest">
+<div id="screen">
+
+<div class="app">
+  <header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 32px; background: #FFFFFF; border-bottom: 1px solid #E3E9E4; flex-wrap: wrap">
+    <a href="Home.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: #10231C">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#0B6E4F"></circle><path d="M16 24V13M16 17c-4 0-6-3-6-6 4 0 6 2 6 6zM16 15c0-4 2-6 6-6 0 3-2 6-6 6z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <span class="disp" style="font-weight: 800; font-size: 20px">Fundsment</span>
+    </a>
+    <a href="Guide.html" style="font-weight: 600">How business investment works</a>
+  </header>
+
+  <div style="max-width: 1120px; margin: 0 auto; padding: 36px 32px 64px; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box">
+    <div>
+      <h1 class="h1">Get investment for your business</h1>
+      <p class="lead">Fundsment invests in growing businesses for a share of the profit, not interest. Tell us about your business and the committee will review it.</p>
+    </div>
+
+    
+
+    
+      <div class="row" style="align-items: flex-start">
+        <div style="flex: 2 1 560px; display: flex; flex-direction: column; gap: 20px; min-width: 0">
+          <section class="card" style="display: flex; flex-direction: column; gap: 16px">
+            <h2 class="h2" style="font-size: 19px">1. Your business</h2>
+            <div><label class="lab" for="bn">Business name</label><input id="bn" class="f" value=""></div>
+            <div style="display: flex; flex-wrap: wrap; gap: 14px">
+              <div style="flex: 1 1 200px"><label class="lab" for="amt">Amount needed (৳)</label><input id="amt" class="f num" inputmode="numeric" value=""><p class="help" role="alert" style="margin: 6px 0 0; color: #B91C1C; min-height: 18px"></p></div>
+              <div style="flex: 1 1 160px"><label class="lab" for="ten">For how long</label><select id="ten" class="f"><option>3 months</option><option selected="">6 months</option><option>12 months</option></select></div>
+              <div style="flex: 1 1 200px"><label class="lab" for="cat">Category</label><select id="cat" class="f"><option>Retail</option><option>Food &amp; restaurant</option><option>Agriculture</option><option>Manufacturing</option><option>Services</option><option>Technology</option><option>Trading</option><option>Other</option></select></div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 14px">
+              <div style="flex: 1 1 200px"><label class="lab" for="val">Business value (৳) <span class="k">(optional)</span></label><input id="val" class="f num" inputmode="numeric"></div>
+              <div style="flex: 1 1 200px"><label class="lab" for="web">Website <span class="k">(optional)</span></label><input id="web" class="f" placeholder="https://"></div>
+              <div style="flex: 1 1 200px"><label class="lab" for="fb">Facebook page <span class="k">(optional)</span></label><input id="fb" class="f"></div>
+            </div>
+            <div><label class="lab" for="lic">Licences and registrations <span class="k">(optional)</span></label><input id="lic" class="f" placeholder="Trade licence no., RJSC reg. no."></div>
+            <div><label class="lab" for="plan">What will the money do?</label><p class="help" style="margin: 0 0 6px">Explain how it will be used and how you propose to share profit.</p><textarea id="plan" class="f" rows="4" style="height: auto; padding: 12px 14px; resize: vertical"></textarea></div>
+            <div><label class="lab" for="col">Collateral you can offer <span class="k">(optional)</span></label><input id="col" class="f"></div>
+          </section>
+
+          <section class="card" style="display: flex; flex-direction: column; gap: 16px">
+            <h2 class="h2" style="font-size: 19px">2. Owner and contact</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 14px">
+              <div style="flex: 1 1 240px"><label class="lab" for="on">Owner's name</label><input id="on" class="f" autocomplete="name" value=""></div>
+              <div style="flex: 1 1 240px"><label class="lab" for="onid">Owner's NID</label><p class="help" style="margin: 0 0 6px">Only the reviewing officers can see this.</p><input id="onid" class="f num" inputmode="numeric" value=""></div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 14px">
+              <div style="flex: 1 1 240px"><label class="lab" for="oe">Email</label><input id="oe" class="f" type="email" autocomplete="email" value=""></div>
+              <div style="flex: 1 1 240px"><label class="lab" for="op">Mobile number</label><input id="op" class="f num" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" value=""></div>
+            </div>
+            <div><label class="lab" for="rf">Reference <span class="k">(optional)</span></label><p class="help" style="margin: 0 0 6px">A fund member or someone known to us who can vouch for you.</p><input id="rf" class="f"></div>
+          </section>
+
+          <section class="card" style="display: flex; flex-direction: column; gap: 14px">
+            <div><h2 class="h2" style="font-size: 19px">3. Documents</h2><p class="k" style="margin-top: 4px; font-size: 14px">Financial statements, RJSC or registration papers, trade licence, tax returns, collateral papers. JPEG, PNG or PDF.</p></div>
+            
+            <label style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; border: 1.5px dashed #9CC9B4; border-radius: 14px; background: #F8FBF9; color: #0B6E4F; font-weight: 600; cursor: pointer">
+              <input type="file" class="sr" multiple="" accept="image/jpeg,image/png,application/pdf">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add documents
+            </label>
+          </section>
+
+          <div class="between" style="align-items: center">
+            <p class="k" style="font-size: 14px">Still needed: business name, amount, what the money will do, owner's name, owner's NID, email, mobile number.</p>
+            <button type="button" class="btn" disabled="" style="height: 50px; padding: 0 28px">Send application</button>
+          </div>
+        </div>
+
+        <aside style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 16px">
+          <section class="dark" style="display: flex; flex-direction: column; gap: 12px">
+            <h2 class="h2" style="font-size: 17px; color: #FFFFFF">How it works</h2>
+            <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; color: #D7EFE3; line-height: 1.5; font-size: 15px">
+              <li>The committee reviews your plan and terms.</li>
+              <li>At least 60% of officers must approve.</li>
+              <li>You sign an agreement and provide collateral.</li>
+              <li>The money is sent, and you return it with profit at the end.</li>
+            </ol>
+          </section>
+          <section class="card" style="display: flex; flex-direction: column; gap: 8px">
+            <h2 class="h2" style="font-size: 17px">Perform well, get rated</h2>
+            <p style="margin: 0; color: #3D4F47; line-height: 1.5; font-size: 15px">Partners are scored from 5 to 10 on on-time returns and profit. Higher scores get priority for the next round and a Fundsment certificate.</p>
+          </section>
+        </aside>
+      </div>
+    
+  </div>
+</div>
+</div>
+<template data-dc="ApplyInvest">
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0} .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
+</helmet>
+<div class="app">
+  <header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 32px; background: #FFFFFF; border-bottom: 1px solid #E3E9E4; flex-wrap: wrap">
+    <a href="Home.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: #10231C">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#0B6E4F"></circle><path d="M16 24V13M16 17c-4 0-6-3-6-6 4 0 6 2 6 6zM16 15c0-4 2-6 6-6 0 3-2 6-6 6z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <span class="disp" style="font-weight: 800; font-size: 20px">Fundsment</span>
+    </a>
+    <a href="Guide.html" style="font-weight: 600">How business investment works</a>
+  </header>
+
+  <div style="max-width: 1120px; margin: 0 auto; padding: 36px 32px 64px; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box">
+    <div>
+      <h1 class="h1">Get investment for your business</h1>
+      <p class="lead">Fundsment invests in growing businesses for a share of the profit, not interest. Tell us about your business and the committee will review it.</p>
+    </div>
+
+    <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+      <section class="card" style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 48px 24px; text-align: center">
+        <span class="ic" style="width: 52px; height: 52px; border-radius: 26px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+        <h2 class="h2">Application sent</h2>
+        <p style="margin: 0; color: #5B6B63; max-width: 460px; line-height: 1.5">The investment committee will review {{bizShow}} and contact you at {{emailShow}}. If they approve, you'll sign an agreement and provide collateral before any money is sent.</p>
+        <a class="btn2" href="Home.html">Back to the home page</a>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{editing}}" hint-placeholder-val="{{ true }}">
+      <div class="row" style="align-items: flex-start">
+        <div style="flex: 2 1 560px; display: flex; flex-direction: column; gap: 20px; min-width: 0">
+          <section class="card" style="display: flex; flex-direction: column; gap: 16px">
+            <h2 class="h2" style="font-size: 19px">1. Your business</h2>
+            <div><label class="lab" for="bn">Business name</label><input id="bn" class="f" value="{{biz}}" onChange="{{onBiz}}"></div>
+            <div style="display: flex; flex-wrap: wrap; gap: 14px">
+              <div style="flex: 1 1 200px"><label class="lab" for="amt">Amount needed (৳)</label><input id="amt" class="f num" inputmode="numeric" value="{{amt}}" onChange="{{onAmt}}"><p class="help" role="alert" style="margin: 6px 0 0; color: #B91C1C; min-height: 18px">{{amtError}}</p></div>
+              <div style="flex: 1 1 160px"><label class="lab" for="ten">For how long</label><select id="ten" class="f"><option>3 months</option><option selected>6 months</option><option>12 months</option></select></div>
+              <div style="flex: 1 1 200px"><label class="lab" for="cat">Category</label><select id="cat" class="f"><option>Retail</option><option>Food &amp; restaurant</option><option>Agriculture</option><option>Manufacturing</option><option>Services</option><option>Technology</option><option>Trading</option><option>Other</option></select></div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 14px">
+              <div style="flex: 1 1 200px"><label class="lab" for="val">Business value (৳) <span class="k">(optional)</span></label><input id="val" class="f num" inputmode="numeric"></div>
+              <div style="flex: 1 1 200px"><label class="lab" for="web">Website <span class="k">(optional)</span></label><input id="web" class="f" placeholder="https://"></div>
+              <div style="flex: 1 1 200px"><label class="lab" for="fb">Facebook page <span class="k">(optional)</span></label><input id="fb" class="f"></div>
+            </div>
+            <div><label class="lab" for="lic">Licences and registrations <span class="k">(optional)</span></label><input id="lic" class="f" placeholder="Trade licence no., RJSC reg. no."></div>
+            <div><label class="lab" for="plan">What will the money do?</label><p class="help" style="margin: 0 0 6px">Explain how it will be used and how you propose to share profit.</p><textarea id="plan" class="f" rows="4" style="height: auto; padding: 12px 14px; resize: vertical" onChange="{{onPlan}}">{{plan}}</textarea></div>
+            <div><label class="lab" for="col">Collateral you can offer <span class="k">(optional)</span></label><input id="col" class="f"></div>
+          </section>
+
+          <section class="card" style="display: flex; flex-direction: column; gap: 16px">
+            <h2 class="h2" style="font-size: 19px">2. Owner and contact</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 14px">
+              <div style="flex: 1 1 240px"><label class="lab" for="on">Owner's name</label><input id="on" class="f" autocomplete="name" value="{{owner}}" onChange="{{onOwner}}"></div>
+              <div style="flex: 1 1 240px"><label class="lab" for="onid">Owner's NID</label><p class="help" style="margin: 0 0 6px">Only the reviewing officers can see this.</p><input id="onid" class="f num" inputmode="numeric" value="{{onid}}" onChange="{{onNid}}"></div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 14px">
+              <div style="flex: 1 1 240px"><label class="lab" for="oe">Email</label><input id="oe" class="f" type="email" autocomplete="email" value="{{email}}" onChange="{{onEmail}}"></div>
+              <div style="flex: 1 1 240px"><label class="lab" for="op">Mobile number</label><input id="op" class="f num" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" value="{{phone}}" onChange="{{onPhone}}"></div>
+            </div>
+            <div><label class="lab" for="rf">Reference <span class="k">(optional)</span></label><p class="help" style="margin: 0 0 6px">A fund member or someone known to us who can vouch for you.</p><input id="rf" class="f"></div>
+          </section>
+
+          <section class="card" style="display: flex; flex-direction: column; gap: 14px">
+            <div><h2 class="h2" style="font-size: 19px">3. Documents</h2><p class="k" style="margin-top: 4px; font-size: 14px">Financial statements, RJSC or registration papers, trade licence, tax returns, collateral papers. JPEG, PNG or PDF.</p></div>
+            <sc-for list="{{files}}" as="f" hint-placeholder-count="0">
+              <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid #E3E9E4; border-radius: 12px">
+                <span class="ic" style="width: 36px; height: 36px; font-size: 11px; font-weight: 700">{{f.kind}}</span>
+                <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500">{{f.name}}</span>
+                <button type="button" onClick="{{f.remove}}" aria-label="{{f.removeLabel}}" style="min-height: 40px; padding: 0 12px; border: 0; background: transparent; color: #0B6E4F; font: inherit; font-weight: 600; cursor: pointer">Remove</button>
+              </div>
+            </sc-for>
+            <label style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; border: 1.5px dashed #9CC9B4; border-radius: 14px; background: #F8FBF9; color: #0B6E4F; font-weight: 600; cursor: pointer">
+              <input type="file" class="sr" multiple accept="image/jpeg,image/png,application/pdf" onChange="{{onFiles}}">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add documents
+            </label>
+          </section>
+
+          <div class="between" style="align-items: center">
+            <p class="k" style="font-size: 14px">{{missing}}</p>
+            <button type="button" class="btn" onClick="{{send}}" disabled="{{blocked}}" style="height: 50px; padding: 0 28px">Send application</button>
+          </div>
+        </div>
+
+        <aside style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 16px">
+          <section class="dark" style="display: flex; flex-direction: column; gap: 12px">
+            <h2 class="h2" style="font-size: 17px; color: #FFFFFF">How it works</h2>
+            <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; color: #D7EFE3; line-height: 1.5; font-size: 15px">
+              <li>The committee reviews your plan and terms.</li>
+              <li>At least 60% of officers must approve.</li>
+              <li>You sign an agreement and provide collateral.</li>
+              <li>The money is sent, and you return it with profit at the end.</li>
+            </ol>
+          </section>
+          <section class="card" style="display: flex; flex-direction: column; gap: 8px">
+            <h2 class="h2" style="font-size: 17px">Perform well, get rated</h2>
+            <p style="margin: 0; color: #3D4F47; line-height: 1.5; font-size: 15px">Partners are scored from 5 to 10 on on-time returns and profit. Higher scores get priority for the next round and a Fundsment certificate.</p>
+          </section>
+        </aside>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1640}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { biz: '', amt: '', plan: '', owner: '', onid: '', email: '', phone: '', files: [], done: false }; }
+  renderVals() {
+    const s = this.state, set = (o) => this.setState(o);
+    const n = Number(s.amt);
+    const amtError = s.amt === '' ? '' : (!isFinite(n) || n < 1) ? 'Enter the amount in taka.' : '';
+    const checks = [
+      [s.biz.trim().length > 1, 'business name'], [s.amt !== '' && !amtError, 'amount'], [s.plan.trim().length > 10, 'what the money will do'],
+      [s.owner.trim().length > 2, "owner's name"], [s.onid.length >= 10, "owner's NID"], [/.+@.+\..+/.test(s.email), 'email'], [/^01\d{9}$/.test(s.phone), 'mobile number']
+    ];
+    const left = checks.filter((c) => !c[0]).map((c) => c[1]);
+    const files = s.files.map((name, i) => ({ name, kind: /\.pdf$/i.test(name) ? 'PDF' : 'IMG', removeLabel: 'Remove ' + name,
+      remove: () => set({ files: s.files.filter((_, j) => j !== i) }) }));
+    return {
+      done: s.done, editing: !s.done, files,
+      biz: s.biz, amt: s.amt, plan: s.plan, owner: s.owner, onid: s.onid, email: s.email, phone: s.phone, amtError,
+      bizShow: s.biz || 'your business', emailShow: s.email || 'your email',
+      missing: left.length ? 'Still needed: ' + left.join(', ') + '.' : 'Ready to send.',
+      blocked: left.length > 0,
+      onBiz: (e) => set({ biz: e.target.value }), onAmt: (e) => set({ amt: e.target.value.replace(/[^0-9]/g, '') }),
+      onPlan: (e) => set({ plan: e.target.value }), onOwner: (e) => set({ owner: e.target.value }),
+      onNid: (e) => set({ onid: e.target.value.replace(/[^0-9]/g, '') }), onEmail: (e) => set({ email: e.target.value.trim() }),
+      onPhone: (e) => set({ phone: e.target.value.replace(/[^0-9]/g, '') }),
+      onFiles: (e) => set({ files: s.files.concat(Array.from(e.target.files || []).map((f) => f.name)) }),
+      send: () => { if (!left.length) set({ done: true }); }
+    };
+  }
+}
+</script>
+</template>
+<template data-dc="Topbar">
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 32px; background: #FFFFFF; border-bottom: 1px solid #E3E9E4; flex-wrap: wrap; font-family: Inter, system-ui, sans-serif; color: #10231C">
+  <a href="Main.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: #10231C">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#0B6E4F"></circle><path d="M16 24V13M16 17c-4 0-6-3-6-6 4 0 6 2 6 6zM16 15c0-4 2-6 6-6 0 3-2 6-6 6z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.02em">Fundsment</span>
+  </a>
+  <div style="display: flex; align-items: center; gap: 8px">
+    <a href="Notifications.html" aria-label="Notifications, 2 unread" style="position: relative; width: 44px; height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid #E3E9E4; display: grid; place-items: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3D4F47" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg>
+      <span style="position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 4px; background: #C2410C"></span>
+    </a>
+    <a href="Card.html" style="display: flex; align-items: center; gap: 10px; height: 44px; box-sizing: border-box; padding: 0 12px 0 6px; border-radius: 12px; border: 1px solid #E3E9E4; text-decoration: none; color: #10231C">
+      <span style="width: 32px; height: 32px; border-radius: 10px; background: #DCEFE5; color: #0B6E4F; display: grid; place-items: center; font-weight: 600">N</span>
+      <span style="font-weight: 500">Nusrat</span>
+    </a>
+  </div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":70}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</template>
+<template data-dc="Nav">
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<nav aria-label="Main" style="display: flex; flex-direction: column; gap: 18px; font-family: Inter, system-ui, sans-serif; color: #10231C; font-size: 15px">
+  <sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <p style="margin: 0 0 6px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6B63">{{g.title}}</p>
+      <sc-for list="{{g.items}}" as="it" hint-placeholder-count="4">
+        <a href="{{it.href}}" aria-current="{{it.cur}}" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; {{it.style}}">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.d}}"></path></svg>
+          <span>{{it.label}}</span>
+        </a>
+      </sc-for>
+    </div>
+  </sc-for>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","paydue","pay","dues","history","profit","withdraw","qard","invest","fund","nav","assoc","board","shop","refer","merchant","card","notes","guide"],"default":"home"},"$preview":{"width":260,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active ?? 'home';
+    const I = {
+      home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
+      paydue: 'M3 7h18v12H3zM3 11h18M16 15h2',
+      pay: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8v8M8 12h8',
+      dues: 'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4',
+      history: 'M4 6h16M4 12h16M4 18h10',
+      profit: 'M3 17l6-6 4 4 8-8M15 7h6v6',
+      withdraw: 'M12 3v12M7 10l5 5 5-5M5 21h14',
+      qard: 'M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z',
+      invest: 'M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6',
+      fund: 'M4 20V10M10 20V4M16 20v-8M22 20H2',
+      nav: 'M3 3v18h18M7 15l4-4 3 3 6-6',
+      assoc: 'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',
+      board: 'M4 4h16v16H4zM4 9h16M9 9v11',
+      shop: 'M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0',
+      refer: 'M15 8a3 3 0 1 0 0-.01M6 15a3 3 0 1 0 0-.01M18 18a3 3 0 1 0 0-.01M8.6 13.5l6.8-4M8.6 16.5l6.8 2',
+      merchant: 'M3 9l2-5h14l2 5M4 9v11h16V9M9 20v-6h6v6',
+      card: 'M3 6h18v13H3zM3 10h18M7 15h4',
+      notes: 'M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0',
+      guide: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6M12 17v.01'
+    };
+    const G = [
+      ['Your money', [['home', 'Overview', 'Main'], ['paydue', 'Pay dues', 'Pay'], ['pay', 'Record a payment', 'Submit'], ['dues', 'Dues', 'Dues'], ['history', 'Payment history', 'History'], ['profit', 'Profit', 'Profit'], ['withdraw', 'Withdraw profit', 'Withdraw']]],
+      ['Borrow & grow', [['qard', 'Qard-e-Hasana', 'Qard'], ['invest', 'Request investment', 'Invest']]],
+      ['Community fund', [['fund', 'Fund & ledger', 'Fund'], ['nav', 'NAV history', 'NavHistory'], ['assoc', 'Association profit', 'AssocProfit'], ['board', 'Investment board', 'Board']]],
+      ['Shop', [['shop', 'Shop', 'Shop'], ['refer', 'Shop referrals', 'Referrals'], ['merchant', 'Become a merchant', 'Merchant']]],
+      ['You', [['card', 'Member card', 'Card'], ['notes', 'Notifications', 'Notifications'], ['guide', 'Guide', 'Guide']]]
+    ];
+    const groups = G.map(([title, list]) => ({
+      title,
+      items: list.map(([id, label, file]) => {
+        const on = id === a;
+        return { label, href: file + '.html', d: I[id], cur: on ? 'page' : 'false',
+          style: on ? 'background:#DCEFE5;color:#0B6E4F;font-weight:600' : 'color:#3D4F47;font-weight:500' };
+      })
+    }));
+    return { groups };
+  }
+}
+</script>
+</template>
+</body>
+</html>

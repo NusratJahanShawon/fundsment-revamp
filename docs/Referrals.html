@@ -46,6 +46,11 @@
           <span>Overview</span>
         </a>
       
+        <a href="Pay.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#3D4F47;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v12H3zM3 11h18M16 15h2"></path></svg>
+          <span>Pay dues</span>
+        </a>
+      
         <a href="Submit.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#3D4F47;font-weight:500">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8v8M8 12h8"></path></svg>
           <span>Record a payment</span>
@@ -332,12 +337,13 @@ class Component extends DCLogic {
   </sc-for>
 </nav>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","pay","dues","history","profit","withdraw","qard","invest","fund","nav","assoc","board","shop","refer","merchant","card","notes","guide"],"default":"home"},"$preview":{"width":260,"height":1040}}'>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","paydue","pay","dues","history","profit","withdraw","qard","invest","fund","nav","assoc","board","shop","refer","merchant","card","notes","guide"],"default":"home"},"$preview":{"width":260,"height":1040}}'>
 class Component extends DCLogic {
   renderVals() {
     const a = this.props.active ?? 'home';
     const I = {
       home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
+      paydue: 'M3 7h18v12H3zM3 11h18M16 15h2',
       pay: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8v8M8 12h8',
       dues: 'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4',
       history: 'M4 6h16M4 12h16M4 18h10',
@@ -357,7 +363,7 @@ class Component extends DCLogic {
       guide: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6M12 17v.01'
     };
     const G = [
-      ['Your money', [['home', 'Overview', 'Main'], ['pay', 'Record a payment', 'Submit'], ['dues', 'Dues', 'Dues'], ['history', 'Payment history', 'History'], ['profit', 'Profit', 'Profit'], ['withdraw', 'Withdraw profit', 'Withdraw']]],
+      ['Your money', [['home', 'Overview', 'Main'], ['paydue', 'Pay dues', 'Pay'], ['pay', 'Record a payment', 'Submit'], ['dues', 'Dues', 'Dues'], ['history', 'Payment history', 'History'], ['profit', 'Profit', 'Profit'], ['withdraw', 'Withdraw profit', 'Withdraw']]],
       ['Borrow & grow', [['qard', 'Qard-e-Hasana', 'Qard'], ['invest', 'Request investment', 'Invest']]],
       ['Community fund', [['fund', 'Fund & ledger', 'Fund'], ['nav', 'NAV history', 'NavHistory'], ['assoc', 'Association profit', 'AssocProfit'], ['board', 'Investment board', 'Board']]],
       ['Shop', [['shop', 'Shop', 'Shop'], ['refer', 'Shop referrals', 'Referrals'], ['merchant', 'Become a merchant', 'Merchant']]],

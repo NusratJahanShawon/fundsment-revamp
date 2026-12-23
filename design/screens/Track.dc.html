@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Track your order</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/a250055025faf41bcf34d6000b15c1bb">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}
+.pc{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:#10231C;background:#FFFFFF;border:1px solid #E3E9E4;border-radius:18px;padding:12px;min-width:0}
+.pc:hover{border-color:#0B6E4F;color:#10231C}</style>
+</helmet>
+<div class="app">
+  <header style="display: flex; align-items: center; gap: 16px; padding: 12px 32px; background: #FFFFFF; border-bottom: 1px solid #E3E9E4; flex-wrap: wrap">
+    <a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: #10231C">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#0B6E4F"></circle><path d="M16 24V13M16 17c-4 0-6-3-6-6 4 0 6 2 6 6zM16 15c0-4 2-6 6-6 0 3-2 6-6 6z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <span class="disp" style="font-weight: 800; font-size: 20px">Fundsment</span><span class="chip ok" style="font-size: 12px">Shop</span>
+    </a>
+    <div style="flex: 1 1 280px; position: relative">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6B63" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 14px; top: 13px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+      <input class="f" aria-label="Search the shop" placeholder="Search products or shops" style="height: 44px; padding-left: 42px; border-radius: 99px; background: #F4F6F2; border-color: #E3E9E4">
+    </div>
+    <nav aria-label="Shop" style="display: flex; gap: 6px; align-items: center">
+      <a class="btn2" href="Track.dc.html" style="height: 44px; border: 0">Track order</a>
+      <a class="btn2" href="#" style="height: 44px; border: 0">My orders</a>
+      <a class="btn2" href="#" style="height: 44px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"></path></svg>Cart · 0</a>
+    </nav>
+  </header>
+
+  <div style="max-width: 720px; margin: 0 auto; padding: 48px 32px 64px; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box">
+    <div>
+      <h1 class="h1">Track your order</h1>
+      <p class="lead">Use the order code from your checkout page or SMS, and the mobile number you ordered with.</p>
+    </div>
+
+    <section class="card" style="display: flex; flex-direction: column; gap: 16px">
+      <div><label class="lab" for="code">Order code</label><p class="help" style="margin: 0 0 6px">Looks like FS-AB12CD34</p><input id="code" class="f num" autocomplete="off" placeholder="FS-" value="{{code}}" onChange="{{onCode}}" style="text-transform: uppercase; letter-spacing: 0.04em"></div>
+      <div><label class="lab" for="mob">Mobile number</label><input id="mob" class="f num" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" value="{{mob}}" onChange="{{onMob}}"></div>
+      <button type="button" class="btn" onClick="{{track}}" disabled="{{blocked}}" style="align-self: flex-start; height: 50px; padding: 0 28px">Track order</button>
+    </section>
+
+    <sc-if value="{{shown}}" hint-placeholder-val="{{ false }}">
+      <section class="card" style="display: flex; flex-direction: column; gap: 18px">
+        <div class="between" style="align-items: center"><div><p class="k">Order {{codeShow}}</p><p style="margin: 4px 0 0; font-weight: 600; font-size: 17px">Example result</p></div><span class="chip info">On the way</span></div>
+        <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0">
+          <sc-for list="{{stages}}" as="g" hint-placeholder-count="4">
+            <li style="display: flex; gap: 14px; align-items: flex-start; padding-bottom: 16px">
+              <span aria-hidden="true" style="box-sizing: border-box; {{g.dot}}"></span>
+              <div><p style="margin: 0; font-weight: 600">{{g.label}}</p><p class="k" style="margin-top: 2px">{{g.when}}</p></div>
+            </li>
+          </sc-for>
+        </ol>
+        <p class="k" style="font-size: 14px">This is a design example. The real page shows your order's actual progress.</p>
+      </section>
+    </sc-if>
+
+    <p style="margin: 0; color: #5B6B63">Have an account? <a href="#" style="font-weight: 600">See all your orders</a></p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { code: '', mob: '', shown: false }; }
+  renderVals() {
+    const s = this.state, set = (o) => this.setState(o);
+    const ok = /^FS-[A-Z0-9]{6,}$/.test(s.code) && /^01\d{9}$/.test(s.mob);
+    const st = [['Order placed', '[date]', 'done'], ['Confirmed by the seller', '[date]', 'done'], ['On the way', 'Courier has it', 'now'], ['Delivered', 'Cash on Delivery or bKash', 'next']];
+    const stages = st.map(([label, when, k]) => ({ label, when,
+      dot: 'flex:none;width:18px;height:18px;margin-top:3px;border-radius:9px;' + (k === 'done' ? 'background:#0B6E4F' : k === 'now' ? 'background:#FFFFFF;border:5px solid #0B6E4F' : 'background:#FFFFFF;border:2px solid #CBD6CF') }));
+    return {
+      code: s.code, mob: s.mob, shown: s.shown, codeShow: s.code, stages, blocked: !ok,
+      onCode: (e) => set({ code: e.target.value.toUpperCase().replace(/\s/g, ''), shown: false }),
+      onMob: (e) => set({ mob: e.target.value.replace(/[^0-9]/g, ''), shown: false }),
+      track: () => { if (ok) set({ shown: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
