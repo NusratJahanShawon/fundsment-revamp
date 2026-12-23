@@ -80,6 +80,9 @@ If the artifact is edited, download again rather than editing both by hand.
   panels the day colours are kept, because those panels are dark in both modes. The choice is saved in
   `localStorage` as `fundsment-theme`; with no choice the site follows the device setting. The switch is a
   `[data-theme-toggle]` button (top bar and public headers); the build adds the scripts that run it.
+- **Motion:** Home has an animated money cycle (coins orbit Members save → 6 businesses → Profit → Units grow
+  around the fund value) and a flowing line between the How it works steps. Pure CSS, in Home's own <style>;
+  it stops under `prefers-reduced-motion`. Keep motion to things that explain how the fund works.
 - **Type:** Fraunces (serif) for headings and big numbers, Inter for body text.
 - **Status chips:** `.chip.ok` (Approved/Verified), `.wait` (Waiting for review), `.bad` (needs action),
   `.info`, `.mute`. Filter pills are plain buttons, not `.chip` (chips draw a status dot).

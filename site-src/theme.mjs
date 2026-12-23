@@ -33,6 +33,7 @@ const OVERRIDE = {
   't-0B6E4F': '#6FD3A6', // links and green text
   't-08513A': '#8EDDB9',
   'l-CBD6CF': '#2E4A40', // input borders
+  'b-6FD3A6': '#2F9E74', // mint bars and the flowing line stay visible at night
 };
 
 const hsl = (h) => {
