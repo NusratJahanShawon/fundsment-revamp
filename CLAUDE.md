@@ -29,7 +29,8 @@ If the artifact is edited, download again rather than editing both by hand.
   `{{path}}` holes, `sc-if`, `sc-for`, `dc-import` with props, `<helmet>`, and `setState`. If a screen
   starts using another canvas feature, extend `lite.js` too.
 - `site-src/index.html` is the landing page listing all screens; add new screens to it.
-- Check changes with a local static server (screens `fetch` Topbar/Nav, so `file://` fails).
+- The build pre-renders each page in headless Chrome and embeds each screen's source plus Topbar and Nav
+  as `<template data-dc>` blocks, so pages need no fetch and work from `file://`.
 
 ### About the `.dc.html` files
 - They are **not** standalone web pages. They run inside the design-canvas runtime: `<x-dc>`,

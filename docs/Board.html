@@ -1,15 +1,281 @@
 <!doctype html>
-<html lang="en" data-screen="Board">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Investment board</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="lite.js"></script>
-<style>x-dc{display:none}</style>
+<title>Investment board · Fundsment redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="fs.css">
+<style>body{margin:0}</style>
+<script src="lite.js" defer></script>
 </head>
-<body>
-<div id="screen"></div>
+<body data-screen="Board">
+<div id="screen">
+
+<div class="app">
+  <div style="display: contents;">
+
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 32px; background: #FFFFFF; border-bottom: 1px solid #E3E9E4; flex-wrap: wrap; font-family: Inter, system-ui, sans-serif; color: #10231C">
+  <a href="Main.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: #10231C">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#0B6E4F"></circle><path d="M16 24V13M16 17c-4 0-6-3-6-6 4 0 6 2 6 6zM16 15c0-4 2-6 6-6 0 3-2 6-6 6z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.02em">Fundsment</span>
+  </a>
+  <div style="display: flex; align-items: center; gap: 8px">
+    <a href="Notifications.html" aria-label="Notifications, 2 unread" style="position: relative; width: 44px; height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid #E3E9E4; display: grid; place-items: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3D4F47" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg>
+      <span style="position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 4px; background: #C2410C"></span>
+    </a>
+    <a href="Card.html" style="display: flex; align-items: center; gap: 10px; height: 44px; box-sizing: border-box; padding: 0 12px 0 6px; border-radius: 12px; border: 1px solid #E3E9E4; text-decoration: none; color: #10231C">
+      <span style="width: 32px; height: 32px; border-radius: 10px; background: #DCEFE5; color: #0B6E4F; display: grid; place-items: center; font-weight: 600">N</span>
+      <span style="font-weight: 500">Nusrat</span>
+    </a>
+  </div>
+</header>
+</div>
+  <div class="wrap">
+    <div style="flex: 1 1 220px; max-width: 260px"><div style="display: contents;">
+
+<nav aria-label="Main" style="display: flex; flex-direction: column; gap: 18px; font-family: Inter, system-ui, sans-serif; color: #10231C; font-size: 15px">
+  
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <p style="margin: 0 0 6px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6B63">Your money</p>
+      
+        <a href="Main.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#3D4F47;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>
+          <span>Overview</span>
+        </a>
+      
+        <a href="Submit.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#3D4F47;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8v8M8 12h8"></path></svg>
+          <span>Record a payment</span>
+        </a>
+      
+        <a href="Dues.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#3D4F47;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"></path></svg>
+          <span>Dues</span>
+        </a>
+      
+        <a href="History.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#3D4F47;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
+          <span>Payment history</span>
+        </a>
+      
+        <a href="Profit.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#3D4F47;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"></path></svg>
+          <span>Profit</span>
+        </a>
+      
+        <a href="Withdraw.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#3D4F47;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
+          <span>Withdraw profit</span>
+        </a>
+      
+    </div>
+  
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <p style="margin: 0 0 6px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6B63">Borrow &amp; grow</p>
+      
+        <a href="Qard.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#3D4F47;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"></path></svg>
+          <span>Qard-e-Hasana</span>
+        </a>
+      
+        <a href="Invest.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#3D4F47;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"></path></svg>
+          <span>Request investment</span>
+        </a>
+      
+    </div>
+  
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <p style="margin: 0 0 6px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6B63">Community fund</p>
+      
+        <a href="Fund.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#3D4F47;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"></path></svg>
+          <span>Fund &amp; ledger</span>
+        </a>
+      
+        <a href="NavHistory.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#3D4F47;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 6-6"></path></svg>
+          <span>NAV history</span>
+        </a>
+      
+        <a href="AssocProfit.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#3D4F47;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+          <span>Association profit</span>
+        </a>
+      
+        <a href="Board.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; background:#DCEFE5;color:#0B6E4F;font-weight:600">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M9 9v11"></path></svg>
+          <span>Investment board</span>
+        </a>
+      
+    </div>
+  
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <p style="margin: 0 0 6px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6B63">Shop</p>
+      
+        <a href="Shop.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#3D4F47;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"></path></svg>
+          <span>Shop</span>
+        </a>
+      
+        <a href="Referrals.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#3D4F47;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8a3 3 0 1 0 0-.01M6 15a3 3 0 1 0 0-.01M18 18a3 3 0 1 0 0-.01M8.6 13.5l6.8-4M8.6 16.5l6.8 2"></path></svg>
+          <span>Shop referrals</span>
+        </a>
+      
+        <a href="Merchant.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#3D4F47;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M9 20v-6h6v6"></path></svg>
+          <span>Become a merchant</span>
+        </a>
+      
+    </div>
+  
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <p style="margin: 0 0 6px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6B63">You</p>
+      
+        <a href="Card.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#3D4F47;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v13H3zM3 10h18M7 15h4"></path></svg>
+          <span>Member card</span>
+        </a>
+      
+        <a href="Notifications.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#3D4F47;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"></path></svg>
+          <span>Notifications</span>
+        </a>
+      
+        <a href="Guide.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#3D4F47;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6M12 17v.01"></path></svg>
+          <span>Guide</span>
+        </a>
+      
+    </div>
+  
+</nav>
+</div></div>
+    <main class="main">
+      <div>
+        <h1 class="h1">Investment board</h1>
+        <p class="lead">Where the fund's money is working, when it comes back, and what the committee is voting on.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card"><p class="k">Active investments</p><p class="v">6</p></div>
+        <div class="card"><p class="k">Money invested</p><p class="v">৳4,600,000.00</p></div>
+        <div class="card"><p class="k">Expected back</p><p class="v">৳4,600,000.00</p><p class="k" style="margin-top: 4px">Profit not set yet</p></div>
+        <div class="card"><p class="k">Average length</p><p class="v">4 months</p></div>
+      </div>
+
+      <section class="card" style="padding: 0">
+        <div style="padding: 20px 24px 12px"><h2 class="h2">Active investments</h2><p class="k" style="margin-top: 4px; font-size: 14px">In order of when the money comes back. Your share is 2.0235% of each.</p></div>
+        <div class="scroll">
+          <table class="t" style="min-width: 720px">
+            <thead><tr><th scope="col" style="width: 30%">Business</th><th scope="col" style="width: 18%">Comes back</th><th scope="col" style="width: 20%; text-align: right">Invested</th><th scope="col" style="width: 16%; text-align: right">Your part</th><th scope="col" style="width: 16%">Status</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" style="font-weight: 600">OpenLab<br><span class="k">6 months</span></th><td>Dec 2026</td><td class="num" style="text-align: right; font-weight: 600">৳1,500,000</td><td class="num" style="text-align: right">৳30,353</td><td><span class="chip wait">Due this month</span></td></tr>
+              <tr><th scope="row" style="font-weight: 600">RO Group</th><td>Jan 2027</td><td class="num" style="text-align: right; font-weight: 600">৳1,000,000</td><td class="num" style="text-align: right">৳20,235</td><td><span class="chip ok">Active</span></td></tr>
+              <tr><th scope="row" style="font-weight: 600">Furnito</th><td>Jan 2027</td><td class="num" style="text-align: right; font-weight: 600">৳500,000</td><td class="num" style="text-align: right">৳10,118</td><td><span class="chip ok">Active</span></td></tr>
+              <tr><th scope="row" style="font-weight: 600">Winter clothing business</th><td>Feb 2027</td><td class="num" style="text-align: right; font-weight: 600">৳500,000</td><td class="num" style="text-align: right">৳10,118</td><td><span class="chip ok">Active</span></td></tr>
+              <tr><th scope="row" style="font-weight: 600">Lavan Agro</th><td>Apr 2027</td><td class="num" style="text-align: right; font-weight: 600">৳600,000</td><td class="num" style="text-align: right">৳12,141</td><td><span class="chip ok">Active</span></td></tr>
+              <tr><th scope="row" style="font-weight: 600">Dr. Lithium</th><td>May 2027</td><td class="num" style="text-align: right; font-weight: 600">৳500,000</td><td class="num" style="text-align: right">৳10,118</td><td><span class="chip ok">Active</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="between"><h2 class="h2">Proposals being voted on</h2><span class="chip info">2 open</span></div>
+      <div class="row">
+        
+          <section class="card" style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 16px">
+            <div class="between" style="align-items: flex-start">
+              <div><h3 class="h2" style="font-size: 19px">OpenLab</h3><p class="k" style="margin-top: 4px; font-size: 14px">৳1,000,000 for 6 months</p></div>
+              <span class="chip mute">Voting</span>
+            </div>
+            <div>
+              <div class="between" style="margin-bottom: 8px"><span style="font-weight: 600">0 of 5 approved</span><span class="k">3 needed (60%)</span></div>
+              <div style="position: relative" class="bar"><span style="width: 0%"></span></div>
+              <div style="position: relative; height: 0"><span style="position: absolute; left: 60%; top: -14px; width: 2px; height: 18px; background: #10231C"></span></div>
+            </div>
+            <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+              
+                <li class="between" style="padding: 10px 0; border-top: 1px solid #EEF2EF; align-items: center">
+                  <span style="display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 16px; background: #EEF2EF; display: grid; place-items: center; font-size: 13px; font-weight: 600">JT</span><span><span style="font-weight: 500">Jamil Hasnine Tamim</span><br><span class="k">President</span></span></span>
+                  <span class="chip mute">Not voted</span>
+                </li>
+              
+                <li class="between" style="padding: 10px 0; border-top: 1px solid #EEF2EF; align-items: center">
+                  <span style="display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 16px; background: #EEF2EF; display: grid; place-items: center; font-size: 13px; font-weight: 600">NN</span><span><span style="font-weight: 500">Nasif Hasnine Nahin</span><br><span class="k">Treasurer</span></span></span>
+                  <span class="chip mute">Not voted</span>
+                </li>
+              
+                <li class="between" style="padding: 10px 0; border-top: 1px solid #EEF2EF; align-items: center">
+                  <span style="display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 16px; background: #EEF2EF; display: grid; place-items: center; font-size: 13px; font-weight: 600">RA</span><span><span style="font-weight: 500">Ruhul Azam</span><br><span class="k">Secretary</span></span></span>
+                  <span class="chip mute">Not voted</span>
+                </li>
+              
+                <li class="between" style="padding: 10px 0; border-top: 1px solid #EEF2EF; align-items: center">
+                  <span style="display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 16px; background: #EEF2EF; display: grid; place-items: center; font-size: 13px; font-weight: 600">MS</span><span><span style="font-weight: 500">MD Sorwar Hosen</span><br><span class="k">Investment Manager</span></span></span>
+                  <span class="chip mute">Not voted</span>
+                </li>
+              
+                <li class="between" style="padding: 10px 0; border-top: 1px solid #EEF2EF; align-items: center">
+                  <span style="display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 16px; background: #EEF2EF; display: grid; place-items: center; font-size: 13px; font-weight: 600">AG</span><span><span style="font-weight: 500">Abdul Gafur</span><br><span class="k">Policy Manager</span></span></span>
+                  <span class="chip mute">Not voted</span>
+                </li>
+              
+            </ul>
+            <p class="k" style="font-size: 13px">One rejection from an officer closes the proposal.</p>
+          </section>
+        
+          <section class="card" style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 16px">
+            <div class="between" style="align-items: flex-start">
+              <div><h3 class="h2" style="font-size: 19px">A to Z Tiles and Sanitary</h3><p class="k" style="margin-top: 4px; font-size: 14px">৳1,200,000 for 6 months</p></div>
+              <span class="chip mute">Voting</span>
+            </div>
+            <div>
+              <div class="between" style="margin-bottom: 8px"><span style="font-weight: 600">0 of 5 approved</span><span class="k">3 needed (60%)</span></div>
+              <div style="position: relative" class="bar"><span style="width: 0%"></span></div>
+              <div style="position: relative; height: 0"><span style="position: absolute; left: 60%; top: -14px; width: 2px; height: 18px; background: #10231C"></span></div>
+            </div>
+            <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+              
+                <li class="between" style="padding: 10px 0; border-top: 1px solid #EEF2EF; align-items: center">
+                  <span style="display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 16px; background: #EEF2EF; display: grid; place-items: center; font-size: 13px; font-weight: 600">JT</span><span><span style="font-weight: 500">Jamil Hasnine Tamim</span><br><span class="k">President</span></span></span>
+                  <span class="chip mute">Not voted</span>
+                </li>
+              
+                <li class="between" style="padding: 10px 0; border-top: 1px solid #EEF2EF; align-items: center">
+                  <span style="display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 16px; background: #EEF2EF; display: grid; place-items: center; font-size: 13px; font-weight: 600">NN</span><span><span style="font-weight: 500">Nasif Hasnine Nahin</span><br><span class="k">Treasurer</span></span></span>
+                  <span class="chip mute">Not voted</span>
+                </li>
+              
+                <li class="between" style="padding: 10px 0; border-top: 1px solid #EEF2EF; align-items: center">
+                  <span style="display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 16px; background: #EEF2EF; display: grid; place-items: center; font-size: 13px; font-weight: 600">RA</span><span><span style="font-weight: 500">Ruhul Azam</span><br><span class="k">Secretary</span></span></span>
+                  <span class="chip mute">Not voted</span>
+                </li>
+              
+                <li class="between" style="padding: 10px 0; border-top: 1px solid #EEF2EF; align-items: center">
+                  <span style="display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 16px; background: #EEF2EF; display: grid; place-items: center; font-size: 13px; font-weight: 600">MS</span><span><span style="font-weight: 500">MD Sorwar Hosen</span><br><span class="k">Investment Manager</span></span></span>
+                  <span class="chip mute">Not voted</span>
+                </li>
+              
+                <li class="between" style="padding: 10px 0; border-top: 1px solid #EEF2EF; align-items: center">
+                  <span style="display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 16px; background: #EEF2EF; display: grid; place-items: center; font-size: 13px; font-weight: 600">AG</span><span><span style="font-weight: 500">Abdul Gafur</span><br><span class="k">Policy Manager</span></span></span>
+                  <span class="chip mute">Not voted</span>
+                </li>
+              
+            </ul>
+            <p class="k" style="font-size: 13px">One rejection from an officer closes the proposal.</p>
+          </section>
+        
+      </div>
+    </main>
+  </div>
+</div>
+</div>
+<template data-dc="Board">
 <x-dc>
 <helmet>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -92,5 +358,99 @@ class Component extends DCLogic {
   }
 }
 </script>
+</template>
+<template data-dc="Topbar">
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 32px; background: #FFFFFF; border-bottom: 1px solid #E3E9E4; flex-wrap: wrap; font-family: Inter, system-ui, sans-serif; color: #10231C">
+  <a href="Main.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: #10231C">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#0B6E4F"></circle><path d="M16 24V13M16 17c-4 0-6-3-6-6 4 0 6 2 6 6zM16 15c0-4 2-6 6-6 0 3-2 6-6 6z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.02em">Fundsment</span>
+  </a>
+  <div style="display: flex; align-items: center; gap: 8px">
+    <a href="Notifications.html" aria-label="Notifications, 2 unread" style="position: relative; width: 44px; height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid #E3E9E4; display: grid; place-items: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3D4F47" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg>
+      <span style="position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 4px; background: #C2410C"></span>
+    </a>
+    <a href="Card.html" style="display: flex; align-items: center; gap: 10px; height: 44px; box-sizing: border-box; padding: 0 12px 0 6px; border-radius: 12px; border: 1px solid #E3E9E4; text-decoration: none; color: #10231C">
+      <span style="width: 32px; height: 32px; border-radius: 10px; background: #DCEFE5; color: #0B6E4F; display: grid; place-items: center; font-weight: 600">N</span>
+      <span style="font-weight: 500">Nusrat</span>
+    </a>
+  </div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":70}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</template>
+<template data-dc="Nav">
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<nav aria-label="Main" style="display: flex; flex-direction: column; gap: 18px; font-family: Inter, system-ui, sans-serif; color: #10231C; font-size: 15px">
+  <sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <p style="margin: 0 0 6px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6B63">{{g.title}}</p>
+      <sc-for list="{{g.items}}" as="it" hint-placeholder-count="4">
+        <a href="{{it.href}}" aria-current="{{it.cur}}" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; {{it.style}}">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.d}}"></path></svg>
+          <span>{{it.label}}</span>
+        </a>
+      </sc-for>
+    </div>
+  </sc-for>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","pay","dues","history","profit","withdraw","qard","invest","fund","nav","assoc","board","shop","refer","merchant","card","notes","guide"],"default":"home"},"$preview":{"width":260,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active ?? 'home';
+    const I = {
+      home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
+      pay: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8v8M8 12h8',
+      dues: 'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4',
+      history: 'M4 6h16M4 12h16M4 18h10',
+      profit: 'M3 17l6-6 4 4 8-8M15 7h6v6',
+      withdraw: 'M12 3v12M7 10l5 5 5-5M5 21h14',
+      qard: 'M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z',
+      invest: 'M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6',
+      fund: 'M4 20V10M10 20V4M16 20v-8M22 20H2',
+      nav: 'M3 3v18h18M7 15l4-4 3 3 6-6',
+      assoc: 'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',
+      board: 'M4 4h16v16H4zM4 9h16M9 9v11',
+      shop: 'M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0',
+      refer: 'M15 8a3 3 0 1 0 0-.01M6 15a3 3 0 1 0 0-.01M18 18a3 3 0 1 0 0-.01M8.6 13.5l6.8-4M8.6 16.5l6.8 2',
+      merchant: 'M3 9l2-5h14l2 5M4 9v11h16V9M9 20v-6h6v6',
+      card: 'M3 6h18v13H3zM3 10h18M7 15h4',
+      notes: 'M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0',
+      guide: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6M12 17v.01'
+    };
+    const G = [
+      ['Your money', [['home', 'Overview', 'Main'], ['pay', 'Record a payment', 'Submit'], ['dues', 'Dues', 'Dues'], ['history', 'Payment history', 'History'], ['profit', 'Profit', 'Profit'], ['withdraw', 'Withdraw profit', 'Withdraw']]],
+      ['Borrow & grow', [['qard', 'Qard-e-Hasana', 'Qard'], ['invest', 'Request investment', 'Invest']]],
+      ['Community fund', [['fund', 'Fund & ledger', 'Fund'], ['nav', 'NAV history', 'NavHistory'], ['assoc', 'Association profit', 'AssocProfit'], ['board', 'Investment board', 'Board']]],
+      ['Shop', [['shop', 'Shop', 'Shop'], ['refer', 'Shop referrals', 'Referrals'], ['merchant', 'Become a merchant', 'Merchant']]],
+      ['You', [['card', 'Member card', 'Card'], ['notes', 'Notifications', 'Notifications'], ['guide', 'Guide', 'Guide']]]
+    ];
+    const groups = G.map(([title, list]) => ({
+      title,
+      items: list.map(([id, label, file]) => {
+        const on = id === a;
+        return { label, href: file + '.html', d: I[id], cur: on ? 'page' : 'false',
+          style: on ? 'background:#DCEFE5;color:#0B6E4F;font-weight:600' : 'color:#3D4F47;font-weight:500' };
+      })
+    }));
+    return { groups };
+  }
+}
+</script>
+</template>
 </body>
 </html>

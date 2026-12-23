@@ -3,7 +3,9 @@
 A clickable preview of the new Fundsment design: every member, fund, shop and public screen.
 Nothing in it is saved or sent anywhere.
 
-The ready-to-host site is in `docs/`. Open `docs/index.html` through any static web server to see it.
+The ready-to-host site is in `docs/`: plain HTML, CSS and JavaScript. Every page already contains its
+full content (it reads fine even with JavaScript off); `lite.js` only makes buttons and forms work.
+Open `docs/index.html` in a browser to look around.
 
 ## Put it online with GitHub Pages
 
@@ -26,16 +28,10 @@ beyond the fund's own members.
 node site-src/build.mjs
 ```
 
-This rebuilds `docs/` from `design/screens/*.dc.html` and `design/fs.css`. Commit and push `docs/`
+This rebuilds `docs/` from `design/screens/*.dc.html` and `design/fs.css`, and pre-renders every page
+with a local Chrome or Edge (set `CHROME=<path>` if it isn't found). Commit and push `docs/`
 and GitHub Pages updates on its own.
 
 ## Preview locally
 
-Any static server works, for example:
-
-```
-npx http-server docs
-```
-
-Opening the files directly with `file://` will not work, because screens load the shared top bar and
-menu with `fetch`.
+Double-click `docs/index.html`, or use any static server, for example `npx http-server docs`.

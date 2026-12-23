@@ -40,10 +40,14 @@
 
   function loadDoc(name) {
     if (!cache[name]) {
-      cache[name] = fetch(name + '.html').then((r) => r.text()).then((html) => {
-        const doc = new DOMParser().parseFromString(html, 'text/html');
-        return parse(doc);
-      });
+      const tpl = document.querySelector('template[data-dc="' + name + '"]');
+      cache[name] = tpl
+        ? Promise.resolve(parse(tpl.content))
+        : fetch(name + '.html').then((r) => r.text()).then((html) => {
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+            const inner = doc.querySelector('template[data-dc="' + name + '"]');
+            return parse(inner ? inner.content : doc);
+          });
     }
     return cache[name];
   }
@@ -158,13 +162,13 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    const page = document.documentElement.getAttribute('data-screen');
+  function start() {
+    const page = document.body.getAttribute('data-screen');
     const host = document.getElementById('screen');
-    // The page's own template is inline: parse it from this document.
-    const def = parse(document);
-    cache[page] = Promise.resolve(def);
-    document.querySelector('x-dc').remove();
+    if (!page || !host) return;
+    loadDoc(page).then((def) => { def.head = []; }); // page head is already in the document
     mount(page, {}, host);
-  });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();
