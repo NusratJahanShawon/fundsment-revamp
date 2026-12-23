@@ -162,7 +162,121 @@
     });
   }
 
+  /* ---------- Export mode (build time only) ----------
+   * Renders a screen once into plain HTML. For screens with state, every
+   * sc-if branch is included (inactive ones get `hidden`) and dynamic values
+   * are marked with data-* hooks that site-src/bind.js updates in the browser. */
+  const trPath = (p, alias) => { const [h, ...rest] = p.split('.'); return alias[h] ? [alias[h], ...rest].join('.') : p; };
+  const trTpl = (t, alias) => t.replace(HOLE, (_, p) => '{{' + trPath(p, alias) + '}}');
+  const truthy = (v) => !!v && v !== 'false';
+
+  function exportNodes(nodes, scope, out, cx) {
+    for (const node of nodes) {
+      if (node.nodeType === 3) {
+        const t = node.nodeValue;
+        if (!cx.hooks || !HOLE.test(t)) { HOLE.lastIndex = 0; out.appendChild(document.createTextNode(fill(t, scope))); continue; }
+        HOLE.lastIndex = 0;
+        let last = 0; let m;
+        const re = new RegExp(HOLE.source, 'g');
+        while ((m = re.exec(t))) {
+          if (m.index > last) out.appendChild(document.createTextNode(t.slice(last, m.index)));
+          const span = document.createElement('span');
+          span.setAttribute('data-t', trPath(m[1], cx.alias));
+          span.textContent = str(lookup(scope, m[1]));
+          out.appendChild(span);
+          last = m.index + m[0].length;
+        }
+        if (last < t.length) out.appendChild(document.createTextNode(t.slice(last)));
+        continue;
+      }
+      if (node.nodeType !== 1) continue;
+      const tag = node.tagName.toLowerCase();
+      if (tag === 'sc-if') {
+        const m = (node.getAttribute('value') || '').match(ONLY_HOLE);
+        const on = m && truthy(lookup(scope, m[1]));
+        if (!cx.hooks) { if (on) exportNodes(node.childNodes, scope, out, cx); continue; }
+        const w = document.createElement('div');
+        w.className = 'if'; w.setAttribute('data-if', trPath(m[1], cx.alias)); if (!on) w.hidden = true;
+        exportNodes(node.childNodes, scope, w, cx); out.appendChild(w); continue;
+      }
+      if (tag === 'sc-for') {
+        const m = (node.getAttribute('list') || '').match(ONLY_HOLE);
+        const list = (m && lookup(scope, m[1])) || [];
+        const as = node.getAttribute('as') || 'item';
+        const lp = m ? trPath(m[1], cx.alias) : '';
+        const each = (item, idx, target) => exportNodes(node.childNodes, Object.assign({}, scope, { [as]: item }), target,
+          Object.assign({}, cx, { alias: Object.assign({}, cx.alias, { [as]: lp + '.' + idx }) }));
+        if (cx.hooks && list.length === 0) {
+          // A list that can grow: keep a hidden prototype item so bind.js can add rows.
+          const w = document.createElement('div'); w.className = 'each'; w.setAttribute('data-each', lp);
+          const proto = document.createElement('div'); proto.className = 'it'; proto.setAttribute('data-proto', ''); proto.hidden = true;
+          each({}, '#', proto); w.appendChild(proto); out.appendChild(w); continue;
+        }
+        list.forEach((item, i) => each(item, i, out));
+        continue;
+      }
+      if (tag === 'dc-import') {
+        const props = {};
+        for (const a of node.attributes) {
+          if (a.name === 'name' || a.name.startsWith('hint-')) continue;
+          const m = a.value.match(ONLY_HOLE);
+          props[a.name] = m ? lookup(scope, m[1]) : fill(a.value, scope);
+        }
+        cx.pending.push(loadDoc(node.getAttribute('name')).then((def) => {
+          const frag = document.createDocumentFragment();
+          const inst = new def.Cls(Object.assign({}, def.defaults, props));
+          cx.heads.push(...def.head);
+          exportNodes(def.template, inst.renderVals() || {}, frag, { hooks: false, alias: {}, pending: cx.pending, heads: cx.heads });
+          return frag;
+        }).then((frag) => { const mark = out.querySelector('[data-import-mark="' + id + '"]'); mark.replaceWith(frag); }));
+        const id = 'm' + (cx.pending.length);
+        const mark = document.createElement('i'); mark.setAttribute('data-import-mark', id); out.appendChild(mark);
+        continue;
+      }
+      const real = node.namespaceURI === 'http://www.w3.org/2000/svg'
+        ? document.createElementNS(node.namespaceURI, node.tagName) : document.createElement(tag);
+      for (const a of node.attributes) {
+        const name = a.name;
+        if (name.startsWith('hint-')) continue;
+        const m = a.value.match(ONLY_HOLE);
+        const hasHole = new RegExp(HOLE.source).test(a.value);
+        if (/^on[a-z]+$/i.test(name)) { if (cx.hooks && m) real.setAttribute('data-on-' + eventFor(node, name), trPath(m[1], cx.alias)); continue; }
+        const val = m ? lookup(scope, m[1]) : fill(a.value, scope);
+        if (cx.hooks && hasHole) real.setAttribute('data-a-' + name, m ? trPath(m[1], cx.alias) : '~' + trTpl(a.value, cx.alias));
+        if (BOOL_ATTRS.has(name.toLowerCase())) { if (m ? truthy(val) : true) real.setAttribute(name, ''); continue; }
+        if (name === 'value' && tag === 'textarea') { real.textContent = str(val); continue; }
+        real.setAttribute(name, str(val));
+      }
+      if (tag === 'textarea' && cx.hooks) {
+        // textarea content is its value: hook it as an attribute, not text
+        const t = node.textContent; const m = t.match(ONLY_HOLE);
+        if (m) { real.setAttribute('data-a-value', trPath(m[1], cx.alias)); real.textContent = str(lookup(scope, m[1])); out.appendChild(real); continue; }
+      }
+      exportNodes(node.childNodes, scope, real, cx);
+      out.appendChild(real);
+    }
+  }
+
+  async function exportPage(page, host) {
+    const def = await loadDoc(page);
+    const inst = new def.Cls(Object.assign({}, def.defaults));
+    const interactive = /setState\s*\(/.test(def.Cls.toString());
+    const cx = { hooks: interactive, alias: {}, pending: [], heads: [] };
+    const frag = document.createDocumentFragment();
+    exportNodes(def.template, inst.renderVals() || {}, frag, cx);
+    host.replaceChildren(frag);
+    while (cx.pending.length) { const p = cx.pending.splice(0); await Promise.all(p); }
+    const styles = cx.heads.filter((n) => n.tagName === 'STYLE').map((n) => n.textContent);
+    document.body.setAttribute('data-exported', interactive ? 'interactive' : 'static');
+    const meta = document.createElement('script'); meta.type = 'application/json'; meta.id = 'export-meta';
+    meta.textContent = JSON.stringify({ interactive, partStyles: styles }); document.body.appendChild(meta);
+  }
+
   function start() {
+    if (/[?&]export\b/.test(location.search)) {
+      exportPage(document.body.getAttribute('data-screen'), document.getElementById('screen'));
+      return;
+    }
     const page = document.body.getAttribute('data-screen');
     const host = document.getElementById('screen');
     if (!page || !host) return;

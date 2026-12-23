@@ -6,15 +6,61 @@
 <title>Become a merchant · Fundsment redesign</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="fs.css">
-<style>body{margin:0}</style>
-<script src="lite.js" defer></script>
+<style>
+body{margin:0;background:#F4F6F2}
+a{color:#0B6E4F}a:hover{color:#08513A}
+.app{min-height:100vh;font-family:Inter,system-ui,sans-serif;color:#10231C;background:#F4F6F2;font-size:15px}
+.wrap{display:flex;flex-wrap:wrap;gap:32px;max-width:1360px;margin:0 auto;padding:32px;box-sizing:border-box}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.disp{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em}
+.h1{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-size:32px;font-weight:700;letter-spacing:-0.02em}
+.lead{margin:6px 0 0;color:#5B6B63;font-size:16px;line-height:1.5;max-width:680px}
+.h2{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:700}
+.card{background:#FFFFFF;border:1px solid #E3E9E4;border-radius:20px;padding:24px;box-sizing:border-box;min-width:0}
+.dark{background:#0E3B2E;color:#FFFFFF;border-radius:20px;padding:28px;box-sizing:border-box;min-width:0}
+.k{margin:0;font-size:13px;color:#5B6B63}
+.dark .k{color:#9CC9B4}
+.v{margin:4px 0 0;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.big{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-size:44px;font-weight:700;letter-spacing:-0.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:20px}
+.between{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:12px;border:0;background:#0B6E4F;color:#FFFFFF;text-decoration:none;font:inherit;font-weight:600;cursor:pointer;box-sizing:border-box}
+.btn:hover{background:#08513A;color:#FFFFFF}
+.btn:disabled,.btn.off{background:#B7C6BE;cursor:not-allowed}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 18px;border-radius:12px;border:1px solid #CBD6CF;background:#FFFFFF;color:#10231C;text-decoration:none;font:inherit;font-weight:600;cursor:pointer;box-sizing:border-box}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.chip:before{content:"";width:6px;height:6px;border-radius:3px;background:currentColor}
+.ok{color:#0B6E4F;background:#DCEFE5}.wait{color:#92400E;background:#FEF3C7}.bad{color:#B91C1C;background:#FEE2E2}.info{color:#1E4E8C;background:#E0ECFA}.mute{color:#3D4F47;background:#EEF2EF}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:15px}
+.t th,.t td{border-bottom:1px solid #E6EBE7;padding:14px 18px;text-align:left;vertical-align:middle}
+.t thead th{font-size:13px;font-weight:500;color:#5B6B63;background:#F8FAF8}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.scroll{overflow-x:auto}
+.lab{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+.help{margin:0 0 10px;font-size:14px;color:#5B6B63;line-height:1.45}
+.f{width:100%;box-sizing:border-box;height:50px;padding:0 14px;border:1.5px solid #CBD6CF;border-radius:12px;font:inherit;font-size:16px;color:#10231C;background:#FFFFFF}
+textarea.f{height:110px;padding:12px 14px;resize:vertical}
+.f:focus{outline:none;border-color:#0B6E4F;box-shadow:0 0 0 4px #DCEFE5}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:40px 20px;color:#5B6B63}
+.ic{width:44px;height:44px;border-radius:12px;background:#DCEFE5;color:#0B6E4F;display:grid;place-items:center;flex:none}
+.bar{height:10px;border-radius:5px;background:#E6EBE7;overflow:hidden}
+.bar>span{display:block;height:100%;background:#0B6E4F;border-radius:5px}
+.note{padding:14px 16px;border-radius:12px;background:#F1F6F3;border:1px solid #DCE8E1;font-size:14px;line-height:1.5;color:#3D4F47}
+.warn{padding:14px 16px;border-radius:12px;background:#FFF7ED;border:1px solid #FBD9B5;font-size:14px;line-height:1.5;color:#7C2D12}
+.slot{background:#E6EEE9;color:#5B6B63;font-size:13px;display:grid;place-items:center;border-radius:14px}
+
+button:disabled{opacity:.45;cursor:not-allowed}
+body{margin:0}
+.if,.each,.it{display:contents}.if[hidden],.it[hidden],[data-proto]{display:none!important}
+</style>
 </head>
-<body data-screen="Merchant">
+<body>
 <div id="screen">
 
 <div class="app">
-  <div style="display: contents;">
+  
 
 <header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 32px; background: #FFFFFF; border-bottom: 1px solid #E3E9E4; flex-wrap: wrap; font-family: Inter, system-ui, sans-serif; color: #10231C">
   <a href="Main.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: #10231C">
@@ -32,9 +78,9 @@
     </a>
   </div>
 </header>
-</div>
+
   <div class="wrap">
-    <div style="flex: 1 1 220px; max-width: 260px"><div style="display: contents;">
+    <div style="flex: 1 1 220px; max-width: 260px">
 
 <nav aria-label="Main" style="display: flex; flex-direction: column; gap: 18px; font-family: Inter, system-ui, sans-serif; color: #10231C; font-size: 15px">
   
@@ -159,7 +205,7 @@
     </div>
   
 </nav>
-</div></div>
+</div>
     <main class="main">
       <div>
         <h1 class="h1">Open your store on Fundsment Shop</h1>
@@ -168,17 +214,17 @@
 
       <ol aria-label="Steps" style="list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap">
         
-          <li aria-current="step" style="display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 99px; font-size: 14px; font-weight: 600; background:#0E3B2E;color:#FFFFFF"><span style="width: 26px; height: 26px; border-radius: 13px; display: grid; place-items: center; font-size: 13px; background:#FFFFFF;color:#0E3B2E">1</span>You</li>
+          <li data-a-aria-current="steps.0.cur" aria-current="step" data-a-style="~display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 99px; font-size: 14px; font-weight: 600; {{steps.0.style}}" style="display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 99px; font-size: 14px; font-weight: 600; background:#0E3B2E;color:#FFFFFF"><span data-a-style="~width: 26px; height: 26px; border-radius: 13px; display: grid; place-items: center; font-size: 13px; {{steps.0.dot}}" style="width: 26px; height: 26px; border-radius: 13px; display: grid; place-items: center; font-size: 13px; background:#FFFFFF;color:#0E3B2E"><span data-t="steps.0.mark">1</span></span><span data-t="steps.0.label">You</span></li>
         
-          <li aria-current="false" style="display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 99px; font-size: 14px; font-weight: 600; background:#FFFFFF;color:#5B6B63;border:1px solid #E3E9E4"><span style="width: 26px; height: 26px; border-radius: 13px; display: grid; place-items: center; font-size: 13px; background:#EEF2EF;color:#5B6B63">2</span>Store</li>
+          <li data-a-aria-current="steps.1.cur" aria-current="false" data-a-style="~display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 99px; font-size: 14px; font-weight: 600; {{steps.1.style}}" style="display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 99px; font-size: 14px; font-weight: 600; background:#FFFFFF;color:#5B6B63;border:1px solid #E3E9E4"><span data-a-style="~width: 26px; height: 26px; border-radius: 13px; display: grid; place-items: center; font-size: 13px; {{steps.1.dot}}" style="width: 26px; height: 26px; border-radius: 13px; display: grid; place-items: center; font-size: 13px; background:#EEF2EF;color:#5B6B63"><span data-t="steps.1.mark">2</span></span><span data-t="steps.1.label">Store</span></li>
         
-          <li aria-current="false" style="display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 99px; font-size: 14px; font-weight: 600; background:#FFFFFF;color:#5B6B63;border:1px solid #E3E9E4"><span style="width: 26px; height: 26px; border-radius: 13px; display: grid; place-items: center; font-size: 13px; background:#EEF2EF;color:#5B6B63">3</span>Review</li>
+          <li data-a-aria-current="steps.2.cur" aria-current="false" data-a-style="~display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 99px; font-size: 14px; font-weight: 600; {{steps.2.style}}" style="display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 99px; font-size: 14px; font-weight: 600; background:#FFFFFF;color:#5B6B63;border:1px solid #E3E9E4"><span data-a-style="~width: 26px; height: 26px; border-radius: 13px; display: grid; place-items: center; font-size: 13px; {{steps.2.dot}}" style="width: 26px; height: 26px; border-radius: 13px; display: grid; place-items: center; font-size: 13px; background:#EEF2EF;color:#5B6B63"><span data-t="steps.2.mark">3</span></span><span data-t="steps.2.label">Review</span></li>
         
       </ol>
 
       <div class="row" style="align-items: flex-start">
         <section class="card" style="flex: 999 1 480px; padding: 32px; display: flex; flex-direction: column; gap: 22px">
-          
+          <div class="if" data-if="is1">
             <div style="display: flex; flex-direction: column; gap: 20px">
               <h2 class="h2">About you</h2>
               <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))">
@@ -189,62 +235,8 @@
               </div>
               <div style="max-width: 360px"><label class="lab" for="m5">Referred by <span class="k" style="font-weight: 400">(optional)</span></label><input id="m5" class="f" placeholder="Member card number, e.g. FM-000012"></div>
             </div>
-          
-          
-          
-          <div class="between" style="padding-top: 20px; border-top: 1px solid #E3E9E4">
-            <button class="btn2" disabled="">Back</button>
-            <button class="btn">Continue</button>
           </div>
-        </section>
-
-        <aside class="card" style="flex: 1 1 260px; background: #F8FAF8; display: flex; flex-direction: column; gap: 14px">
-          <h2 class="h2" style="font-size: 17px">Why sell here</h2>
-          <p style="margin: 0; line-height: 1.5; color: #3D4F47">Buyers trust verified members. Cash on Delivery and bKash are built in.</p>
-          <p style="margin: 0; line-height: 1.5; color: #3D4F47">The shop commission goes into the community fund, so your sales help grow everyone's savings.</p>
-        </aside>
-      </div>
-    </main>
-  </div>
-</div>
-</div>
-<template data-dc="Merchant">
-<x-dc>
-<helmet>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<style>body{margin:0}</style>
-</helmet>
-<div class="app">
-  <dc-import name="Topbar" hint-size="100%,69px"></dc-import>
-  <div class="wrap">
-    <div style="flex: 1 1 220px; max-width: 260px"><dc-import name="Nav" active="merchant" hint-size="100%,960px"></dc-import></div>
-    <main class="main">
-      <div>
-        <h1 class="h1">Open your store on Fundsment Shop</h1>
-        <p class="lead">Sell to members and their networks. Takes about 5 minutes. We've filled in what we know.</p>
-      </div>
-
-      <ol aria-label="Steps" style="list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap">
-        <sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
-          <li aria-current="{{s.cur}}" style="display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 99px; font-size: 14px; font-weight: 600; {{s.style}}"><span style="width: 26px; height: 26px; border-radius: 13px; display: grid; place-items: center; font-size: 13px; {{s.dot}}">{{s.mark}}</span>{{s.label}}</li>
-        </sc-for>
-      </ol>
-
-      <div class="row" style="align-items: flex-start">
-        <section class="card" style="flex: 999 1 480px; padding: 32px; display: flex; flex-direction: column; gap: 22px">
-          <sc-if value="{{is1}}" hint-placeholder-val="{{ true }}">
-            <div style="display: flex; flex-direction: column; gap: 20px">
-              <h2 class="h2">About you</h2>
-              <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))">
-                <div><label class="lab" for="m1">Full name</label><input id="m1" class="f" value="Nusrat Jahan Shawon" autocomplete="name"></div>
-                <div><label class="lab" for="m2">Email</label><input id="m2" class="f" type="email" value="n•••••@gmail.com" autocomplete="email"><p class="help" style="margin-top: 6px">Your member email. The seller panel is added to this account.</p></div>
-                <div><label class="lab" for="m3">Mobile number</label><input id="m3" class="f" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="tel"></div>
-                <div><label class="lab" for="m4">NID number</label><input id="m4" class="f" inputmode="numeric" placeholder="10 or 17 digits"><p class="help" style="margin-top: 6px">Only the Fundsment review team sees this.</p></div>
-              </div>
-              <div style="max-width: 360px"><label class="lab" for="m5">Referred by <span class="k" style="font-weight: 400">(optional)</span></label><input id="m5" class="f" placeholder="Member card number, e.g. FM-000012"></div>
-            </div>
-          </sc-if>
-          <sc-if value="{{is2}}" hint-placeholder-val="{{ false }}">
+          <div class="if" data-if="is2" hidden="">
             <div style="display: flex; flex-direction: column; gap: 20px">
               <h2 class="h2">Your store</h2>
               <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))">
@@ -254,17 +246,17 @@
               </div>
               <div><label class="lab" for="s4">About your store</label><textarea id="s4" class="f" placeholder="A few lines about your products"></textarea></div>
             </div>
-          </sc-if>
-          <sc-if value="{{is3}}" hint-placeholder-val="{{ false }}">
+          </div>
+          <div class="if" data-if="is3" hidden="">
             <div style="display: flex; flex-direction: column; gap: 16px">
               <h2 class="h2">Check and send</h2>
               <div class="note">Fundsment reviews every seller before the store opens. You'll get a notification when it's decided.</div>
               <label style="display: flex; gap: 12px; align-items: flex-start; cursor: pointer; line-height: 1.5"><input type="checkbox" style="width: 22px; height: 22px; margin: 1px 0 0; accent-color: #0B6E4F; flex: none"><span>I agree to the seller terms and confirm the details are correct.</span></label>
             </div>
-          </sc-if>
+          </div>
           <div class="between" style="padding-top: 20px; border-top: 1px solid #E3E9E4">
-            <button class="btn2" onClick="{{back}}" disabled="{{first}}">Back</button>
-            <button class="btn" onClick="{{next}}">{{nextLabel}}</button>
+            <button class="btn2" data-on-click="back" data-a-disabled="first" disabled="">Back</button>
+            <button class="btn" data-on-click="next"><span data-t="nextLabel">Continue</span></button>
           </div>
         </section>
 
@@ -277,9 +269,87 @@
     </main>
   </div>
 </div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
-class Component extends DCLogic {
+</div>
+<script>
+/* Fundsment redesign: page behaviour.
+ * The page is plain HTML. Elements carry small data-* hooks:
+ *   data-if="key"         shown when the value is true (hidden otherwise)
+ *   data-t="key"          text content
+ *   data-a-NAME="key"     attribute NAME (value, disabled, checked, style, ...);
+ *                         a leading "~" means a text pattern with {{key}} parts
+ *   data-on-EVENT="key"   calls the function at key on that event
+ *   data-each="key"       a list that can grow; its [data-proto] row is copied
+ * `screen` (defined below this file) returns the current values. */
+(function () {
+  'use strict';
+  const BOOL = { disabled: 1, checked: 1, selected: 1, hidden: 1, readonly: 1, required: 1 };
+  const get = (o, p) => p.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
+  const str = (v) => (v == null || v === false ? '' : String(v));
+  const fill = (t, v) => t.replace(/\{\{([\w$.#]+)\}\}/g, (_, p) => str(get(v, p)));
+  const on = (v) => !!v && v !== 'false';
+  let current = {};
+
+  function reindex(node, list, i) {
+    const from = list + '.#';
+    const to = list + '.' + i;
+    [node, ...node.querySelectorAll('*')].forEach((el) => {
+      for (const a of Array.from(el.attributes)) {
+        if (a.name.startsWith('data-') && a.value.includes(from)) el.setAttribute(a.name, a.value.split(from).join(to));
+      }
+    });
+  }
+
+  function bind(root, v) {
+    current = v;
+    root.querySelectorAll('[data-each]').forEach((box) => {
+      const list = get(v, box.getAttribute('data-each')) || [];
+      const proto = box.querySelector(':scope > [data-proto]');
+      const rows = Array.from(box.children).filter((c) => c !== proto);
+      if (!proto || rows.length === list.length) return;
+      rows.forEach((r) => r.remove());
+      list.forEach((_, i) => {
+        const row = proto.cloneNode(true);
+        row.removeAttribute('data-proto'); row.hidden = false;
+        reindex(row, box.getAttribute('data-each'), i);
+        box.appendChild(row);
+      });
+    });
+    const live = (el) => !el.closest('[data-proto]');
+    root.querySelectorAll('[data-if]').forEach((el) => { if (live(el)) el.hidden = !on(get(v, el.getAttribute('data-if'))); });
+    root.querySelectorAll('[data-t]').forEach((el) => { if (live(el)) { const s = str(get(v, el.getAttribute('data-t'))); if (el.textContent !== s) el.textContent = s; } });
+    root.querySelectorAll('*').forEach((el) => {
+      if (!live(el)) return;
+      for (const a of Array.from(el.attributes)) {
+        if (a.name.startsWith('data-a-')) {
+          const name = a.name.slice(7);
+          const val = a.value[0] === '~' ? fill(a.value.slice(1), v) : get(v, a.value);
+          if (BOOL[name]) { el[name] = on(val); el.toggleAttribute(name, on(val)); }
+          else if (name === 'value') { if (el.value !== str(val)) el.value = str(val); }
+          else if (el.getAttribute(name) !== str(val)) el.setAttribute(name, str(val));
+        } else if (a.name.startsWith('data-on-') && !el['_on_' + a.name]) {
+          el['_on_' + a.name] = true;
+          const key = a.name;
+          el.addEventListener(a.name.slice(8), (e) => { const f = get(current, el.getAttribute(key)); if (typeof f === 'function') f(e); });
+        }
+      }
+    });
+  }
+
+  // The page's own logic: a class with `state`, `setState` and `renderVals()`.
+  window.FundsmentPage = function (Screen) {
+    const root = document.getElementById('screen');
+    const page = new Screen({});
+    page.setState = function (patch) {
+      Object.assign(this.state, typeof patch === 'function' ? patch(this.state) : patch);
+      bind(root, this.renderVals());
+    };
+    bind(root, page.renderVals());
+  };
+})();
+
+/* This page's logic */
+class PageLogic { constructor(props) { this.props = props || {}; this.state = {}; } }
+class Screen extends PageLogic {
   constructor(p) { super(p); this.state = { step: 1 }; }
   renderVals() {
     const st = this.state.step;
@@ -297,101 +367,7 @@ class Component extends DCLogic {
     };
   }
 }
+FundsmentPage(Screen);
 </script>
-</template>
-<template data-dc="Topbar">
-<x-dc>
-<helmet>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<style>body{margin:0}</style>
-</helmet>
-<header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 32px; background: #FFFFFF; border-bottom: 1px solid #E3E9E4; flex-wrap: wrap; font-family: Inter, system-ui, sans-serif; color: #10231C">
-  <a href="Main.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: #10231C">
-    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#0B6E4F"></circle><path d="M16 24V13M16 17c-4 0-6-3-6-6 4 0 6 2 6 6zM16 15c0-4 2-6 6-6 0 3-2 6-6 6z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-    <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.02em">Fundsment</span>
-  </a>
-  <div style="display: flex; align-items: center; gap: 8px">
-    <a href="Notifications.html" aria-label="Notifications, 2 unread" style="position: relative; width: 44px; height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid #E3E9E4; display: grid; place-items: center">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3D4F47" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg>
-      <span style="position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 4px; background: #C2410C"></span>
-    </a>
-    <a href="Card.html" style="display: flex; align-items: center; gap: 10px; height: 44px; box-sizing: border-box; padding: 0 12px 0 6px; border-radius: 12px; border: 1px solid #E3E9E4; text-decoration: none; color: #10231C">
-      <span style="width: 32px; height: 32px; border-radius: 10px; background: #DCEFE5; color: #0B6E4F; display: grid; place-items: center; font-weight: 600">N</span>
-      <span style="font-weight: 500">Nusrat</span>
-    </a>
-  </div>
-</header>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":70}}'>
-class Component extends DCLogic {
-  renderVals() { return {}; }
-}
-</script>
-</template>
-<template data-dc="Nav">
-<x-dc>
-<helmet>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<style>body{margin:0}</style>
-</helmet>
-<nav aria-label="Main" style="display: flex; flex-direction: column; gap: 18px; font-family: Inter, system-ui, sans-serif; color: #10231C; font-size: 15px">
-  <sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
-    <div style="display: flex; flex-direction: column; gap: 2px">
-      <p style="margin: 0 0 6px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6B63">{{g.title}}</p>
-      <sc-for list="{{g.items}}" as="it" hint-placeholder-count="4">
-        <a href="{{it.href}}" aria-current="{{it.cur}}" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; {{it.style}}">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.d}}"></path></svg>
-          <span>{{it.label}}</span>
-        </a>
-      </sc-for>
-    </div>
-  </sc-for>
-</nav>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","paydue","pay","dues","history","profit","withdraw","qard","invest","fund","nav","assoc","board","shop","refer","merchant","card","notes","guide"],"default":"home"},"$preview":{"width":260,"height":1040}}'>
-class Component extends DCLogic {
-  renderVals() {
-    const a = this.props.active ?? 'home';
-    const I = {
-      home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
-      paydue: 'M3 7h18v12H3zM3 11h18M16 15h2',
-      pay: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8v8M8 12h8',
-      dues: 'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4',
-      history: 'M4 6h16M4 12h16M4 18h10',
-      profit: 'M3 17l6-6 4 4 8-8M15 7h6v6',
-      withdraw: 'M12 3v12M7 10l5 5 5-5M5 21h14',
-      qard: 'M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z',
-      invest: 'M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6',
-      fund: 'M4 20V10M10 20V4M16 20v-8M22 20H2',
-      nav: 'M3 3v18h18M7 15l4-4 3 3 6-6',
-      assoc: 'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',
-      board: 'M4 4h16v16H4zM4 9h16M9 9v11',
-      shop: 'M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0',
-      refer: 'M15 8a3 3 0 1 0 0-.01M6 15a3 3 0 1 0 0-.01M18 18a3 3 0 1 0 0-.01M8.6 13.5l6.8-4M8.6 16.5l6.8 2',
-      merchant: 'M3 9l2-5h14l2 5M4 9v11h16V9M9 20v-6h6v6',
-      card: 'M3 6h18v13H3zM3 10h18M7 15h4',
-      notes: 'M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0',
-      guide: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6M12 17v.01'
-    };
-    const G = [
-      ['Your money', [['home', 'Overview', 'Main'], ['paydue', 'Pay dues', 'Pay'], ['pay', 'Record a payment', 'Submit'], ['dues', 'Dues', 'Dues'], ['history', 'Payment history', 'History'], ['profit', 'Profit', 'Profit'], ['withdraw', 'Withdraw profit', 'Withdraw']]],
-      ['Borrow & grow', [['qard', 'Qard-e-Hasana', 'Qard'], ['invest', 'Request investment', 'Invest']]],
-      ['Community fund', [['fund', 'Fund & ledger', 'Fund'], ['nav', 'NAV history', 'NavHistory'], ['assoc', 'Association profit', 'AssocProfit'], ['board', 'Investment board', 'Board']]],
-      ['Shop', [['shop', 'Shop', 'Shop'], ['refer', 'Shop referrals', 'Referrals'], ['merchant', 'Become a merchant', 'Merchant']]],
-      ['You', [['card', 'Member card', 'Card'], ['notes', 'Notifications', 'Notifications'], ['guide', 'Guide', 'Guide']]]
-    ];
-    const groups = G.map(([title, list]) => ({
-      title,
-      items: list.map(([id, label, file]) => {
-        const on = id === a;
-        return { label, href: file + '.html', d: I[id], cur: on ? 'page' : 'false',
-          style: on ? 'background:#DCEFE5;color:#0B6E4F;font-weight:600' : 'color:#3D4F47;font-weight:500' };
-      })
-    }));
-    return { groups };
-  }
-}
-</script>
-</template>
 </body>
 </html>

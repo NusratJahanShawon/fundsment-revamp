@@ -3,8 +3,8 @@
 A clickable preview of the new Fundsment design: every member, fund, shop and public screen.
 Nothing in it is saved or sent anywhere.
 
-The ready-to-host site is in `docs/`: plain HTML, CSS and JavaScript. Every page already contains its
-full content (it reads fine even with JavaScript off); `lite.js` only makes buttons and forms work.
+The website is in `docs/`. Each page is one self-contained HTML file: its CSS is built in, and pages with
+forms or tabs carry a small plain-JavaScript script. A page looks right even if you open or send it on its own.
 Open **`index.html`** (or `docs/index.html`) in a browser to look around.
 
 > Don't open the files in `design/screens/` directly: they are the design source and only show
@@ -31,8 +31,8 @@ beyond the fund's own members.
 node site-src/build.mjs
 ```
 
-This rebuilds `docs/` from `design/screens/*.dc.html` and `design/fs.css`, and pre-renders every page
-with a local Chrome or Edge (set `CHROME=<path>` if it isn't found). Commit and push `docs/`
+This rebuilds every page in `docs/` from `design/screens/*.dc.html` and `design/fs.css`, using a local Chrome
+or Edge to render each page once (set `CHROME=<path>` if it isn't found). Commit and push `docs/`
 and GitHub Pages updates on its own.
 
 ## Preview locally

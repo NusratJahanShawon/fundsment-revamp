@@ -23,14 +23,17 @@ If the artifact is edited, download again rather than editing both by hand.
 
 ### Shareable site (`docs/`, GitHub Pages)
 
-- `docs/` is **generated**: run `node site-src/build.mjs` after any change to `design/`, and commit
-  the result. Never edit `docs/` by hand.
-- `site-src/lite.js` is a small renderer written for this repo. It supports exactly what the screens use:
-  `{{path}}` holes, `sc-if`, `sc-for`, `dc-import` with props, `<helmet>`, and `setState`. If a screen
-  starts using another canvas feature, extend `lite.js` too.
+- `docs/` is **generated**: run `node site-src/build.mjs` after any change to `design/`, and commit the
+  result. Never edit `docs/` by hand.
+- Each `docs/<Page>.html` is self-contained: pre-rendered HTML (Topbar and Nav included), `fs.css` plus the
+  page's own styles in a `<style>` tag, and, for pages with state, one inline `<script>`.
+- How it's built: `site-src/lite.js` runs only at build time, in headless Chrome, with `?export`. For pages with
+  `setState`, it renders every `sc-if` branch (inactive ones `hidden`) and marks dynamic values with
+  `data-if`, `data-t`, `data-a-*`, `data-on-*` and `data-each` hooks.
+- In the browser, `site-src/bind.js` (inlined into the page) runs the page's own `renderVals()` logic, renamed
+  `class Screen extends PageLogic`, and pushes the values into those hooks. No templates ship to the browser.
 - `site-src/index.html` is the landing page listing all screens; add new screens to it.
-- The build pre-renders each page in headless Chrome and embeds each screen's source plus Topbar and Nav
-  as `<template data-dc>` blocks, so pages need no fetch and work from `file://`.
+- If a screen starts using another canvas feature, extend both `lite.js` (export) and `bind.js`.
 
 ### About the `.dc.html` files
 - They are **not** standalone web pages. They run inside the design-canvas runtime: `<x-dc>`,
