@@ -53,6 +53,10 @@ textarea.f{height:110px;padding:12px 14px;resize:vertical}
 .slot{background:#ECE5DA;color:#6B5D52;font-size:13px;display:grid;place-items:center;border-radius:14px}
 
 button:disabled{opacity:.45;cursor:not-allowed}
+
+/* Member layout: the top bar stays put and the side menu scrolls on its own */
+.side{flex:1 1 220px;max-width:260px;position:sticky;top:93px;align-self:flex-start;max-height:calc(100vh - 109px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#D4C4B0 transparent;padding-right:4px;box-sizing:border-box}
+@media (max-width:860px){.side{position:static;max-width:none;max-height:none;overflow:visible;padding-right:0}}
 body{margin:0}
 
 </style>

@@ -53,9 +53,14 @@ textarea.f{height:110px;padding:12px 14px;resize:vertical}
 .slot{background:#ECE5DA;color:#6B5D52;font-size:13px;display:grid;place-items:center;border-radius:14px}
 
 button:disabled{opacity:.45;cursor:not-allowed}
+
+/* Member layout: the top bar stays put and the side menu scrolls on its own */
+.side{flex:1 1 220px;max-width:260px;position:sticky;top:93px;align-self:flex-start;max-height:calc(100vh - 109px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#D4C4B0 transparent;padding-right:4px;box-sizing:border-box}
+@media (max-width:860px){.side{position:static;max-width:none;max-height:none;overflow:visible;padding-right:0}}
 body{margin:0}
 .pc{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:#372A23;background:#FFFFFF;border:1px solid #E6DDD0;border-radius:18px;padding:12px;min-width:0}
 .pc:hover{border-color:#55684A;color:#372A23}
+body{margin:0}
 .if,.each,.it{display:contents}.if[hidden],.it[hidden],[data-proto]{display:none!important}
 </style>
 </head>
@@ -63,11 +68,159 @@ body{margin:0}
 <div id="screen">
 
 <div class="app">
-  <header style="display: flex; align-items: center; gap: 16px; padding: 12px 32px; background: #FFFFFF; border-bottom: 1px solid #E6DDD0; flex-wrap: wrap">
-    <a href="Main.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: #372A23">
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#55684A"></circle><path d="M16 24V13M16 17c-4 0-6-3-6-6 4 0 6 2 6 6zM16 15c0-4 2-6 6-6 0 3-2 6-6 6z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-      <span class="disp" style="font-weight: 800; font-size: 20px">Fundsment</span><span class="chip tag" style="font-size: 12px">Shop</span>
+  
+
+<header style="position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 32px; background: #FFFFFF; border-bottom: 1px solid #E6DDD0; flex-wrap: wrap; font-family: Inter, system-ui, sans-serif; color: #372A23">
+  <a href="Main.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: #372A23">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#55684A"></circle><path d="M16 24V13M16 17c-4 0-6-3-6-6 4 0 6 2 6 6zM16 15c0-4 2-6 6-6 0 3-2 6-6 6z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    <span style="font-family: 'Fraunces', Georgia, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.02em">Fundsment</span>
+  </a>
+  <div style="display: flex; align-items: center; gap: 8px">
+    <a href="Notifications.html" aria-label="Notifications, 2 unread" style="position: relative; width: 44px; height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid #E6DDD0; display: grid; place-items: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4E4038" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg>
+      <span style="position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 4px; background: #C2410C"></span>
     </a>
+    <a href="Card.html" style="display: flex; align-items: center; gap: 10px; height: 44px; box-sizing: border-box; padding: 0 12px 0 6px; border-radius: 12px; border: 1px solid #E6DDD0; text-decoration: none; color: #372A23">
+      <span style="width: 32px; height: 32px; border-radius: 10px; background: #E4EADC; color: #55684A; display: grid; place-items: center; font-weight: 600">N</span>
+      <span style="font-weight: 500">Nusrat</span>
+    </a>
+  </div>
+</header>
+
+  <div class="wrap">
+    <div class="side">
+
+<nav aria-label="Main" style="display: flex; flex-direction: column; gap: 18px; font-family: Inter, system-ui, sans-serif; color: #372A23; font-size: 15px">
+  
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <p style="margin: 0 0 6px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6B5D52">Your money</p>
+      
+        <a href="Main.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>
+          <span>Overview</span>
+        </a>
+      
+        <a href="Pay.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v12H3zM3 11h18M16 15h2"></path></svg>
+          <span>Pay dues</span>
+        </a>
+      
+        <a href="Submit.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8v8M8 12h8"></path></svg>
+          <span>Record a payment</span>
+        </a>
+      
+        <a href="Dues.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"></path></svg>
+          <span>Dues</span>
+        </a>
+      
+        <a href="History.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
+          <span>Payment history</span>
+        </a>
+      
+        <a href="Profit.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"></path></svg>
+          <span>Profit</span>
+        </a>
+      
+        <a href="Withdraw.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
+          <span>Withdraw profit</span>
+        </a>
+      
+    </div>
+  
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <p style="margin: 0 0 6px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6B5D52">Borrow &amp; grow</p>
+      
+        <a href="Qard.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"></path></svg>
+          <span>Qard-e-Hasana</span>
+        </a>
+      
+        <a href="Invest.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"></path></svg>
+          <span>Request investment</span>
+        </a>
+      
+    </div>
+  
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <p style="margin: 0 0 6px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6B5D52">Community fund</p>
+      
+        <a href="Fund.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"></path></svg>
+          <span>Fund &amp; ledger</span>
+        </a>
+      
+        <a href="NavHistory.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 6-6"></path></svg>
+          <span>NAV history</span>
+        </a>
+      
+        <a href="AssocProfit.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+          <span>Association profit</span>
+        </a>
+      
+        <a href="Board.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M9 9v11"></path></svg>
+          <span>Investment board</span>
+        </a>
+      
+    </div>
+  
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <p style="margin: 0 0 6px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6B5D52">Shop</p>
+      
+        <a href="Shop.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; background:#E4EADC;color:#55684A;font-weight:600">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"></path></svg>
+          <span>Shop</span>
+        </a>
+      
+        <a href="Referrals.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8a3 3 0 1 0 0-.01M6 15a3 3 0 1 0 0-.01M18 18a3 3 0 1 0 0-.01M8.6 13.5l6.8-4M8.6 16.5l6.8 2"></path></svg>
+          <span>Shop referrals</span>
+        </a>
+      
+        <a href="Merchant.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M9 20v-6h6v6"></path></svg>
+          <span>Become a merchant</span>
+        </a>
+      
+    </div>
+  
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <p style="margin: 0 0 6px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6B5D52">You</p>
+      
+        <a href="Card.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v13H3zM3 10h18M7 15h4"></path></svg>
+          <span>Member card</span>
+        </a>
+      
+        <a href="Notifications.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"></path></svg>
+          <span>Notifications</span>
+        </a>
+      
+        <a href="Guide.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6M12 17v.01"></path></svg>
+          <span>Guide</span>
+        </a>
+      
+        <a href="SignIn.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px; border-radius: 10px; text-decoration: none; color:#4E4038;font-weight:500">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l-4-4 4-4M6 12h10"></path></svg>
+          <span>Sign out</span>
+        </a>
+      
+    </div>
+  
+</nav>
+</div>
+    <main class="main">
+      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E6DDD0">
     <div style="flex: 1 1 280px; position: relative">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B5D52" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 14px; top: 13px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
       <input class="f" aria-label="Search the shop" placeholder="Search products or shops" style="height: 44px; padding-left: 42px; border-radius: 99px; background: #F7F7F0; border-color: #E6DDD0">
@@ -77,10 +230,11 @@ body{margin:0}
       <a class="btn2" href="#" style="height: 44px; border: 0">My orders</a>
       <a class="btn2" href="#" style="height: 44px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"></path></svg>Cart · 0</a>
     </nav>
-  </header>
+      </div>
 
-  <div style="max-width: 720px; margin: 0 auto; padding: 48px 32px 64px; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box">
+  <div style="max-width: 720px; display: flex; flex-direction: column; gap: 24px">
     <div>
+      <a href="Shop.html" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Back to the shop</a>
       <h1 class="h1">Track your order</h1>
       <p class="lead">Use the order code from your checkout page or SMS, and the mobile number you ordered with.</p>
     </div>
@@ -122,6 +276,8 @@ body{margin:0}
     </div>
 
     <p style="margin: 0; color: #6B5D52">Have an account? <a href="#" style="font-weight: 600">See all your orders</a></p>
+  </div>
+    </main>
   </div>
 </div>
 </div>
@@ -222,5 +378,6 @@ class Screen extends PageLogic {
 }
 FundsmentPage(Screen);
 </script>
+<script>(function(){var s=document.querySelector(".side"),a=s&&s.querySelector("[aria-current=page]");if(a&&a.offsetTop+a.offsetHeight>s.clientHeight)s.scrollTop=a.offsetTop-s.clientHeight/2;})();</script>
 </body>
 </html>

@@ -57,6 +57,8 @@ const browser = [process.env.CHROME,
   '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].filter(Boolean).find((p) => existsSync(p));
 if (!browser) throw new Error('No Chrome or Edge found. Set CHROME=<path to the browser> and run again.');
 
+// Opens the side menu scrolled so the current page is in view.
+const SIDE_JS = `\n<script>(function(){var s=document.querySelector(".side"),a=s&&s.querySelector("[aria-current=page]");if(a&&a.offsetTop+a.offsetHeight>s.clientHeight)s.scrollTop=a.offsetTop-s.clientHeight/2;})();</script>`;
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript' };
 const server = http.createServer((q, r) => {
   const p = join(tmp, decodeURIComponent(q.url.split('?')[0]));
@@ -105,7 +107,7 @@ ${meta.interactive ? HOOK_CSS : ''}
 </style>
 </head>
 <body>
-<div id="screen">${body}</div>${script}
+<div id="screen">${body}</div>${script}${body.includes("class=\"side\"") ? SIDE_JS : ""}
 </body>
 </html>
 `);

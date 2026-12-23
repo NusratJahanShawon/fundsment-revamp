@@ -54,6 +54,17 @@ If the artifact is edited, download again rather than editing both by hand.
 | Public site | Home, Become a member (`Apply`), Get investment (`ApplyInvest`), Guide |
 | Shared parts | `Topbar`, `Nav` (side menu, prop `active` picks the highlighted item) |
 
+## Page layouts (keep every page in one of these)
+
+- **Public, before sign-in:** Home, SignIn, Apply, ApplyInvest. Their own header; the logo always goes to Home,
+  and each has a way back (Home, or Sign in).
+- **Member app, after sign-in:** every other page, including Record a payment, Shop and Track order. All use
+  `Topbar` + `<div class="side"><dc-import name="Nav" active="...">` + `<main class="main">`, so the menu never
+  disappears. The top bar is sticky and `.side` is sticky with its own scroll (see fs.css); the build adds a tiny
+  script that scrolls the menu to the current item. Pages without their own menu entry (Track) mark their parent
+  (`shop`) as active and add a "Back to ..." link above the title.
+- **Phone** is a mock-up for the screen list only, not a real page.
+
 ## Design system
 
 - **Colours (earthy palette):** Cocoa `#372A23` (text, dark panels), Dusty Olive `#6A7E59`
