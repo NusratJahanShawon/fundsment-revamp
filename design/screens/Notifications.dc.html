@@ -32,11 +32,11 @@
 
       <section class="card" style="padding: 0">
         <sc-for list="{{items}}" as="n" hint-placeholder-count="2">
-          <article style="display: flex; gap: 14px; padding: 20px 24px; border-bottom: 1px solid var(--l-EEE6D1); {{n.bg}}">
+          <article style="display: flex; gap: 14px; padding: 20px 24px; border-bottom: 1px solid var(--l-EEF2EF); {{n.bg}}">
             <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.d}}"></path></svg></span>
             <div style="flex: 1; min-width: 0">
               <div class="between"><p style="margin: 0; font-weight: 600">{{n.title}}</p><span class="k">{{n.when}}</span></div>
-              <p style="margin: 4px 0 0; color: var(--t-3A4232); line-height: 1.5">{{n.body}}</p>
+              <p style="margin: 4px 0 0; color: var(--t-3D4F47); line-height: 1.5">{{n.body}}</p>
               <a href="{{n.href}}" style="display: inline-block; margin-top: 8px; font-weight: 600; font-size: 14px">{{n.cta}}</a>
             </div>
             <sc-if value="{{n.unread}}" hint-placeholder-val="{{ true }}"><span aria-label="Unread" style="flex: none; width: 10px; height: 10px; margin-top: 6px; border-radius: 5px; background: var(--b-C2410C)"></span></sc-if>
@@ -52,7 +52,7 @@ class Component extends DCLogic {
   constructor(p) { super(p); this.state = { read: false }; }
   renderVals() {
     const u = !this.state.read;
-    const bg = u ? 'background:var(--b-F9F5EC)' : 'background:var(--b-FFFFFF)';
+    const bg = u ? 'background:var(--b-F6FBF8)' : 'background:var(--b-FFFFFF)';
     return {
       readAll: () => this.setState({ read: true }),
       items: [

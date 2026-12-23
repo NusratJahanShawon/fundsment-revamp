@@ -22,7 +22,7 @@
         <p class="lead">Monthly contributions you haven't paid yet. Pay outside the app, then record the payment with your receipt.</p>
       </div>
 
-      <div style="display: inline-flex; gap: 4px; padding: 4px; background: var(--b-E8E0CB); border-radius: 12px; align-self: flex-start" role="tablist" aria-label="Show">
+      <div style="display: inline-flex; gap: 4px; padding: 4px; background: var(--b-E6EDE8); border-radius: 12px; align-self: flex-start" role="tablist" aria-label="Show">
         <button role="tab" aria-selected="{{aSel}}" onClick="{{showNone}}" style="height: 40px; padding: 0 16px; border: 0; border-radius: 9px; font: inherit; font-weight: 600; cursor: pointer; {{aStyle}}">Your dues today</button>
         <button role="tab" aria-selected="{{bSel}}" onClick="{{showSome}}" style="height: 40px; padding: 0 16px; border: 0; border-radius: 9px; font: inherit; font-weight: 600; cursor: pointer; {{bStyle}}">Example: with missed months</button>
       </div>
@@ -31,7 +31,7 @@
         <section class="card" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 56px 24px">
           <span class="ic" style="width: 64px; height: 64px; border-radius: 20px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></span>
           <h2 class="h2" style="font-size: 24px">You're all caught up</h2>
-          <p style="margin: 0; color: var(--t-5B6350); max-width: 420px; line-height: 1.5">No missed monthly payments. Paying on time means your money starts earning with the next investment.</p>
+          <p style="margin: 0; color: var(--t-5B6B63); max-width: 420px; line-height: 1.5">No missed monthly payments. Paying on time means your money starts earning with the next investment.</p>
           <div class="row" style="gap: 10px; justify-content: center; margin-top: 8px">
             <a class="btn2" href="History.dc.html">See payment history</a>
             <a class="btn" href="Submit.dc.html">Make an extra payment</a>
@@ -74,7 +74,7 @@ class Component extends DCLogic {
   constructor(p) { super(p); this.state = { some: false }; }
   renderVals() {
     const s = this.state.some;
-    const on = 'background:var(--b-FFFFFF);color:var(--t-0C1707);box-shadow:0 1px 2px rgba(0,0,0,0.08)', off = 'background:transparent;color:var(--t-3A4232)';
+    const on = 'background:var(--b-FFFFFF);color:var(--t-10231C);box-shadow:0 1px 2px rgba(0,0,0,0.08)', off = 'background:transparent;color:var(--t-3D4F47)';
     return { none: !s, some: s, aSel: s ? 'false' : 'true', bSel: s ? 'true' : 'false', aStyle: s ? off : on, bStyle: s ? on : off,
       showNone: () => this.setState({ some: false }), showSome: () => this.setState({ some: true }) };
   }

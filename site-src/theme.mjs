@@ -24,15 +24,15 @@ const files = [join(root, 'design', 'fs.css'), join(root, 'site-src', 'index.htm
 
 // Hand-picked night colours. Key: role + day hex.
 const OVERRIDE = {
-  'b-FAF5EF': '#0B1209', // page
-  'b-FFFFFF': '#151F11', // cards, inputs, top bar
-  'b-0C1707': '#1C2B15', // dark panels sit a step above the cards
-  'b-4A612F': '#5C7838', // primary buttons, a little brighter at night
-  'b-3A4D24': '#4A612F', // button hover
-  't-0C1707': '#ECEFE4', // body text
-  't-4A612F': '#A9C27A', // links and olive text
-  't-3A4D24': '#BCD093',
-  'l-D8CCAE': '#3A4A30', // input borders
+  'b-F4F6F2': '#0A1512', // page
+  'b-FFFFFF': '#11201B', // cards, inputs, top bar
+  'b-0E3B2E': '#0E3B2E', // dark panels (re-set inside .dark below)
+  'b-0B6E4F': '#12875F', // primary buttons, a little brighter at night
+  'b-08513A': '#0B6E4F', // button hover
+  't-10231C': '#E6EFEA', // body text
+  't-0B6E4F': '#6FD3A6', // links and green text
+  't-08513A': '#8EDDB9',
+  'l-CBD6CF': '#2E4A40', // input borders
 };
 
 const hsl = (h) => {
@@ -54,7 +54,7 @@ function nightOf(role, h) {
   const [H, S, L] = hsl(h);
   if (role === 'b') {
     // light fills -> dark tints; status colours (strongly tinted) keep their hue, cream and white become olive-grey
-    if (L > 0.55) return S > 0.6 && L < 0.97 ? hex([H, 0.35, 0.10 + (1 - L) * 0.45]) : hex([95, 0.2, 0.10 + (1 - L) * 0.45]);
+    if (L > 0.55) return S > 0.6 && L < 0.97 ? hex([H, 0.35, 0.10 + (1 - L) * 0.45]) : hex([155, 0.2, 0.10 + (1 - L) * 0.45]);
     if (L < 0.15) return hex([H, S, L + 0.08]);                             // dark panels -> a step lighter
     return '#' + h;                                                         // buttons and bars keep their colour
   }
@@ -62,7 +62,7 @@ function nightOf(role, h) {
     if (L < 0.6) return hex([H, Math.min(S, 0.55), 0.93 - L * 0.5]);       // dark text -> light text
     return '#' + h;                                                         // light text already sits on dark
   }
-  if (L > 0.6) return hex([95, 0.14, 0.2 + (1 - L) * 0.3]);                 // lines
+  if (L > 0.6) return hex([155, 0.14, 0.2 + (1 - L) * 0.3]);                 // lines
   return '#' + h;
 }
 
@@ -95,19 +95,20 @@ const night = keys.map(k => `--${k}:${nightOf(k[0], k.slice(2))}`).join(';');
 const svgRules = [...svg.keys()].sort().map(k => {
   const [attr, h] = k.split('|');
   // The logo keeps its olive circle at night; other icon colours follow the text rule.
-  const n = attr === 'fill' && h === '4A612F' ? '#' + h : nightOf('t', h);
+  const n = attr === 'fill' && h === '0B6E4F' ? '#' + h : nightOf('t', h);
   return n === '#' + h ? '' : `html[data-theme=dark] [${attr}="#${h}" i]{${attr}:${n}}`;
 }).filter(Boolean).join('\n');
 
 const block = `${START}
 :root{${day}}
 html[data-theme=dark]{color-scheme:dark;${night}}
-html[data-theme=dark] .dark{${day};background:#101A0B;box-shadow:inset 0 0 0 1px #2A3A20}
-html[data-theme=dark] .dark.olive{background:#2E4020}
+html[data-theme=dark] .dark{${day};background:#0C2C22;box-shadow:inset 0 0 0 1px #1F4A3B}
 ${svgRules}
-.themebtn{width:44px;height:44px;box-sizing:border-box;border-radius:12px;border:1px solid var(--l-E6DDC6);background:transparent;color:inherit;display:inline-grid;place-items:center;cursor:pointer;padding:0;flex:none}
+.themebtn{height:44px;box-sizing:border-box;padding:0 14px;border-radius:12px;border:1px solid var(--l-E3E9E4);background:transparent;color:inherit;display:inline-flex;align-items:center;cursor:pointer;flex:none;font:inherit;font-size:14px;font-weight:600}
+.themebtn>span{display:inline-flex;align-items:center;gap:7px}
+.themebtn:hover{background:var(--b-EEF2EF)}
 .themebtn .sun,html[data-theme=dark] .themebtn .moon{display:none}
-html[data-theme=dark] .themebtn .sun{display:block}
+html[data-theme=dark] .themebtn .sun{display:inline-flex}
 ${END}`;
 
 const css = join(root, 'design', 'fs.css');

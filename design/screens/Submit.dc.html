@@ -11,17 +11,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:var(--b-FAF5EF)}
-a{color:var(--t-4A612F)}a:hover{color:var(--t-3A4D24)}
+body{margin:0;background:var(--b-F4F6F2)}
+a{color:var(--t-0B6E4F)}a:hover{color:var(--t-08513A)}
 .num{font-variant-numeric:tabular-nums}
-.f{width:100%;box-sizing:border-box;height:52px;padding:0 16px;border:1.5px solid var(--l-D8CCAE);border-radius:12px;font:inherit;font-size:17px;color:var(--t-0C1707);background:var(--b-FFFFFF)}
-.f:focus{outline:none;border-color:var(--l-4A612F);box-shadow:0 0 0 4px var(--l-E6EBD6)}
-.btn:disabled{background:var(--b-CDCDB4);cursor:not-allowed}
+.f{width:100%;box-sizing:border-box;height:52px;padding:0 16px;border:1.5px solid var(--l-CBD6CF);border-radius:12px;font:inherit;font-size:17px;color:var(--t-10231C);background:var(--b-FFFFFF)}
+.f:focus{outline:none;border-color:var(--l-0B6E4F);box-shadow:0 0 0 4px var(--l-DCEFE5)}
+.btn:disabled{background:var(--b-B7C6BE);cursor:not-allowed}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.drop:focus-within{border-color:var(--l-4A612F);box-shadow:0 0 0 4px var(--l-E6EBD6)}
+.drop:focus-within{border-color:var(--l-0B6E4F);box-shadow:0 0 0 4px var(--l-DCEFE5)}
 </style>
 </helmet>
-<div style="min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: var(--t-0C1707); background: var(--b-FAF5EF)">
+<div style="min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: var(--t-10231C); background: var(--b-F4F6F2)">
   <dc-import name="Topbar" hint-size="100%,69px"></dc-import>
   <div class="wrap">
     <div class="side"><dc-import name="Nav" active="pay" hint-size="100%,960px"></dc-import></div>
@@ -29,7 +29,7 @@ a{color:var(--t-4A612F)}a:hover{color:var(--t-3A4D24)}
 
   <div>
     <h1 style="margin: 0; font-family: 'Fraunces', Georgia, sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -0.02em">Record a payment</h1>
-    <p style="margin: 8px 0 28px; color: var(--t-5B6350); font-size: 16px; line-height: 1.5; max-width: 640px">Already sent money by bKash, Nagad, bank or cash? Tell us about it here. An admin checks your receipt, then it's added to your savings.</p>
+    <p style="margin: 8px 0 28px; color: var(--t-5B6B63); font-size: 16px; line-height: 1.5; max-width: 640px">Already sent money by bKash, Nagad, bank or cash? Tell us about it here. An admin checks your receipt, then it's added to your savings.</p>
 
     <ol aria-label="Steps" style="list-style: none; margin: 0 0 24px; padding: 0; display: flex; gap: 8px; flex-wrap: wrap">
       <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
@@ -38,7 +38,7 @@ a{color:var(--t-4A612F)}a:hover{color:var(--t-3A4D24)}
     </ol>
 
     <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
-      <section style="flex: 999 1 520px; min-width: 0; padding: 32px; background: var(--b-FFFFFF); border: 1px solid var(--l-E6DDC6); border-radius: 20px; box-sizing: border-box">
+      <section style="flex: 999 1 520px; min-width: 0; padding: 32px; background: var(--b-FFFFFF); border: 1px solid var(--l-E3E9E4); border-radius: 20px; box-sizing: border-box">
 
         <sc-if value="{{is1}}" hint-placeholder-val="{{ true }}">
           <div style="display: flex; flex-direction: column; gap: 26px">
@@ -48,16 +48,16 @@ a{color:var(--t-4A612F)}a:hover{color:var(--t-3A4D24)}
                 <sc-for list="{{periods}}" as="p" hint-placeholder-count="2">
                   <button type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="box-sizing: border-box; {{p.style}}">
                     <span style="font-weight: 600; font-size: 16px">{{p.label}}</span>
-                    <span style="font-size: 14px; color: var(--t-5B6350)">{{p.sub}}</span>
+                    <span style="font-size: 14px; color: var(--t-5B6B63)">{{p.sub}}</span>
                   </button>
                 </sc-for>
               </div>
             </fieldset>
             <div>
               <label for="amt" style="display: block; font-weight: 600; font-size: 17px; margin-bottom: 4px">How much did you send?</label>
-              <p id="amt-help" style="margin: 0 0 12px; font-size: 14px; color: var(--t-5B6350)">Enter exactly the amount on your receipt, in taka.</p>
+              <p id="amt-help" style="margin: 0 0 12px; font-size: 14px; color: var(--t-5B6B63)">Enter exactly the amount on your receipt, in taka.</p>
               <div style="position: relative; max-width: 360px">
-                <span aria-hidden="true" style="position: absolute; left: 16px; top: 14px; font-size: 18px; color: var(--t-5B6350)">৳</span>
+                <span aria-hidden="true" style="position: absolute; left: 16px; top: 14px; font-size: 18px; color: var(--t-5B6B63)">৳</span>
                 <input id="amt" class="f num" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="amt-help amt-err" value="{{amount}}" onChange="{{onAmount}}" style="padding-left: 36px; font-size: 22px; font-weight: 600">
               </div>
               <p id="amt-err" role="alert" style="margin: 8px 0 0; font-size: 14px; color: var(--t-B91C1C); min-height: 20px">{{amountError}}</p>
@@ -81,12 +81,12 @@ a{color:var(--t-4A612F)}a:hover{color:var(--t-3A4D24)}
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
               <div>
                 <label for="tx" style="display: block; font-weight: 600; font-size: 15px; margin-bottom: 4px">{{txLabel}}</label>
-                <p id="tx-help" style="margin: 0 0 10px; font-size: 14px; color: var(--t-5B6350)">{{txHelp}}</p>
+                <p id="tx-help" style="margin: 0 0 10px; font-size: 14px; color: var(--t-5B6B63)">{{txHelp}}</p>
                 <input id="tx" class="f" autocomplete="off" aria-describedby="tx-help" value="{{txid}}" onChange="{{onTx}}" style="font-size: 16px; letter-spacing: 0.04em">
               </div>
               <div>
                 <label for="dt" style="display: block; font-weight: 600; font-size: 15px; margin-bottom: 4px">Date you paid</label>
-                <p style="margin: 0 0 10px; font-size: 14px; color: var(--t-5B6350)">As shown on the receipt.</p>
+                <p style="margin: 0 0 10px; font-size: 14px; color: var(--t-5B6B63)">As shown on the receipt.</p>
                 <input id="dt" type="date" class="f" value="{{date}}" onChange="{{onDate}}" style="font-size: 16px">
               </div>
             </div>
@@ -97,19 +97,19 @@ a{color:var(--t-4A612F)}a:hover{color:var(--t-3A4D24)}
           <div style="display: flex; flex-direction: column; gap: 16px">
             <div>
               <p style="margin: 0 0 4px; font-weight: 600; font-size: 17px">Add your receipt</p>
-              <p style="margin: 0; font-size: 14px; color: var(--t-5B6350)">A screenshot of the bKash or Nagad message, or a photo of the bank or deposit slip. JPG, PNG or PDF, up to 5 MB.</p>
+              <p style="margin: 0; font-size: 14px; color: var(--t-5B6B63)">A screenshot of the bKash or Nagad message, or a photo of the bank or deposit slip. JPG, PNG or PDF, up to 5 MB.</p>
             </div>
-            <label class="drop" style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 40px 24px; border: 2px dashed var(--l-CDCDB4); border-radius: 16px; background: var(--b-FCF9F4); cursor: pointer; text-align: center">
+            <label class="drop" style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 40px 24px; border: 2px dashed var(--l-B7C6BE); border-radius: 16px; background: var(--b-F8FAF8); cursor: pointer; text-align: center">
               <input type="file" class="sr" accept="image/jpeg,image/png,image/webp,application/pdf" onChange="{{onFile}}">
-              <span style="width: 52px; height: 52px; border-radius: 14px; background: var(--b-E6EBD6); display: grid; place-items: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4A612F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path></svg></span>
+              <span style="width: 52px; height: 52px; border-radius: 14px; background: var(--b-DCEFE5); display: grid; place-items: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path></svg></span>
               <span style="font-weight: 600; font-size: 16px">Choose a file or take a photo</span>
-              <span style="font-size: 14px; color: var(--t-5B6350)">Make sure the amount and transaction ID can be read.</span>
+              <span style="font-size: 14px; color: var(--t-5B6B63)">Make sure the amount and transaction ID can be read.</span>
             </label>
             <sc-if value="{{hasFile}}" hint-placeholder-val="{{ false }}">
-              <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; background: var(--b-EFF2E3); border: 1px solid var(--l-D8E3B8)">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A612F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
+              <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; background: var(--b-EEF6F1); border: 1px solid var(--l-B9DCCB)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
                 <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500">{{fileName}}</span>
-                <button type="button" onClick="{{clearFile}}" style="min-height: 40px; padding: 0 12px; border: 0; background: transparent; color: var(--t-4A612F); font: inherit; font-weight: 600; cursor: pointer">Remove</button>
+                <button type="button" onClick="{{clearFile}}" style="min-height: 40px; padding: 0 12px; border: 0; background: transparent; color: var(--t-0B6E4F); font: inherit; font-weight: 600; cursor: pointer">Remove</button>
               </div>
             </sc-if>
           </div>
@@ -118,16 +118,16 @@ a{color:var(--t-4A612F)}a:hover{color:var(--t-3A4D24)}
         <sc-if value="{{is4}}" hint-placeholder-val="{{ false }}">
           <div style="display: flex; flex-direction: column; gap: 20px">
             <p style="margin: 0; font-weight: 600; font-size: 17px">Check everything before you send</p>
-            <dl style="margin: 0; display: flex; flex-direction: column; border: 1px solid var(--l-E6DDC6); border-radius: 14px; overflow: hidden">
+            <dl style="margin: 0; display: flex; flex-direction: column; border: 1px solid var(--l-E3E9E4); border-radius: 14px; overflow: hidden">
               <sc-for list="{{review}}" as="r" hint-placeholder-count="6">
-                <div style="display: flex; flex-wrap: wrap; border-top: 1px solid var(--l-E6DDC6); margin-top: -1px">
-                  <dt style="flex: 0 0 200px; box-sizing: border-box; padding: 14px 18px; background: var(--b-FCF9F4); color: var(--t-5B6350); font-size: 15px">{{r.k}}</dt>
+                <div style="display: flex; flex-wrap: wrap; border-top: 1px solid var(--l-E3E9E4); margin-top: -1px">
+                  <dt style="flex: 0 0 200px; box-sizing: border-box; padding: 14px 18px; background: var(--b-F8FAF8); color: var(--t-5B6B63); font-size: 15px">{{r.k}}</dt>
                   <dd class="num" style="flex: 1 1 200px; margin: 0; padding: 14px 18px; font-weight: 600; font-size: 15px; overflow-wrap: anywhere">{{r.v}}</dd>
                 </div>
               </sc-for>
             </dl>
             <label style="display: flex; gap: 12px; align-items: flex-start; cursor: pointer; font-size: 15px; line-height: 1.5">
-              <input type="checkbox" checked="{{agreed}}" onChange="{{onAgree}}" style="width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--t-4A612F); flex: none">
+              <input type="checkbox" checked="{{agreed}}" onChange="{{onAgree}}" style="width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--t-0B6E4F); flex: none">
               <span>I confirm I have already sent this money to the Fundsment account, and the receipt is mine.</span>
             </label>
           </div>
@@ -135,40 +135,40 @@ a{color:var(--t-4A612F)}a:hover{color:var(--t-3A4D24)}
 
         <sc-if value="{{is5}}" hint-placeholder-val="{{ false }}">
           <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 18px">
-            <span style="width: 60px; height: 60px; border-radius: 18px; background: var(--b-E6EBD6); display: grid; place-items: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4A612F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></span>
+            <span style="width: 60px; height: 60px; border-radius: 18px; background: var(--b-DCEFE5); display: grid; place-items: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></span>
             <div>
               <h2 style="margin: 0; font-family: 'Fraunces', Georgia, sans-serif; font-size: 26px; font-weight: 700">Payment recorded</h2>
-              <p class="num" style="margin: 8px 0 0; color: var(--t-5B6350); font-size: 16px; line-height: 1.5">Reference <strong style="color: var(--t-0C1707)">FS-[reference]</strong>. We've sent you a notification with the details.</p>
+              <p class="num" style="margin: 8px 0 0; color: var(--t-5B6B63); font-size: 16px; line-height: 1.5">Reference <strong style="color: var(--t-10231C)">FS-[reference]</strong>. We've sent you a notification with the details.</p>
             </div>
             <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; width: 100%">
-              <li style="display: flex; gap: 12px; align-items: center"><span style="width: 28px; height: 28px; border-radius: 14px; background: var(--b-4A612F); color: var(--t-FFFFFF); display: grid; place-items: center; font-size: 14px; font-weight: 700">✓</span><span><strong>Sent for review</strong> · just now</span></li>
+              <li style="display: flex; gap: 12px; align-items: center"><span style="width: 28px; height: 28px; border-radius: 14px; background: var(--b-0B6E4F); color: var(--t-FFFFFF); display: grid; place-items: center; font-size: 14px; font-weight: 700">✓</span><span><strong>Sent for review</strong> · just now</span></li>
               <li style="display: flex; gap: 12px; align-items: center"><span style="width: 28px; height: 28px; border-radius: 14px; border: 2px solid var(--l-D97706); box-sizing: border-box"></span><span><strong>An admin checks your receipt</strong> · you'll be notified</span></li>
-              <li style="display: flex; gap: 12px; align-items: center; color: var(--t-5B6350)"><span style="width: 28px; height: 28px; border-radius: 14px; border: 2px solid var(--l-D8CCAE); box-sizing: border-box"></span><span>Added to your savings</span></li>
+              <li style="display: flex; gap: 12px; align-items: center; color: var(--t-5B6B63)"><span style="width: 28px; height: 28px; border-radius: 14px; border: 2px solid var(--l-CBD6CF); box-sizing: border-box"></span><span>Added to your savings</span></li>
             </ol>
             <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px">
-              <a href="Main.dc.html" style="display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 12px; background: var(--b-4A612F); color: var(--t-FFFFFF); text-decoration: none; font-weight: 600">Back to overview</a>
-              <button type="button" onClick="{{restart}}" style="height: 48px; padding: 0 22px; border-radius: 12px; border: 1px solid var(--l-D8CCAE); background: var(--b-FFFFFF); font: inherit; font-weight: 600; cursor: pointer">Record another</button>
+              <a href="Main.dc.html" style="display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 12px; background: var(--b-0B6E4F); color: var(--t-FFFFFF); text-decoration: none; font-weight: 600">Back to overview</a>
+              <button type="button" onClick="{{restart}}" style="height: 48px; padding: 0 22px; border-radius: 12px; border: 1px solid var(--l-CBD6CF); background: var(--b-FFFFFF); font: inherit; font-weight: 600; cursor: pointer">Record another</button>
             </div>
           </div>
         </sc-if>
 
         <sc-if value="{{showNav}}" hint-placeholder-val="{{ true }}">
-          <div style="display: flex; justify-content: space-between; gap: 12px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--l-E6DDC6)">
-            <button type="button" onClick="{{back}}" disabled="{{noBack}}" style="height: 50px; padding: 0 20px; border-radius: 12px; border: 1px solid var(--l-D8CCAE); background: var(--b-FFFFFF); font: inherit; font-weight: 600; cursor: pointer">Back</button>
-            <button type="button" class="btn" onClick="{{next}}" disabled="{{blocked}}" style="height: 50px; padding: 0 28px; border-radius: 12px; border: 0; background: var(--b-4A612F); color: var(--t-FFFFFF); font: inherit; font-weight: 600; font-size: 16px; cursor: pointer">{{nextLabel}}</button>
+          <div style="display: flex; justify-content: space-between; gap: 12px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--l-E3E9E4)">
+            <button type="button" onClick="{{back}}" disabled="{{noBack}}" style="height: 50px; padding: 0 20px; border-radius: 12px; border: 1px solid var(--l-CBD6CF); background: var(--b-FFFFFF); font: inherit; font-weight: 600; cursor: pointer">Back</button>
+            <button type="button" class="btn" onClick="{{next}}" disabled="{{blocked}}" style="height: 50px; padding: 0 28px; border-radius: 12px; border: 0; background: var(--b-0B6E4F); color: var(--t-FFFFFF); font: inherit; font-weight: 600; font-size: 16px; cursor: pointer">{{nextLabel}}</button>
           </div>
         </sc-if>
       </section>
 
-      <aside aria-label="Summary" style="flex: 1 1 280px; min-width: 0; padding: 24px; background: var(--b-0C1707); color: var(--t-FFFFFF); border-radius: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
-        <h2 style="margin: 0; font-size: 15px; font-weight: 500; color: var(--t-D8E3B8)">You're recording</h2>
+      <aside aria-label="Summary" style="flex: 1 1 280px; min-width: 0; padding: 24px; background: var(--b-0E3B2E); color: var(--t-FFFFFF); border-radius: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 500; color: var(--t-9CC9B4)">You're recording</h2>
         <p class="num" style="margin: 0; font-family: 'Fraunces', Georgia, sans-serif; font-size: 40px; font-weight: 700; letter-spacing: -0.02em; line-height: 1">৳{{amountShow}}</p>
-        <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid var(--l-1F2C17); font-size: 14px">
-          <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: var(--t-D8E3B8)">For</span><span style="font-weight: 600">{{periodShow}}</span></div>
-          <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: var(--t-D8E3B8)">Paid by</span><span style="font-weight: 600">{{channelShow}}</span></div>
-          <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: var(--t-D8E3B8)">Receipt</span><span style="font-weight: 600">{{fileShow}}</span></div>
+        <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid var(--l-1A5442); font-size: 14px">
+          <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: var(--t-9CC9B4)">For</span><span style="font-weight: 600">{{periodShow}}</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: var(--t-9CC9B4)">Paid by</span><span style="font-weight: 600">{{channelShow}}</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: var(--t-9CC9B4)">Receipt</span><span style="font-weight: 600">{{fileShow}}</span></div>
         </div>
-        <p style="margin: 0; padding: 14px; border-radius: 12px; background: var(--b-1F2C17); font-size: 13px; line-height: 1.5; color: var(--t-D8CCAE)">Your savings won't change until an admin verifies the receipt. Nothing is charged through this app.</p>
+        <p style="margin: 0; padding: 14px; border-radius: 12px; background: var(--b-1A5442); font-size: 13px; line-height: 1.5; color: var(--t-D7EFE3)">Your savings won't change until an admin verifies the receipt. Nothing is charged through this app.</p>
       </aside>
     </div>
   </div>
@@ -200,7 +200,7 @@ class Component extends DCLogic {
     ].map((p) => {
       const on = s.period === p.id;
       return { ...p, on: on ? 'true' : 'false', pick: () => set({ period: p.id }),
-        style: 'display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:76px;padding:16px 18px;border-radius:14px;cursor:pointer;font:inherit;color:var(--t-0C1707);' + (on ? 'border:2px solid var(--l-4A612F);background:var(--b-EFF2E3)' : 'border:1.5px solid var(--l-D8CCAE);background:var(--b-FFFFFF)') };
+        style: 'display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:76px;padding:16px 18px;border-radius:14px;cursor:pointer;font:inherit;color:var(--t-10231C);' + (on ? 'border:2px solid var(--l-0B6E4F);background:var(--b-EEF6F1)' : 'border:1.5px solid var(--l-CBD6CF);background:var(--b-FFFFFF)') };
     });
     const chans = [
       { id: 'bkash', label: 'bKash', short: 'bK', tx: 'bKash transaction ID', help: '10 characters, in the bKash SMS, e.g. 9JK7A2B4CD' },
@@ -212,8 +212,8 @@ class Component extends DCLogic {
     const channels = chans.map((c) => {
       const on = s.channel === c.id;
       return { ...c, on: on ? 'true' : 'false', pick: () => set({ channel: c.id }),
-        badge: 'width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;' + (on ? 'background:var(--b-4A612F);color:var(--t-FFFFFF)' : 'background:var(--b-EEE6D1);color:var(--t-3A4232)'),
-        style: 'display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:96px;padding:16px;border-radius:14px;cursor:pointer;font:inherit;color:var(--t-0C1707);text-align:left;' + (on ? 'border:2px solid var(--l-4A612F);background:var(--b-EFF2E3)' : 'border:1.5px solid var(--l-D8CCAE);background:var(--b-FFFFFF)') };
+        badge: 'width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;' + (on ? 'background:var(--b-0B6E4F);color:var(--t-FFFFFF)' : 'background:var(--b-EEF2EF);color:var(--t-3D4F47)'),
+        style: 'display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:96px;padding:16px;border-radius:14px;cursor:pointer;font:inherit;color:var(--t-10231C);text-align:left;' + (on ? 'border:2px solid var(--l-0B6E4F);background:var(--b-EEF6F1)' : 'border:1.5px solid var(--l-CBD6CF);background:var(--b-FFFFFF)') };
     });
     const pLabel = s.period === 'dec' ? 'Monthly dues' : 'Boosted amount';
     const ok = { 1: amountOk, 2: !!ch && s.txid.trim().length >= 4 && !!s.date, 3: !!s.fileName, 4: s.agreed };
@@ -221,8 +221,8 @@ class Component extends DCLogic {
     const steps = names.map((label, i) => {
       const k = i + 1, done = s.step > k, cur = s.step === k;
       return { label, current: cur ? 'step' : 'false', mark: done ? '✓' : String(k),
-        style: 'display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:99px;font-size:14px;font-weight:600;' + (cur ? 'background:var(--b-0C1707);color:var(--t-FFFFFF)' : done ? 'background:var(--b-E6EBD6);color:var(--t-4A612F)' : 'background:var(--b-FFFFFF);color:var(--t-5B6350);border:1px solid var(--l-E6DDC6)'),
-        dot: 'width:26px;height:26px;border-radius:13px;display:grid;place-items:center;font-size:13px;' + (cur ? 'background:var(--b-FFFFFF);color:var(--t-0C1707)' : done ? 'background:var(--b-4A612F);color:var(--t-FFFFFF)' : 'background:var(--b-EEE6D1);color:var(--t-5B6350)') };
+        style: 'display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:99px;font-size:14px;font-weight:600;' + (cur ? 'background:var(--b-0E3B2E);color:var(--t-FFFFFF)' : done ? 'background:var(--b-DCEFE5);color:var(--t-0B6E4F)' : 'background:var(--b-FFFFFF);color:var(--t-5B6B63);border:1px solid var(--l-E3E9E4)'),
+        dot: 'width:26px;height:26px;border-radius:13px;display:grid;place-items:center;font-size:13px;' + (cur ? 'background:var(--b-FFFFFF);color:var(--t-10231C)' : done ? 'background:var(--b-0B6E4F);color:var(--t-FFFFFF)' : 'background:var(--b-EEF2EF);color:var(--t-5B6B63)') };
     });
     return {
       steps, periods, channels,

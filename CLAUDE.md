@@ -67,11 +67,11 @@ If the artifact is edited, download again rather than editing both by hand.
 
 ## Design system
 
-- **Colours:** Onyx `#0C1707` (text, dark panels), Olive Leaf `#4A612F` (buttons, links, olive text),
-  Matcha `#879D55` (bars, accents), Cream `#EEE6D1` (tints, bands), Parchment `#FAF5EF` (page).
-  Light text on dark panels `#D8E3B8`; muted text `#5B6350`. Home and Sign in use Olive Leaf panels
-  (`.dark.olive`); member pages use Onyx (`.dark`). Status "approved" (`.chip.ok`) is its own green
-  `#1B6E3E`; for a plain olive label use `.chip.tag`.
+- **Colours (first-draft deep green):** ground `#F4F6F2`, ink `#10231C`, primary green `#0B6E4F`
+  (hover `#08513A`), dark green panels `#0E3B2E` (`.dark`), muted text `#5B6B63`, light text on dark `#9CC9B4`,
+  mint bar `#6FD3A6`, amber accent `#E0A458` (cash). Status "approved" (`.chip.ok`) is `#1B6E3E`;
+  plain green labels use `.chip.tag`. (Two other palettes were tried in Dec 2026 and dropped: earthy cocoa/olive,
+  and Onyx/Olive Leaf/Matcha.)
 - **Day / night mode:** colours are never written as raw hex in styles. `node site-src/theme.mjs` turns
   each one into a variable named after its role and day colour (`--b-` background, `--t-` text, `--l-` line,
   e.g. `var(--t-0C1707)`) and regenerates the THEME block at the end of `design/fs.css` with day and night
